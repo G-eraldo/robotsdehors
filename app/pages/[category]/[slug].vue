@@ -16,6 +16,8 @@ const path = `/${cat.slug}/${product.slug}`
 // La source Amazon passe aussi par le lien partenaire (et donc rel=sponsored).
 const isAmazonSource = product.sourceUrl.startsWith('https://www.amazon.fr/')
 const sourceHref = isAmazonSource ? (amazonUrl(product.asin, useRuntimeConfig().public.amazonTag) || product.sourceUrl) : product.sourceUrl
+// Libellé affiché seulement quand le lien est réellement un lien partenaire (tag configuré).
+const affiliateLinks = Boolean(useRuntimeConfig().public.amazonTag)
 const faq = productFaq(product)
 usePageSeo({
   title: product.name.length > 34 ? product.name : `${product.name} : avis et fiche`,
@@ -87,7 +89,7 @@ usePageSeo({
           </div>
         </dl>
         <p class="mt-3 text-xs text-muted">
-          Source : <a :href="sourceHref" target="_blank" :rel="isAmazonSource ? 'sponsored nofollow noopener' : 'noopener'" class="underline underline-offset-2">{{ product.sourceLabel }}</a>, vérifiée le {{ checked }}.
+          Source : <a :href="sourceHref" target="_blank" :rel="isAmazonSource ? 'sponsored nofollow noopener' : 'noopener'" class="underline underline-offset-2">{{ product.sourceLabel }}</a><template v-if="isAmazonSource && affiliateLinks"> (lien partenaire)</template>, vérifiée le {{ checked }}.
           Fiche documentaire : {{ site.name }} n’a pas testé cet appareil.
         </p>
 
@@ -106,6 +108,7 @@ usePageSeo({
           <p class="text-sm font-semibold">{{ product.name }}</p>
           <p class="mt-1 text-xs text-muted">{{ product.model }}</p>
           <AmazonButton class="mt-4 w-full" :asin="product.asin" />
+          <p v-if="affiliateLinks" class="mt-2 text-center text-xs text-muted">Lien partenaire</p>
         </div>
       </aside>
     </div>
