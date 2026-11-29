@@ -51,6 +51,7 @@ usePageSeo({
             <dd class="mt-0.5 font-semibold tracking-[-0.01em]">{{ v }}</dd>
           </div>
         </dl>
+        <AffiliateDisclosure class="mt-6" />
         <div class="mt-7 flex flex-wrap items-center gap-4">
           <AmazonButton :asin="product.asin" size="lg" />
           <p class="text-xs leading-snug text-muted">Lien partenaire Amazon.<br>Prix et disponibilité sur la page du marchand.</p>
@@ -97,8 +98,9 @@ usePageSeo({
       <aside class="space-y-4 lg:sticky lg:top-24 lg:self-start">
         <div class="rounded-[var(--radius-card)] p-6" :style="{ background: cat.tint }">
           <p class="text-sm font-semibold">Pas sûr que ce soit le bon ?</p>
-          <p class="mt-1.5 text-sm leading-relaxed text-ink/75">Le guide explique les critères qui comptent vraiment pour ce choix.</p>
+          <p class="mt-1.5 text-sm leading-relaxed text-ink/75">{{ guide ? 'Le guide explique les critères qui comptent vraiment pour ce choix.' : 'Les critères de choix sont détaillés sur la page de la rubrique.' }}</p>
           <NuxtLink v-if="guide" :to="`/guides/${guide.slug}`" class="press mt-4 inline-flex rounded-full bg-surface px-4 py-2 text-sm font-medium shadow-card">{{ guide.short }}</NuxtLink>
+          <NuxtLink v-else :to="`/${cat.slug}`" class="press mt-4 inline-flex rounded-full bg-surface px-4 py-2 text-sm font-medium shadow-card">Comment choisir</NuxtLink>
         </div>
         <div class="rounded-[var(--radius-card)] bg-surface p-6 shadow-card">
           <p class="text-sm font-semibold">{{ product.name }}</p>

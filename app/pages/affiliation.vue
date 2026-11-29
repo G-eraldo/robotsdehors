@@ -1,26 +1,20 @@
-<script setup>
-import { site } from '#shared/data/site.js'
-</script>
 <template>
-  <SimplePage title="Affiliation" meta-title="Affiliation Amazon : comment le site est financé" updated-at="2026-11-28" path="/affiliation" lead="Le site est financé par des liens partenaires Amazon : ce que cela change pour vous, et ce que cela ne change pas." :description="`${site.name} est financé par des liens partenaires Amazon. Ce que cela implique pour vous.`">
-    <p><strong>En tant que Partenaire Amazon, {{ site.name }} réalise un bénéfice sur les achats remplissant les conditions requises.</strong></p>
-    <p>Concrètement : lorsque vous cliquez sur un bouton « Voir le prix sur Amazon » puis achetez sur amazon.fr, Amazon peut verser une commission au site. Le prix que vous payez est le même que si vous étiez arrivé sur Amazon directement.</p>
-    <h2>Ce que cela ne change pas</h2>
-    <ul>
-      <li>Les appareils sont retenus pour leur adéquation à un besoin, pas pour le montant de la commission.</li>
-      <li>Les limites de chaque appareil sont publiées, y compris quand elles peuvent dissuader d’acheter.</li>
-      <li>Aucun fabricant ne relit ni ne valide les contenus.</li>
-    </ul>
-    <h2>Identification des liens</h2>
-    <p>Les liens partenaires portent l’attribut <code>rel="sponsored"</code> et sont signalés à proximité du bouton.</p>
-    <h2>Pourquoi Amazon ?</h2>
-    <p>Amazon.fr propose la plupart des modèles comparés ici, avec une page produit qui affiche le prix du moment, la disponibilité, le vendeur et ses conditions de retour. Si d’autres marchands sont ajoutés, leurs liens seront signalés de la même façon et cette page sera mise à jour.</p>
+  <SimplePage title="Affiliation : le lien sert à voir le prix" meta-title="Affiliation : le lien sert à voir le prix" updated-at="2026-11-29" path="/affiliation" description="Programme partenaire Amazon : ce que cela change à l&#x27;achat d&#x27;un robot, ce que cela ne change pas au choix du modèle, et pourquoi aucun prix n&#x27;est figé ici.">
+    <p>Quand une fiche du Robot Idéal vous envoie vers Amazon, ce lien peut rémunérer le site. En tant que Partenaire Amazon, Le Robot Idéal réalise un bénéfice sur les achats remplissant les conditions requises. Votre prix, lui, ne bouge pas : il est celui qu'affiche Amazon à ce moment-là.</p>
+    <h2>Ce que le bouton fait, et ne fait pas</h2>
+    <p>Il ouvre la page du marchand où figurent le prix, le stock, le vendeur et les conditions de retour. Il ne débloque aucune remise réservée, ne raccourcit aucun délai, ne modifie pas le service client. Si le produit ne vous convient pas, le retour se passe avec Amazon, comme pour tout achat. La façon dont un modèle est retenu est expliquée dans la <NuxtLink to="/methode">méthode</NuxtLink>.</p>
+    <p>Le bouton ne décide pas non plus de la place d'un modèle dans une rubrique : un robot est présenté parce qu'il correspond à un terrain, pas parce que sa commission est plus élevée.</p>
+    <h2>Pourquoi le site ne recopie pas les prix</h2>
+    <p>Un prix de robot change plusieurs fois par mois, parfois entre deux visites. Afficher un montant figé reviendrait à publier une information qui devient fausse sans que personne ne s'en aperçoive. Les pages décrivent donc ce qui ne bouge pas — surface, pente, guidage, autonomie, contenu de la boîte — et renvoient le prix au marchand.</p>
+    <h2>Ce que le financement ne change pas</h2>
+    <p>Les limites restent écrites, y compris celles qui peuvent faire renoncer : abonnement après la première année, station d'antenne à installer, pièces à changer. Aucun fabricant ne paie pour figurer ici, ne fournit de machine en échange d'un article, ni ne valide le texte avant publication.</p>
+    <h2>Signaler un lien</h2>
+    <p>Les liens partenaires portent <code>rel=&quot;sponsored&quot;</code> et sont annoncés près du bouton. Si un lien mène à un autre modèle que celui décrit — une variante, un lot, une référence voisine — la <NuxtLink to="/contact">page Contact</NuxtLink> permet de le signaler. C'est une correction prioritaire, parce qu'elle trompe au moment le plus coûteux : l'achat.</p>
     <h2>Questions fréquentes</h2>
-    <h3>Le prix est-il plus élevé quand je passe par vos liens ?</h3>
-    <p>Non. Le prix affiché par Amazon est le même, que vous arriviez par un lien du site ou directement.</p>
-    <h3>Combien touche le site ?</h3>
-    <p>Un pourcentage du montant des achats éligibles, fixé par Amazon selon la catégorie de produit. Le site ne connaît pas l’identité des acheteurs.</p>
-    <h3>Les fabricants paient-ils pour apparaître ?</h3>
-    <p>Non. Aucun fabricant ne paie, ne fournit de produit en échange d’un avis, ni ne relit les fiches avant publication.</p>
+    <p><strong>Le prix est-il identique si j'arrive par le site ?</strong> Oui. Amazon applique le même prix, que la visite vienne d'ici ou d'un accès direct.</p>
+    <p><strong>Que touche le site ?</strong> Une part du montant des achats éligibles, fixée par le programme selon la catégorie. Le site ne voit ni votre nom, ni votre adresse, ni votre moyen de paiement.</p>
+    <p><strong>Le modèle est en rupture, que faire ?</strong> Le suivi des stocks n'est pas assuré ici. Une fiche peut décrire un modèle momentanément indisponible ; la mention « fin de série » est ajoutée quand elle est connue.</p>
+    <p><strong>Un fabricant peut-il acheter sa place ?</strong> Non. Le référencement dans une rubrique suit le terrain et le besoin, jamais un paiement.</p>
+    <p><em>Dernière révision : 29 novembre 2026.</em></p>
   </SimplePage>
 </template>

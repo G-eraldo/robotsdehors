@@ -16,7 +16,7 @@ for (const p of products) {
 for (const g of guides) for (const s of g.products || []) if (!slugs.has(s)) errors.push(`guide ${g.slug} : produit inconnu ${s}`)
 for (const c of categories) {
   if (!hubs[c.key]) errors.push(`hub manquant : ${c.key}`)
-  if (!guides.some(g => g.slug === c.pillarGuide)) errors.push(`guide pilier introuvable : ${c.pillarGuide}`)
+  if (c.pillarGuide && !guides.some(g => g.slug === c.pillarGuide)) errors.push(`guide pilier introuvable : ${c.pillarGuide}`)
 }
 if (errors.length) { console.error(errors.join('\n')); process.exit(1) }
 console.log(`Contenu : OK (${products.length} produits, ${guides.length} guides)`)

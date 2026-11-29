@@ -11,6 +11,8 @@ const hub = hubs[cat.key]
 const products = productsByCategory(cat.key)
 const guides = guidesByCategory(cat.key)
 const path = `/${cat.slug}`
+// Le libellé n'accompagne que les boutons réellement affichés (AmazonButton ne rend rien sans tag).
+const affiliateLinks = Boolean(useRuntimeConfig().public.amazonTag)
 const picks = (hub.picks || []).map(p => ({ ...p, product: productBySlug(p.slug) })).filter(p => p.product)
 const updated = new Date(hub.updatedAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
 
@@ -44,7 +46,7 @@ usePageSeo({
     </header>
 
     <div class="mx-auto max-w-6xl px-5 sm:px-8">
-      <p class="mb-8 max-w-3xl text-sm text-muted">En tant que Partenaire Amazon, {{ site.name }} réalise un bénéfice sur les achats remplissant les conditions requises. Cela ne change pas le prix payé.</p>
+      <AffiliateDisclosure class="mb-8 max-w-3xl" />
       <section v-if="picks.length" aria-labelledby="en-bref">
         <h2 id="en-bref" class="text-[clamp(1.4rem,2.6vw,1.8rem)] font-semibold tracking-[-0.025em]">En bref : notre choix selon votre cas</h2>
         <p class="mt-1.5 text-sm text-muted">Choix fondés sur les caractéristiques publiées par les fabricants, pas sur un essai.</p>
@@ -53,7 +55,10 @@ usePageSeo({
             <p class="text-xs font-semibold uppercase tracking-[0.08em]" :style="{ color: cat.color }">{{ p.label }}</p>
             <NuxtLink :to="`/${cat.slug}/${p.slug}`" class="mt-2 text-[1.05rem] font-semibold leading-snug tracking-[-0.015em] hover:text-accent-ink">{{ p.product.name }}</NuxtLink>
             <p class="mt-2 flex-1 text-sm leading-relaxed text-muted">{{ p.why }}</p>
-            <AmazonButton class="mt-4 self-start" :asin="p.product.asin" size="sm" label="Voir le prix" />
+            <div class="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1">
+              <AmazonButton :asin="p.product.asin" size="sm" label="Voir le prix" />
+              <span v-if="affiliateLinks" class="text-xs text-muted">Lien partenaire</span>
+            </div>
           </div>
         </div>
       </section>
@@ -88,7 +93,7 @@ usePageSeo({
                   <NuxtLink :to="`/${cat.slug}/${p.slug}`" class="hover:text-accent-ink">{{ p.name }}</NuxtLink>
                 </th>
                 <td v-for="col in hub.compare" :key="col.label" class="border-b border-line px-4 py-3 text-ink/80">{{ p.table[col.key] ?? '—' }}</td>
-                <td class="border-b border-line px-4 py-2.5 text-right"><AmazonButton :asin="p.asin" size="sm" label="Voir le prix" /></td>
+                <td class="border-b border-line px-4 py-2.5 text-right"><span class="inline-flex items-center gap-2 whitespace-nowrap"><AmazonButton :asin="p.asin" size="sm" label="Voir le prix" /><span v-if="affiliateLinks" class="text-xs text-muted">Lien partenaire</span></span></td>
               </tr>
             </tbody>
           </table>
