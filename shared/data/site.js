@@ -30,7 +30,6 @@ export const categories = [
     label: 'Robots tondeuses',
     singular: 'robot tondeuse',
     short: 'Pelouse',
-    pillarGuide: 'quel-robot-tondeuse-choisir',
     color: '#1f7a4a',
     tint: '#e3f1e7',
     pitch: 'Avec ou sans fil périmétrique : le bon guidage pour votre terrain, ses pentes et ses arbres.'

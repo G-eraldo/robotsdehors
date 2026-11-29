@@ -1,21 +1,21 @@
-<script setup>
-import { site } from '#shared/data/site.js'
-</script>
 <template>
-  <SimplePage title="À propos" path="/a-propos" :lead="`Qui écrit ${site.name}, et pourquoi.`" :description="`Qui publie ${site.name}, ce que le site fait et ce qu’il ne fait pas.`">
-    <p>{{ site.name }} est édité par {{ site.publisher.name }}, développeur web indépendant. Le site aide à choisir un robot tondeuse ou un robot de piscine sans se perdre dans les fiches commerciales : on part du terrain ou du bassin et des contraintes (pentes, arbres, taille, entretien), puis on regarde quels modèles y répondent.</p>
-    <h2>Ce que vous trouverez ici</h2>
+  <SimplePage title="À propos : des robots pour un jardin réel" meta-title="À propos : des robots pour un jardin réel" updated-at="2026-11-29" path="/a-propos" description="Édité par Gérald François : deux rubriques, quinze fiches documentées, quatre guides de décision, et la mention claire des appareils non testés.">
+    <p>Gérald François, développeur web indépendant, édite Le Robot Idéal. Le site s'occupe d'une seule famille d'achats : les machines qui travaillent dehors, sur une pelouse ou dans un bassin — la tonte d'abord, la piscine ensuite.</p>
+    <p><strong>Transparence :</strong> le financement du site repose sur des liens partenaires Amazon. En tant que Partenaire Amazon, Le Robot Idéal réalise un bénéfice sur les achats remplissant les conditions requises. Les pages concernées l'indiquent avant le premier bouton.</p>
+    <h2>Le point de départ</h2>
+    <p>Un robot tondeuse se choisit à partir de trois choses : la surface que l'on tond vraiment, la pente la plus rude, et les coins où la machine devra manœuvrer. Un robot de piscine se choisit à partir du bassin : hors sol ou enterré, forme, revêtement, type de filtration.</p>
+    <p>Les fiches marchandes ne hiérarchisent pas ces contraintes. Un modèle peut afficher 1 000 m² et buter sur un passage de 60 cm ; un autre annoncer 45 % de pente et patiner sur herbe grasse. Le site remet ces limites au premier plan ; la <NuxtLink to="/methode">méthode</NuxtLink> détaille les critères, la page <NuxtLink to="/affiliation">Affiliation</NuxtLink> le financement.</p>
+    <h2>Ce que le site publie</h2>
     <ul>
-      <li>Des guides qui répondent d’abord à la question posée, puis expliquent le détail.</li>
-      <li>Des fiches produits construites à partir des caractéristiques officielles, avec leur source et leur date de vérification.</li>
-      <li>Des limites écrites noir sur blanc : un appareil n’est jamais parfait pour tout le monde.</li>
+      <li><strong>Deux rubriques</strong> : robots tondeuses et robots de piscine.</li>
+      <li><strong>Quinze fiches documentaires</strong>, avec les valeurs du fabricant, leur source et leur date.</li>
+      <li><strong>Quatre guides</strong> de décision : surface et pente, fil ou sans fil, type de bassin, filaire ou batterie.</li>
     </ul>
-    <h2>Ce que vous ne trouverez pas</h2>
-    <ul>
-      <li>De faux tests ou des notes inventées. Les fiches indiquent quand un appareil n’a pas été utilisé.</li>
-      <li>Des prix : ils changent trop vite. Ils sont à vérifier sur la page du marchand.</li>
-      <li>Des conseils d’installation électrique ou de traitement de l’eau : pour ces sujets, la notice du fabricant et un professionnel priment.</li>
-    </ul>
-    <p>Une remarque, une erreur repérée ? <NuxtLink to="/contact">Écrivez-nous</NuxtLink>.</p>
+    <p>Les fiches indiquent quand un appareil n'a pas été utilisé. Aucune ne porte de note chiffrée, aucune ne raconte un essai qui n'a pas eu lieu.</p>
+    <h2>Ce que le site évite</h2>
+    <p>Recopier un prix qui change, classer un modèle sur une valeur non documentée, et se prononcer sur ce qui relève d'un professionnel : raccordement électrique, étanchéité, traitement de l'eau. Sur ces sujets, la notice et l'artisan priment.</p>
+    <h2>Signaler une erreur</h2>
+    <p>Une référence erronée, une pente mal recopiée, un modèle qui n'est plus vendu : la <NuxtLink to="/contact">page Contact</NuxtLink> existe pour ça. La correction est datée sur la page corrigée.</p>
+    <p><em>Dernière révision : 29 novembre 2026.</em></p>
   </SimplePage>
 </template>

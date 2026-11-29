@@ -262,44 +262,11 @@ export const guides = [
         "p": "*Le Robot Idéal n'a pas testé ces appareils. Les pentes indiquées sont des valeurs constructeur, pas des mesures ; aucune tonte n'a été réalisée sur terrain pentu pour ce guide.*"
       },
       {
-        "p": "Pour le choix des critères dans l'ordre : [quel robot tondeuse choisir](/guides/quel-robot-tondeuse-choisir), et pour la technologie de guidage : [avec ou sans fil périmétrique](/guides/robot-tondeuse-avec-ou-sans-fil)."
+        "p": "Pour le choix des critères dans l'ordre : [quel robot tondeuse choisir](/robots-tondeuses), et pour la technologie de guidage : [avec ou sans fil périmétrique](/guides/robot-tondeuse-avec-ou-sans-fil)."
       }
     ]
   },
   // ——— Robots tondeuses ———
-  {
-    slug: 'quel-robot-tondeuse-choisir', category: 'tondeuse', featured: true,
-    kicker: 'Guide d’achat', short: 'Quel robot tondeuse ?',
-    title: 'Quel robot tondeuse choisir pour votre jardin ?',
-    description: 'Surface, pentes, arbres, passages étroits : les cinq critères qui décident du bon robot tondeuse, avant même la marque.',
-    publishedAt: '2026-11-27', updatedAt: '2026-11-27',
-    answer: 'Partez de votre terrain : surface réelle avec une marge de 20 à 30 %, pente la plus forte, présence d’arbres et de zones séparées. Jardin simple et dégagé : un robot à fil suffit. Pentes fortes, plusieurs zones ou envie de ne rien installer : un robot sans fil (RTK, vision ou LiDAR), en vérifiant la couverture satellite ou mobile.',
-    products: ['worx-landroid-plus-wr165e', 'segway-navimow-i205-awd', 'dreame-a1-pro'],
-    body: [
-      { h2: 'Quelle surface de tonte prévoir ?' },
-      { p: 'La surface maximale annoncée suppose un terrain simple et un robot qui tond presque tous les jours. Avec des massifs, des recoins ou une pelouse qui pousse vite au printemps, prenez un modèle dont la capacité dépasse votre surface de 20 à 30 %.' },
-      { h2: 'Quelle pente le robot doit-il gravir ?' },
-      { p: 'Repérez la pente la plus raide du terrain, pas la moyenne. Une pente de 35 % correspond à 35 cm de dénivelé sur 1 m à l’horizontale. Au-delà de 35 à 40 %, regardez les robots à roues motrices intégrales (AWD).' },
-      { h2: 'Fil, satellite ou capteurs : quel guidage ?' },
-      { table: { head: ['Guidage', 'Installation', 'Atouts', 'Points de vigilance'], rows: [
-        ['Fil périmétrique', 'Fil à poser ou enterrer autour de la pelouse', 'Fiable, indépendant du ciel et du réseau', 'Pose longue, fil à réparer s’il est coupé'],
-        ['RTK avec antenne', 'Antenne à placer, zones dessinées dans l’appli', 'Tonte en lignes, zones multiples', 'Signal satellite gêné par les arbres et les murs'],
-        ['RTK réseau (NRTK)', 'Aucune antenne, correction via le réseau mobile', 'Mise en route rapide', 'Dépend de la couverture mobile ; abonnement possible'],
-        ['Vision / LiDAR', 'Cartographie par capteurs', 'À l’aise sous les arbres', 'Technologie récente, réglages dans l’appli']
-      ] } },
-      { p: 'Le détail est dans [robot tondeuse avec ou sans fil](/guides/robot-tondeuse-avec-ou-sans-fil).' },
-      { h2: 'Votre jardin a-t-il plusieurs zones ?' },
-      { p: 'Plusieurs pelouses reliées par un passage étroit, un portillon, une allée ? Vérifiez la largeur minimale de passage indiquée dans la notice et la gestion des zones multiples. Les robots sans fil gèrent généralement mieux plusieurs zones que les robots filaires d’entrée de gamme.' },
-      { h2: 'Quelles sécurités exiger ?' },
-      { ul: [
-        '**Capteurs de levage et d’inclinaison** : la lame s’arrête quand le robot est soulevé.',
-        '**Antivol** : code PIN au minimum ; alarme et localisation GPS sur les modèles connectés.',
-        '**Faune** : plusieurs associations de protection de la nature conseillent de ne pas tondre la nuit, quand les hérissons sont actifs. Programmez la tonte en journée.',
-        '**Enfants et animaux** : pas de tonte quand ils jouent sur la pelouse, même avec détection d’obstacles.'
-      ] },
-      { callout: 'La fiche produit Amazon et la page du fabricant ne disent pas toujours la même chose (largeur de coupe, contenu de la boîte). En cas de doute, nos fiches signalent l’écart ; vérifiez la référence exacte avant de commander.', title: 'Comparer les sources' }
-    ]
-  },
   {
     slug: 'robot-tondeuse-avec-ou-sans-fil', category: 'tondeuse', featured: true,
     kicker: 'Comparer', short: 'Avec ou sans fil ?',
@@ -384,8 +351,8 @@ export const guides = [
 // Pages rubriques (hubs).
 export const hubs = {
   tondeuse: {
-    h1: 'Robots tondeuses',
-    metaTitle: 'Robot tondeuse : comparatif avec et sans fil',
+    h1: 'Robot tondeuse : lequel choisir selon votre terrain',
+    metaTitle: 'Robot tondeuse : lequel choisir selon votre terrain',
     description: 'Sept robots tondeuses comparés : fil périmétrique, RTK, vision et LiDAR. Surface, pente, hauteur de coupe, avec leurs limites.',
     lead: 'Fil ou pas fil, petit ou grand terrain, pentes et arbres : sept robots comparés sur les données de leurs fabricants.',
     updatedAt: '2026-11-28',
@@ -398,9 +365,32 @@ export const hubs = {
     selectionNote: 'Caractéristiques relevées sur les pages fabricants ou fiches Amazon.fr le 27 novembre 2026. Robots non testés par l’éditeur.',
     compare: [{ key: 'guidage', label: 'Guidage' }, { key: 'surface', label: 'Surface max' }, { key: 'pente', label: 'Pente max' }, { key: 'hauteur', label: 'Hauteur de coupe' }],
     body: [
+      { p: 'Partez de votre terrain : surface réelle avec une marge de 20 à 30 %, pente la plus forte, présence d’arbres et de zones séparées. Jardin simple et dégagé : un robot à fil suffit. Pentes fortes, plusieurs zones ou envie de ne rien installer : un robot sans fil (RTK, vision ou LiDAR), en vérifiant la couverture satellite ou mobile.' },
       { p: 'Notez trois choses avant de comparer : **la surface réelle** (et ajoutez 20 à 30 %), **la pente la plus forte**, et **ce qui gêne la vue du ciel** (arbres, murs, abri).' },
       { ul: ['Terrain dégagé, une zone : fil ou RTK.', 'Plusieurs zones, pas envie de poser de fil : RTK avec antenne ou réseau.', 'Beaucoup d’arbres : vision ou LiDAR.', 'Pentes de plus de 35 % : roues motrices intégrales.'] },
-      { p: 'Méthode complète dans le [guide d’achat](/guides/quel-robot-tondeuse-choisir) et comparaison des guidages dans [avec ou sans fil](/guides/robot-tondeuse-avec-ou-sans-fil).' }
+      { p: 'La méthode complète suit ci-dessous ; la comparaison des guidages est dans [avec ou sans fil](/guides/robot-tondeuse-avec-ou-sans-fil).' },
+      { h3: 'Quelle surface de tonte prévoir ?' },
+      { p: 'La surface maximale annoncée suppose un terrain simple et un robot qui tond presque tous les jours. Avec des massifs, des recoins ou une pelouse qui pousse vite au printemps, prenez un modèle dont la capacité dépasse votre surface de 20 à 30 %.' },
+      { h3: 'Quelle pente le robot doit-il gravir ?' },
+      { p: 'Repérez la pente la plus raide du terrain, pas la moyenne. Une pente de 35 % correspond à 35 cm de dénivelé sur 1 m à l’horizontale. Au-delà de 35 à 40 %, regardez les robots à roues motrices intégrales (AWD).' },
+      { h3: 'Fil, satellite ou capteurs : quel guidage ?' },
+      { table: { head: ['Guidage', 'Installation', 'Atouts', 'Points de vigilance'], rows: [
+        ['Fil périmétrique', 'Fil à poser ou enterrer autour de la pelouse', 'Fiable, indépendant du ciel et du réseau', 'Pose longue, fil à réparer s’il est coupé'],
+        ['RTK avec antenne', 'Antenne à placer, zones dessinées dans l’appli', 'Tonte en lignes, zones multiples', 'Signal satellite gêné par les arbres et les murs'],
+        ['RTK réseau (NRTK)', 'Aucune antenne, correction via le réseau mobile', 'Mise en route rapide', 'Dépend de la couverture mobile ; abonnement possible'],
+        ['Vision / LiDAR', 'Cartographie par capteurs', 'À l’aise sous les arbres', 'Technologie récente, réglages dans l’appli']
+      ] } },
+      { p: 'Le détail est dans [robot tondeuse avec ou sans fil](/guides/robot-tondeuse-avec-ou-sans-fil).' },
+      { h3: 'Votre jardin a-t-il plusieurs zones ?' },
+      { p: 'Plusieurs pelouses reliées par un passage étroit, un portillon, une allée ? Vérifiez la largeur minimale de passage indiquée dans la notice et la gestion des zones multiples. Les robots sans fil gèrent généralement mieux plusieurs zones que les robots filaires d’entrée de gamme.' },
+      { h3: 'Quelles sécurités exiger ?' },
+      { ul: [
+        '**Capteurs de levage et d’inclinaison** : la lame s’arrête quand le robot est soulevé.',
+        '**Antivol** : code PIN au minimum ; alarme et localisation GPS sur les modèles connectés.',
+        '**Faune** : plusieurs associations de protection de la nature conseillent de ne pas tondre la nuit, quand les hérissons sont actifs. Programmez la tonte en journée.',
+        '**Enfants et animaux** : pas de tonte quand ils jouent sur la pelouse, même avec détection d’obstacles.'
+      ] },
+      { callout: 'La fiche produit Amazon et la page du fabricant ne disent pas toujours la même chose (largeur de coupe, contenu de la boîte). En cas de doute, nos fiches signalent l’écart ; vérifiez la référence exacte avant de commander.', title: 'Comparer les sources' }
     ],
     faq: [
       { q: 'Un robot tondeuse sans fil a-t-il besoin d’une antenne ?', a: 'Ça dépend du modèle. Certains robots RTK utilisent une antenne à installer dans le jardin ; d’autres corrigent leur position via le réseau mobile, sans antenne. Les robots à vision ou LiDAR n’ont besoin ni de l’une ni de l’autre.' },
