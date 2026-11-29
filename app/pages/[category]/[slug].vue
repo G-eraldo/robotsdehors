@@ -51,6 +51,7 @@ usePageSeo({
             <dd class="mt-0.5 font-semibold tracking-[-0.01em]">{{ v }}</dd>
           </div>
         </dl>
+        <AffiliateDisclosure class="mt-6" />
         <div class="mt-7 flex flex-wrap items-center gap-4">
           <AmazonButton :asin="product.asin" size="lg" />
           <p class="text-xs leading-snug text-muted">Lien partenaire Amazon.<br>Prix et disponibilité sur la page du marchand.</p>

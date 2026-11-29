@@ -44,7 +44,7 @@ usePageSeo({
     </header>
 
     <div class="mx-auto max-w-6xl px-5 sm:px-8">
-      <p class="mb-8 max-w-3xl text-sm text-muted">En tant que Partenaire Amazon, {{ site.name }} réalise un bénéfice sur les achats remplissant les conditions requises. Cela ne change pas le prix payé.</p>
+      <AffiliateDisclosure class="mb-8 max-w-3xl" />
       <section v-if="picks.length" aria-labelledby="en-bref">
         <h2 id="en-bref" class="text-[clamp(1.4rem,2.6vw,1.8rem)] font-semibold tracking-[-0.025em]">En bref : notre choix selon votre cas</h2>
         <p class="mt-1.5 text-sm text-muted">Choix fondés sur les caractéristiques publiées par les fabricants, pas sur un essai.</p>
