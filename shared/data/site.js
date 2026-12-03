@@ -30,6 +30,8 @@ export const categories = [
     label: 'Robots tondeuses',
     singular: 'robot tondeuse',
     short: 'Pelouse',
+    // Caractéristique de fiche → guide qui l’explique (lien posé sur la valeur).
+    specGuides: { 'Pente maximale': 'tondeuse-robot-pente', 'Pente maximale annoncée': 'tondeuse-robot-pente', Guidage: 'robot-tondeuse-avec-ou-sans-fil' },
     color: '#1f7a4a',
     tint: '#e3f1e7',
     pitch: 'Avec ou sans fil périmétrique : le bon guidage pour votre terrain, ses pentes et ses arbres.'
@@ -40,6 +42,7 @@ export const categories = [
     label: 'Robots de piscine',
     singular: 'robot de piscine',
     short: 'Piscine',
+    specGuides: { Alimentation: 'robot-piscine-filaire-ou-sans-fil' },
     pillarGuide: 'quel-robot-piscine-choisir',
     color: '#0b7fab',
     tint: '#e0f1f8',

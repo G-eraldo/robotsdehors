@@ -90,7 +90,7 @@ usePageSeo({
             <tbody>
               <tr v-for="p in products" :key="p.slug" class="[&:last-child>*]:border-0">
                 <th scope="row" class="border-b border-line px-4 py-3 font-medium">
-                  <NuxtLink :to="`/${cat.slug}/${p.slug}`" class="hover:text-accent-ink">{{ p.name }}</NuxtLink>
+                  {{ p.name }}
                 </th>
                 <td v-for="col in hub.compare" :key="col.label" class="border-b border-line px-4 py-3 text-ink/80">{{ p.table[col.key] ?? '—' }}</td>
                 <td class="border-b border-line px-4 py-2.5 text-right"><span class="inline-flex items-center gap-2 whitespace-nowrap"><AmazonButton :asin="p.asin" size="sm" label="Voir le prix" /><span v-if="affiliateLinks" class="text-xs text-muted">Lien partenaire</span></span></td>

@@ -2,6 +2,7 @@
 export const guides = [
   {
     "slug": "tondeuse-robot-pente",
+    "featured": true,
     "category": "tondeuse",
     "kicker": "Guide",
     "short": "Tondeuse robot en pente : ce que veulent dire 27 %, 45 % et 80 %",
@@ -204,7 +205,7 @@ export const guides = [
             [
               "Au-delà de 45 %, talus",
               "Mammotion LUBA mini 2 AWD",
-              "80 % annoncés, roues intégrales ; valeur constructeur, pas un essai"
+              "80 % annoncés dans la zone de tonte, 40 % en bordure, roues intégrales ; valeur constructeur, pas un essai"
             ]
           ]
         }
@@ -255,6 +256,7 @@ export const guides = [
         "ul": [
           "Fiches produit Le Robot Idéal des sept modèles cités, valeurs reprises des sites fabricants et d'Amazon.fr, vérifiées le 27/11/2026.",
           "Conversion pourcentage → degrés : arctangente (45 % = 24,2°, 80 % = 38,7°), calcul arithmétique.",
+          "Mammotion LUBA mini 2 AWD 1000 : notice officielle (version 1.0, 01/2026, § 9.1), « Max Slope inside Task Area 80 % (38.6°) » et « Max Slope at Edge 40 % (21.8°) », consultée le 03/12/2026.",
           "Conditions d'abonnement Navimow (29,90 €/an après la première année) : valeur constructeur reprise de la fiche Le Robot Idéal du Navimow i205 AWD, relevée le 27/11/2026 ; non revérifiée sur le site du fabricant le 28/11/2026."
         ]
       },
@@ -368,7 +370,7 @@ export const hubs = {
       { p: 'Partez de votre terrain : surface réelle avec une marge de 20 à 30 %, pente la plus forte, présence d’arbres et de zones séparées. Jardin simple et dégagé : un robot à fil suffit. Pentes fortes, plusieurs zones ou envie de ne rien installer : un robot sans fil (RTK, vision ou LiDAR), en vérifiant la couverture satellite ou mobile.' },
       { p: 'Notez trois choses avant de comparer : **la surface réelle** (et ajoutez 20 à 30 %), **la pente la plus forte**, et **ce qui gêne la vue du ciel** (arbres, murs, abri).' },
       { ul: ['Terrain dégagé, une zone : fil ou RTK.', 'Plusieurs zones, pas envie de poser de fil : RTK avec antenne ou réseau.', 'Beaucoup d’arbres : vision ou LiDAR.', 'Pentes de plus de 35 % : roues motrices intégrales.'] },
-      { p: 'La méthode complète suit ci-dessous ; la comparaison des guidages est dans [avec ou sans fil](/guides/robot-tondeuse-avec-ou-sans-fil).' },
+      { p: 'La méthode complète suit ci-dessous.' },
       { h3: 'Quelle surface de tonte prévoir ?' },
       { p: 'La surface maximale annoncée suppose un terrain simple et un robot qui tond presque tous les jours. Avec des massifs, des recoins ou une pelouse qui pousse vite au printemps, prenez un modèle dont la capacité dépasse votre surface de 20 à 30 %.' },
       { h3: 'Quelle pente le robot doit-il gravir ?' },
@@ -401,7 +403,7 @@ export const hubs = {
   },
   piscine: {
     h1: 'Robots de piscine',
-    metaTitle: 'Robot de piscine : comparatif filaire et sans fil',
+    metaTitle: 'Robot de piscine : choisir selon le bassin',
     description: 'Huit robots de piscine comparés : filaires, sans fil, skimmer solaire. Zones nettoyées, taille de bassin, autonomie et filtration.',
     lead: 'Type de bassin, zones à nettoyer, câble ou batterie : huit robots comparés pour trouver celui qui correspond à votre piscine.',
     updatedAt: '2026-11-28',

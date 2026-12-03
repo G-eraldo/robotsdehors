@@ -12,6 +12,12 @@ const fmt = d => new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month
 const toc = guide.body.filter(b => b.h2).map(b => b.h2)
 const anchor = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 const path = `/guides/${guide.slug}`
+// FAQPage = les questions-réponses affichées dans la section « Questions fréquentes » (« **Question ?** Réponse »).
+const plain = s => s.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/\*+/g, '').trim()
+const faqStart = guide.body.findIndex(b => b.h2 && /questions fréquentes/i.test(b.h2))
+const faqEnd = guide.body.findIndex((b, i) => i > faqStart && b.h2)
+const faq = faqStart < 0 ? [] : guide.body.slice(faqStart + 1, faqEnd < 0 ? undefined : faqEnd)
+  .map(b => b.p?.match(/^\*\*(.+?\?)\*\*\s*(.+)$/)).filter(Boolean).map(([, q, a]) => ({ q: plain(q), a: plain(a) }))
 
 usePageSeo({
   title: guide.metaTitle || guide.title,
@@ -30,7 +36,7 @@ usePageSeo({
     author: { '@type': 'Person', name: site.publisher.name },
     publisher: { '@type': 'Organization', name: site.name, logo: { '@type': 'ImageObject', url: `https://${site.domain}/logo.png` } },
     mainEntityOfPage: `https://${site.domain}${path}`
-  }]
+  }, ...(faq.length ? [{ '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : [])]
 })
 </script>
 
