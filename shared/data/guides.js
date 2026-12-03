@@ -11,7 +11,7 @@ export const guides = [
     "description": "Tondeuse robot et pente : ce que signifient 27 %, 45 % ou 80 %, comment mesurer son terrain et quel robot pour quel dénivelé. Sept modèles documentés.",
     "answer": "Une pente se mesure en pourcentage, pas en degrés : 45 % correspond à 24°, et 80 % à 39°. Aucun robot de notre sélection n'atteint 45° (100 %). Le chiffre constructeur est un maximum sur terrain sec et adhérent ; la motricité, les pneus et l'herbe mouillée comptent autant que la valeur annoncée.",
     "publishedAt": "2026-11-28",
-    "updatedAt": "2026-11-28",
+    "updatedAt": "2026-12-03",
     "products": [
       "worx-landroid-plus-wr165e",
       "bosch-indego-m-plus-700",
@@ -256,7 +256,7 @@ export const guides = [
         "ul": [
           "Fiches produit Le Robot Idéal des sept modèles cités, valeurs reprises des sites fabricants et d'Amazon.fr, vérifiées le 27/11/2026.",
           "Conversion pourcentage → degrés : arctangente (45 % = 24,2°, 80 % = 38,7°), calcul arithmétique.",
-          "Mammotion LUBA mini 2 AWD 1000 : notice officielle (version 1.0, 01/2026, § 9.1), « Max Slope inside Task Area 80 % (38.6°) » et « Max Slope at Edge 40 % (21.8°) », consultée le 03/12/2026.",
+          "Mammotion LUBA mini 2 AWD 1000 : [notice officielle en anglais](https://assets.eu.ctfassets.net/n0e6ajgmrw5w/2G8eWw8DimhQHdFGvcTZEE/73310abf9eaddde9e9a44d4dc46efbde/LUBA_mini_2_AWD_1000_User_Manual_v1.0_EN_202601-2.pdf) (version 1.0 de 01/2026, § 9.1), « Max Slope inside Task Area 80 % (38.6°) » et « Max Slope at Edge 40 % (21.8°) », consultée le 03/12/2026.",
           "Conditions d'abonnement Navimow (29,90 €/an après la première année) : valeur constructeur reprise de la fiche Le Robot Idéal du Navimow i205 AWD, relevée le 27/11/2026 ; non revérifiée sur le site du fabricant le 28/11/2026."
         ]
       },
