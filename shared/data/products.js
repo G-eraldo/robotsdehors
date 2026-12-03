@@ -80,9 +80,9 @@ const raw = [
     specs: [['Guidage', 'NetRTK + vision IA à trois caméras, sans antenne'], ['Surface maximale', '1 000 m²'], ['Pente maximale annoncée', '80 % dans la zone de tonte, 40 % en bordure (notice Mammotion, version 01/2026)'], ['Transmission', 'Roues motrices intégrales'], ['Largeur de coupe', '20 cm + disque de bordure 12 cm'], ['Hauteur de coupe', '20 à 65 mm, réglable dans l’appli'], ['Autonomie', '150 min'], ['Bruit', '58 dB'], ['Connectivité', '4G intégrée, 3 ans de service inclus selon Mammotion']],
     strengths: ['Capacité de pente la plus élevée de la sélection', 'Disque de bordure pour finir les contours', 'Grande autonomie'],
     limits: ['Conditions du service 4G après trois ans non précisées', 'Fonctions antivol non détaillées par le fabricant', 'Robot plus complexe, beaucoup de réglages dans l’appli'],
-    verdict: [{ p: 'Le choix des terrains difficiles. Selon la notice, le robot se connecte par sa carte SIM 4G intégrée ou par Wi-Fi : vérifiez que l’un des deux porte jusqu’au fond du jardin.' }],
+    verdict: [{ p: 'Le choix des terrains difficiles.' }],
     // Notice officielle v1.0 (01/2026), § 3.2 et 3.4 ; page Mammotion du modèle, lue le 03/12/2026.
-    guidanceNote: 'Mammotion annonce que ce positionnement n’est pas affecté par les zones couvertes, comme les arbres ou les auvents ; Le Robot Idéal ne l’a pas testé. La notice demande une station de charge dégagée (ni arbre ni bâtiment à moins de 1,5 m) et une connexion par carte SIM 4G intégrée ou par Wi-Fi.',
+    guidanceNote: 'Mammotion annonce que ce positionnement n’est pas affecté par les zones couvertes, comme les arbres ou les auvents ; Le Robot Idéal ne l’a pas testé. La notice demande une station de charge dégagée : ni arbre ni bâtiment à moins de 1,5 m à gauche, à droite et devant elle. L’association à l’application se fait par la carte SIM 4G intégrée ou par Wi-Fi.',
     sourceUrl: 'https://eu.mammotion.com/products/luba-mini-2-awd-1000-robot-lawn-mower', sourceLabel: 'site Mammotion Europe'
   },
   {
