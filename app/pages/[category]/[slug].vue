@@ -20,7 +20,7 @@ const sourceHref = isAmazonSource ? (amazonUrl(product.asin, useRuntimeConfig().
 const affiliateLinks = Boolean(useRuntimeConfig().public.amazonTag)
 const faq = productFaq(product)
 usePageSeo({
-  title: product.name.length > 34 ? product.name : `${product.name} : avis et fiche`,
+  title: product.seoTitle || (product.name.length > 34 ? product.name : `${product.name} : avis et fiche`),
   description: `${product.name} (${product.type}) : ${product.bestFor}`.slice(0, 158),
   path,
   breadcrumbs: [[cat.label, `/${cat.slug}`], [product.name, path]],
