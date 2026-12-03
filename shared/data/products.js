@@ -17,7 +17,7 @@ const raw = [
     specs: [['Guidage', 'Fil périphérique (130 m et 180 cavaliers fournis)'], ['Surface maximale', '500 m² (usage idéal annoncé 500 à 600 m²)'], ['Pente maximale', '35 %'], ['Largeur de coupe', '18 cm'], ['Batterie', 'PowerShare 20 V 2 Ah'], ['Capteur de pluie', 'Oui'], ['Appli', 'Oui, via Wi-Fi']],
     strengths: ['Format adapté aux petits terrains', 'Batterie compatible avec l’outillage PowerShare de la marque', 'Appli et capteur de pluie'],
     limits: ['Fil à poser soi-même : compter une demi-journée ou plus', 'Hauteur de coupe non confirmée par une source officielle', 'Page fabricant indisponible au moment de la vérification'],
-    seoTitle: 'Worx Landroid WR165E : défauts connus et verdict', checkedAt: '2026-12-03',
+    checkedAt: '2026-12-03',
     verdict: [
       { p: 'Notre avis : un bon robot pour une pelouse simple de moins de 500 m², à condition d’accepter un peu de bricolage. Le fil ne dépend ni du GPS ni de la couverture réseau, mais il demande une demi-journée de pose, puis des réparations de temps en temps : un coup de bêche ou une taupe, et le robot s’arrête sur l’erreur « fil coupé ». Worx fournit des raccords, et son support conseille de chercher la coupure avec un détecteur de boucle ou un simple poste radio AM.' },
       { p: 'L’autre plainte qui revient chez les propriétaires de Landroid, c’est le Wi-Fi. L’appli affiche parfois le robot hors ligne alors qu’il capte, et Worx reconnaît qu’une station trop loin de la box rend la liaison instable. Si votre box est à l’autre bout de la maison, prévoyez un répéteur extérieur avant de commander.' },
