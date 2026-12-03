@@ -18,7 +18,7 @@ const isAmazonSource = product.sourceUrl.startsWith('https://www.amazon.fr/')
 const sourceHref = isAmazonSource ? (amazonUrl(product.asin, useRuntimeConfig().public.amazonTag) || product.sourceUrl) : product.sourceUrl
 const faq = productFaq(product)
 usePageSeo({
-  title: product.name.length > 34 ? product.name : `${product.name} : avis et fiche`,
+  title: product.seoTitle || (product.name.length > 34 ? product.name : `${product.name} : avis et fiche`),
   description: `${product.name} (${product.type}) : ${product.bestFor}`.slice(0, 158),
   path,
   breadcrumbs: [[cat.label, `/${cat.slug}`], [product.name, path]],
