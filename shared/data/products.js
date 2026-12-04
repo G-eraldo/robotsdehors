@@ -17,7 +17,7 @@ const raw = [
     specs: [['Guidage', 'Fil périphérique (130 m et 180 cavaliers fournis)'], ['Surface maximale', '500 m² (usage idéal annoncé 500 à 600 m²)'], ['Pente maximale', '35 %'], ['Largeur de coupe', '18 cm'], ['Batterie', 'PowerShare 20 V 2 Ah'], ['Capteur de pluie', 'Oui'], ['Appli', 'Oui, via Wi-Fi']],
     strengths: ['Format adapté aux petits terrains', 'Batterie compatible avec l’outillage PowerShare de la marque', 'Appli et capteur de pluie'],
     limits: ['Fil à poser soi-même : compter une demi-journée ou plus', 'Hauteur de coupe non confirmée par une source officielle', 'Page fabricant indisponible au moment de la vérification'],
-    seoTitle: 'Worx Landroid WR165E : défauts connus et verdict', checkedAt: '2026-12-03',
+    checkedAt: '2026-12-03',
     verdict: [
       { p: 'Notre avis : un bon robot pour une pelouse simple de moins de 500 m², à condition d’accepter un peu de bricolage. Le fil ne dépend ni du GPS ni de la couverture réseau, mais il demande une demi-journée de pose, puis des réparations de temps en temps : un coup de bêche ou une taupe, et le robot s’arrête sur l’erreur « fil coupé ». Worx fournit des raccords, et son support conseille de chercher la coupure avec un détecteur de boucle ou un simple poste radio AM.' },
       { p: 'L’autre plainte qui revient chez les propriétaires de Landroid, c’est le Wi-Fi. L’appli affiche parfois le robot hors ligne alors qu’il capte, et Worx reconnaît qu’une station trop loin de la box rend la liaison instable. Si votre box est à l’autre bout de la maison, prévoyez un répéteur extérieur avant de commander.' },
@@ -75,12 +75,16 @@ const raw = [
     slug: 'mammotion-luba-mini-2-awd-1000', category: 'tondeuse', brand: 'Mammotion', model: 'LUBA mini 2 AWD 1000', name: 'Mammotion LUBA mini 2 AWD', asin: 'B0GL27NDQB',
     type: 'Sans fil : RTK réseau + vision',
     bestFor: 'Pour un terrain jusqu’à 1 000 m² très pentu, sans antenne à installer, avec module 4G intégré.',
-    keySpecs: [['Surface max', '1 000 m²'], ['Pente annoncée', '80 %'], ['Hauteur de coupe', '20 à 65 mm'], ['Autonomie', '150 min']],
-    table: { guidage: 'NetRTK + vision', surface: '1 000 m²', pente: '80 %', hauteur: '20–65 mm' },
-    specs: [['Guidage', 'NetRTK + vision IA à trois caméras, sans antenne'], ['Surface maximale', '1 000 m²'], ['Pente maximale annoncée', '80 %'], ['Transmission', 'Roues motrices intégrales'], ['Largeur de coupe', '20 cm + disque de bordure 12 cm'], ['Hauteur de coupe', '20 à 65 mm, réglable dans l’appli'], ['Autonomie', '150 min'], ['Bruit', '58 dB'], ['Connectivité', '4G intégrée, 3 ans de service inclus selon Mammotion']],
+    keySpecs: [['Surface max', '1 000 m²'], ['Pente annoncée', '80 % (40 % en bordure)'], ['Hauteur de coupe', '20 à 65 mm'], ['Autonomie', '150 min']],
+    table: { guidage: 'NetRTK + vision', surface: '1 000 m²', pente: '80 % (40 % en bordure)', hauteur: '20–65 mm' },
+    specs: [['Guidage', 'NetRTK + vision IA à trois caméras, sans antenne'], ['Surface maximale', '1 000 m²'], ['Pente maximale annoncée', '80 % dans la zone de tonte, 40 % en bordure (notice Mammotion EN, version 1.0 de 01/2026)'], ['Transmission', 'Roues motrices intégrales'], ['Largeur de coupe', '20 cm + disque de bordure 12 cm'], ['Hauteur de coupe', '20 à 65 mm, réglable dans l’appli'], ['Autonomie', '150 min'], ['Bruit', '58 dB'], ['Connectivité', '4G intégrée, 3 ans de service inclus selon Mammotion']],
     strengths: ['Capacité de pente la plus élevée de la sélection', 'Disque de bordure pour finir les contours', 'Grande autonomie'],
     limits: ['Conditions du service 4G après trois ans non précisées', 'Fonctions antivol non détaillées par le fabricant', 'Robot plus complexe, beaucoup de réglages dans l’appli'],
-    verdict: [{ p: 'Le choix des terrains difficiles. Vérifiez la couverture mobile au fond du jardin : elle conditionne le positionnement réseau.' }],
+    verdict: [{ p: 'Le choix des terrains difficiles.' }],
+    // Notice officielle EN v1.0 (couverture et journal des révisions : 01/2026), § 3.2 et 3.4 ; page Mammotion du modèle ; lues le 03/12/2026.
+    // https://assets.eu.ctfassets.net/n0e6ajgmrw5w/2G8eWw8DimhQHdFGvcTZEE/73310abf9eaddde9e9a44d4dc46efbde/LUBA_mini_2_AWD_1000_User_Manual_v1.0_EN_202601-2.pdf
+    checkedAt: '2026-12-03',
+    guidanceNote: 'Mammotion annonce que ce positionnement n’est pas affecté par les zones couvertes, comme les arbres ou les auvents ; Le Robot Idéal ne l’a pas testé. La notice demande une station de charge dégagée : ni arbre ni bâtiment à moins de 1,5 m à gauche, à droite et devant elle. L’association à l’application se fait par la carte SIM 4G intégrée ou par Wi-Fi.',
     sourceUrl: 'https://eu.mammotion.com/products/luba-mini-2-awd-1000-robot-lawn-mower', sourceLabel: 'site Mammotion Europe'
   },
   {

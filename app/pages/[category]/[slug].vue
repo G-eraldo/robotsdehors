@@ -20,7 +20,7 @@ const sourceHref = isAmazonSource ? (amazonUrl(product.asin, useRuntimeConfig().
 const affiliateLinks = Boolean(useRuntimeConfig().public.amazonTag)
 const faq = productFaq(product)
 usePageSeo({
-  title: product.seoTitle || (product.name.length > 34 ? product.name : `${product.name} : avis et fiche`),
+  title: product.seoTitle || `${product.name} : fiche technique`,
   description: `${product.name} (${product.type}) : ${product.bestFor}`.slice(0, 158),
   path,
   breadcrumbs: [[cat.label, `/${cat.slug}`], [product.name, path]],
@@ -85,7 +85,7 @@ usePageSeo({
         <h2 class="mt-14 text-[1.6rem] font-semibold tracking-[-0.02em]">Quelles sont ses caractéristiques ?</h2>
         <dl class="mt-4 divide-y divide-line overflow-hidden rounded-[var(--radius-card)] bg-surface shadow-card">
           <div v-for="[k, v] in product.specs" :key="k" class="grid grid-cols-[minmax(0,11rem)_1fr] gap-4 px-5 py-3 text-[0.95rem]">
-            <dt class="text-muted">{{ k }}</dt><dd class="font-medium">{{ v }}</dd>
+            <dt class="text-muted">{{ k }}</dt><dd class="font-medium"><NuxtLink v-if="cat.specGuides?.[k]" :to="`/guides/${cat.specGuides[k]}`" class="underline underline-offset-2 hover:text-accent-ink">{{ v }}</NuxtLink><template v-else>{{ v }}</template></dd>
           </div>
         </dl>
         <p class="mt-3 text-xs text-muted">
