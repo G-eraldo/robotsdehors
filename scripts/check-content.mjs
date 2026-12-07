@@ -3,6 +3,7 @@ import { products } from '../shared/data/products.js'
 import { guides, hubs } from '../shared/data/guides.js'
 import { categories } from '../shared/data/site.js'
 import { existsSync } from 'node:fs'
+import assert from 'node:assert/strict'
 
 const errors = []
 const slugs = new Set()
@@ -45,6 +46,8 @@ function figures (text) {
   for (const m of t.matchAll(figRe)) for (const n of [m[1], m[2]].filter(Boolean)) out.add(`${normNum(n)} ${normUnit(m[3])}`)
   return out
 }
+// Auto-test de l’extracteur (plages, espaces fines, dB(A), liens ignorés).
+assert.deepEqual([...figures('1 000 m², 20 à 30 %, 59 dB(A), 1 an, [notice](https://x.fr/500-m²)')], ['1000 m²', '20 %', '30 %', '59 dB', '1 an'])
 const textOf = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(textOf).join('\n') : v && typeof v === 'object' ? Object.values(v).map(textOf).join('\n') : ''
 const productFigures = new Map(products.map(p => [p.slug, figures(textOf(p))]))
 for (const g of guides.filter(g => g.publishedAt >= RULES_SINCE)) {
@@ -64,6 +67,7 @@ for (const g of guides.filter(g => g.publishedAt >= RULES_SINCE)) {
       // Colonne d’un produit (en-tête = nom du produit) : ses chiffres doivent être les siens.
       const cols = b.table.head.map(h => products.find(p => slugsOfGuide.includes(p.slug) && h.includes(p.name)))
       for (const row of b.table.rows) row.forEach((cell, c) => check(cell, cols[c] ? productFigures.get(cols[c].slug) : union, cols[c] ? `tableau, colonne ${cols[c].name}` : 'tableau'))
+    // shortcut: hors tableau, un chiffre est comparé à tous les produits du guide, pas au modèle nommé ; à affiner si une page en cite plus de deux.
     } else check(textOf({ ...b, products: undefined, offer: undefined, chart: undefined }), union, 'texte')
   }
 }
