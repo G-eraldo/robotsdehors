@@ -19,6 +19,11 @@ pnpm check:seo       # démarre le serveur compilé et contrôle toutes les page
 
 Garde-fou : `check:content` refuse un encadré produit (`{ offer: slug }`) hors catalogue, une page mère inconnue et un title ou une description de guide en double ; `check:seo` refuse un lien Amazon sans l’identifiant ou avec un autre, une page sans mention d’affiliation, un title ou une description en double, une page fille sans lien vers sa page mère (`parent`) et une page orpheline.
 
+Garde-fou marchand (depuis le 07/12/2026) :
+- `check:content`, pour chaque guide publié depuis le 07/12/2026 : un visuel utile est exigé (bloc `chart` tiré du catalogue ou bloc `image` aux droits confirmés). Chaque valeur chiffrée avec unité (m², %, °, dB, min, mm, cm, m, h, ans) doit figurer dans la ligne de catalogue d’un produit cité, dans la colonne de ce produit pour les tableaux, ou dans `editorialFigures` avec sa justification (marge éditoriale déclarée).
+- `check:seo`, sur toutes les pages rendues : sont refusés un prix en euros, une promotion ou une réduction, une allégation de test (« non testé » reste permis), une image hébergée par Amazon et un ASIN hors catalogue.
+- Contrôle de production en lecture seule : `CHECK_URL=https://lerobotideal.fr pnpm check:seo` exige l’identifiant `lerobotideal-21` sur chaque lien Amazon.
+
 Après une mise en ligne vérifiée : `pnpm indexnow /chemin …` prévient Bing (IndexNow) des pages nouvelles ou modifiées.
 
 ## Où sont les contenus

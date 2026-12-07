@@ -87,7 +87,7 @@ usePageSeo({
           </nav>
           <NuxtLink :to="`/${cat.slug}`" class="press block rounded-[var(--radius-card)] p-5 text-sm" :style="{ background: cat.tint }">
             <span class="font-semibold">La sélection {{ cat.label.toLowerCase() }}</span>
-            <span class="mt-1 block text-ink/70">Comparer les modèles vérifiés →</span>
+            <span class="mt-1 block text-ink/70">Comparer les modèles documentés →</span>
           </NuxtLink>
         </div>
       </aside>
