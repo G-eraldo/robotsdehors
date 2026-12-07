@@ -17,6 +17,10 @@ pnpm build
 pnpm check:seo       # démarre le serveur compilé et contrôle toutes les pages (title, H1, canonical, liens Amazon)
 ```
 
+Garde-fou : `check:content` refuse un encadré produit (`{ offer: slug }`) hors catalogue, une page mère inconnue et un title ou une description de guide en double ; `check:seo` refuse un lien Amazon sans l’identifiant ou avec un autre, une page sans mention d’affiliation, un title ou une description en double, une page fille sans lien vers sa page mère (`parent`) et une page orpheline.
+
+Après une mise en ligne vérifiée : `pnpm indexnow /chemin …` prévient Bing (IndexNow) des pages nouvelles ou modifiées.
+
 ## Où sont les contenus
 
 - `shared/data/site.js` : identité, éditeur, rubriques et couleurs.
