@@ -11,7 +11,7 @@ export const guides = [
     "description": "Tondeuse robot et pente : ce que signifient 27 %, 45 % ou 80 %, comment mesurer son terrain et quel robot pour quel dénivelé. Sept modèles documentés.",
     "answer": "Une pente se mesure en pourcentage, pas en degrés : 45 % correspond à 24°, et 80 % à 39°. Aucun robot de notre sélection n'atteint 45° (100 %). Le chiffre constructeur est un maximum sur terrain sec et adhérent ; la motricité, les pneus et l'herbe mouillée comptent autant que la valeur annoncée.",
     "publishedAt": "2026-11-28",
-    "updatedAt": "2026-12-03",
+    "updatedAt": "2026-12-07",
     "products": [
       "worx-landroid-plus-wr165e",
       "bosch-indego-m-plus-700",
@@ -153,7 +153,7 @@ export const guides = [
               "80 % annoncés",
               "Roues motrices intégrales",
               "20 cm + bordure 12 cm",
-              "58 dB"
+              "Valeurs divergentes"
             ]
           ]
         }

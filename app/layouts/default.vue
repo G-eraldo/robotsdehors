@@ -1,5 +1,6 @@
 <script setup>
 import { site, categories, legalLinks } from '#shared/data/site.js'
+import { partnerNames } from '#shared/data/products.js'
 
 const config = useRuntimeConfig()
 const live = config.public.siteLive === true || config.public.siteLive === 'true'
@@ -52,6 +53,7 @@ const year = new Date().getFullYear()
           <p class="mt-3 max-w-sm text-sm leading-relaxed text-muted">{{ site.description }}</p>
           <p class="mt-4 max-w-sm text-xs leading-relaxed text-muted">
             En tant que Partenaire Amazon, {{ site.name }} réalise un bénéfice sur les achats remplissant les conditions requises.
+            <template v-if="partnerNames.length">Les liens vers {{ partnerNames.join(', ') }} sont aussi des liens partenaires (Impact).</template>
             Cela ne change pas le prix payé. <NuxtLink to="/affiliation" class="underline underline-offset-2">En savoir plus</NuxtLink>.
           </p>
         </div>

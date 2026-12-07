@@ -1,7 +1,10 @@
+<script setup>
+import { partnerNames } from '#shared/data/products.js'
+</script>
 <template>
-  <SimplePage title="Notre méthode : le terrain décide, pas la fiche" meta-title="Notre méthode : le terrain décide" updated-at="2026-11-29" path="/methode" description="Comment Le Robot Idéal documente une tondeuse ou un robot de piscine : parcelle mesurée, guidage expliqué, valeur constructeur remise dans son contexte.">
+  <SimplePage title="Notre méthode : le terrain décide, pas la fiche" meta-title="Notre méthode : le terrain décide" updated-at="2026-12-07" path="/methode" description="Comment Le Robot Idéal documente une tondeuse ou un robot de piscine : parcelle mesurée, guidage expliqué, valeur constructeur remise dans son contexte.">
     <p>Un robot de jardin est acheté pour une parcelle, pas pour un tableau de caractéristiques. Deux jardins de 800 m² peuvent exiger deux machines opposées selon la pente, les passages étroits et l'ombre. Le Robot Idéal décrit donc le terrain avant de présenter un modèle.</p>
-    <p><strong>Transparence :</strong> les liens marchands de ce site sont affiliés à Amazon. En tant que Partenaire Amazon, Le Robot Idéal réalise un bénéfice sur les achats remplissant les conditions requises. Les pages qui en contiennent un le signalent avant le bouton. Le fonctionnement du financement est décrit sur la page <NuxtLink to="/affiliation">Affiliation</NuxtLink>.</p>
+    <p><strong>Transparence :</strong> les liens marchands de ce site sont affiliés à Amazon<template v-if="partnerNames.length"> et, sur certaines fiches, à {{ partnerNames.join(', ') }} via la plateforme Impact</template>. En tant que Partenaire Amazon, Le Robot Idéal réalise un bénéfice sur les achats remplissant les conditions requises. Les pages qui en contiennent un le signalent avant le bouton. Le fonctionnement du financement est décrit sur la page <NuxtLink to="/affiliation">Affiliation</NuxtLink>.</p>
     <h2>1. La parcelle, mesurée et non estimée</h2>
     <p>Trois chiffres reviennent dans chaque guide : la surface réellement tondue (pas la surface du terrain, qui inclut maison, terrasse et massifs), la pente la plus forte, et la largeur du passage le plus étroit. S'y ajoutent les obstacles : arbres, jeux, mobilier, animaux.</p>
     <p>Une pente se mesure en pourcentage, avec un niveau et un mètre : hauteur divisée par distance horizontale. Un robot annoncé à 45 % ne monte pas 45 degrés — c'est 24°. La confusion est fréquente et coûte cher.</p>
@@ -23,6 +26,6 @@
     <p>Aucun test que personne n'a réalisé, aucune note chiffrée sans protocole, aucun prix recopié d'une page marchande. Le site ne publie pas non plus de conseil d'installation électrique ni de traitement d'eau : la notice du fabricant et un professionnel priment.</p>
     <h2>7. Corrections</h2>
     <p>Les gammes changent vite, et une référence en fin de série peut rester en vente chez un revendeur. Nous signalons ces situations plutôt que de les masquer. Une erreur se signale par la <NuxtLink to="/contact">page Contact</NuxtLink> ; la correction est datée sur la page concernée.</p>
-    <p><em>Méthode valable pour les deux rubriques : robots tondeuses et robots de piscine. Dernière révision : 29 novembre 2026.</em></p>
+    <p><em>Méthode valable pour les deux rubriques : robots tondeuses et robots de piscine. Dernière révision : 7 décembre 2026.</em></p>
   </SimplePage>
 </template>

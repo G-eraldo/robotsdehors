@@ -2,6 +2,7 @@
 import { products } from '../shared/data/products.js'
 import { guides, hubs } from '../shared/data/guides.js'
 import { categories } from '../shared/data/site.js'
+import { existsSync } from 'node:fs'
 
 const errors = []
 const slugs = new Set()
@@ -12,6 +13,8 @@ for (const p of products) {
   if (!categories.some(c => c.key === p.category)) errors.push(`${p.slug} : catégorie inconnue`)
   for (const k of ['bestFor', 'type', 'sourceUrl', 'checkedAt']) if (!p[k]) errors.push(`${p.slug} : ${k} manquant`)
   if (!p.strengths?.length || !p.limits?.length) errors.push(`${p.slug} : points forts/limites manquants`)
+  if (p.partner && (!p.partner.name || (p.partner.url && !/^https:\/\/(?!www\.amazon\.)[^/\s]+\/\S+$/.test(p.partner.url)))) errors.push(`${p.slug} : lien partenaire invalide`)
+  if (p.image && (!p.image.alt || !p.image.caption || !p.image.credit || !p.image.src?.startsWith('/images/') || !existsSync(`public${p.image.src}`))) errors.push(`${p.slug} : image sans fichier, alt, légende ou crédit`)
 }
 for (const g of guides) for (const s of g.products || []) if (!slugs.has(s)) errors.push(`guide ${g.slug} : produit inconnu ${s}`)
 for (const c of categories) {

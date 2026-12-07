@@ -18,6 +18,7 @@ const isAmazonSource = product.sourceUrl.startsWith('https://www.amazon.fr/')
 const sourceHref = isAmazonSource ? (amazonUrl(product.asin, useRuntimeConfig().public.amazonTag) || product.sourceUrl) : product.sourceUrl
 // Libellé affiché seulement quand le lien est réellement un lien partenaire (tag configuré).
 const affiliateLinks = Boolean(useRuntimeConfig().public.amazonTag)
+const partner = product.partner?.url ? product.partner : null // lien partenaire du fabricant (Impact), affiché seulement s'il est renseigné
 const faq = productFaq(product)
 usePageSeo({
   title: product.seoTitle || `${product.name} : fiche technique`,
@@ -34,8 +35,11 @@ usePageSeo({
 
     <section class="mt-6 grid items-center gap-8 md:grid-cols-[1.05fr_1fr] md:gap-12">
       <figure class="overflow-hidden rounded-[2rem] bg-surface shadow-card">
-        <div class="aspect-[4/3]"><ProductArt :kind="product.category" :tint="cat.tint" :color="cat.color" /></div>
-        <figcaption class="px-5 pb-4 text-xs text-muted">Illustration générique, pas une photo du modèle.</figcaption>
+        <div class="aspect-[4/3]">
+          <img v-if="product.image" :src="product.image.src" :alt="product.image.alt" width="1200" height="805" class="h-full w-full object-cover">
+          <ProductArt v-else :kind="product.category" :tint="cat.tint" :color="cat.color" />
+        </div>
+        <figcaption class="px-5 pb-4 text-xs text-muted">{{ product.image ? `${product.image.caption} · © ${product.image.credit}` : 'Illustration générique, pas une photo du modèle.' }}</figcaption>
       </figure>
       <div>
         <p class="text-sm font-medium uppercase tracking-[0.08em]" :style="{ color: cat.color }">{{ product.brand }} · {{ product.type }}</p>
@@ -53,10 +57,11 @@ usePageSeo({
             <dd class="mt-0.5 font-semibold tracking-[-0.01em]">{{ v }}</dd>
           </div>
         </dl>
-        <AffiliateDisclosure class="mt-6" />
+        <AffiliateDisclosure class="mt-6" :partner="partner?.name" />
         <div class="mt-7 flex flex-wrap items-center gap-4">
           <AmazonButton :asin="product.asin" size="lg" />
-          <p class="text-xs leading-snug text-muted">Lien partenaire Amazon.<br>Prix et disponibilité sur la page du marchand.</p>
+          <a v-if="partner" :href="partner.url" target="_blank" rel="sponsored nofollow noopener" class="press inline-flex items-center rounded-full border border-ink px-6 py-3.5 font-medium hover:bg-ink/5">Voir le prix chez {{ partner.name }}</a>
+          <p class="text-xs leading-snug text-muted">{{ partner ? `Liens partenaires Amazon et ${partner.name}.` : 'Lien partenaire Amazon.' }}<br>Prix et disponibilité sur la page du marchand.</p>
         </div>
         <p class="mt-5 text-xs text-muted">Fiche rédigée par <NuxtLink to="/a-propos" class="underline underline-offset-2 hover:text-ink">{{ site.publisher.name }}</NuxtLink> · données vérifiées le {{ checked }}</p>
       </div>
@@ -108,7 +113,8 @@ usePageSeo({
           <p class="text-sm font-semibold">{{ product.name }}</p>
           <p class="mt-1 text-xs text-muted">{{ product.model }}</p>
           <AmazonButton class="mt-4 w-full" :asin="product.asin" />
-          <p v-if="affiliateLinks" class="mt-2 text-center text-xs text-muted">Lien partenaire</p>
+          <a v-if="partner" :href="partner.url" target="_blank" rel="sponsored nofollow noopener" class="press mt-2 inline-flex w-full justify-center rounded-full border border-ink px-4 py-2.5 text-sm font-medium hover:bg-ink/5">Voir chez {{ partner.name }}</a>
+          <p v-if="affiliateLinks || partner" class="mt-2 text-center text-xs text-muted">{{ partner ? 'Liens partenaires' : 'Lien partenaire' }}</p>
         </div>
       </aside>
     </div>
