@@ -8,6 +8,9 @@ const guide = guideBySlug(route.params.slug)
 if (!guide) throw createError({ statusCode: 404, statusMessage: 'Guide introuvable', fatal: true })
 const cat = categoryByKey(guide.category)
 const related = (guide.products || []).map(productBySlug).filter(Boolean)
+// Encadrés produit ({ offer }) : la divulgation s’affiche avant la réponse courte, donc avant le premier lien marchand.
+const offers = guide.body.filter(b => b.offer).map(b => productBySlug(b.offer)).filter(Boolean)
+const offerPartner = [...new Set(offers.filter(p => p.partner?.url).map(p => p.partner.name))].join(', ')
 const fmt = d => new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
 const toc = guide.body.filter(b => b.h2).map(b => b.h2)
 const anchor = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
@@ -52,6 +55,7 @@ usePageSeo({
 
     <div class="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1fr)_17rem]">
       <article class="min-w-0 max-w-3xl">
+        <AffiliateDisclosure v-if="offers.length" class="mb-6" :partner="offerPartner" />
         <aside v-if="guide.answer" class="mb-10 rounded-[var(--radius-card)] p-6" :style="{ background: cat.tint }">
           <p class="text-xs font-semibold uppercase tracking-[0.08em]" :style="{ color: cat.color }">La réponse courte</p>
           <p class="mt-2 text-[1.08rem] leading-relaxed">{{ guide.answer }}</p>

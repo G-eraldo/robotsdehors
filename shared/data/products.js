@@ -48,7 +48,9 @@ const raw = [
     verdict: [{ p: 'Un robot filaire simple pour les grands jardins, sans dépendance à une appli. Vérifiez la disponibilité : c’est une gamme en fin de cycle chez certains revendeurs.' }]
   },
   {
-    slug: 'segway-navimow-i205-awd', category: 'tondeuse', brand: 'Segway', model: 'Navimow i205 AWD (avec Garage S)', name: 'Segway Navimow i205 AWD', asin: 'B0GDZ3W3PZ',
+    // ASIN remplacé le 07/12/2026 : B0GDZ3W3PZ affichait « Actuellement indisponible ». B0GM8DMHLT = même lot i205 AWD + Garage S,
+    // en stock, vendu par Navimow EU Official Store (amazon.fr relu le 07/12/2026).
+    slug: 'segway-navimow-i205-awd', category: 'tondeuse', brand: 'Segway', model: 'Navimow i205 AWD (avec Garage S)', name: 'Segway Navimow i205 AWD', asin: 'B0GM8DMHLT', guide: 'mammotion-ou-segway-navimow',
     type: 'Sans fil : RTK réseau + caméra',
     bestFor: 'Pour un jardin jusqu’à 500 m² en pente, sans fil ni antenne à installer, avec trois roues motrices.',
     keySpecs: [['Surface max', '500 m²'], ['Pente max', '45 %'], ['Hauteur de coupe', '20 à 60 mm'], ['Antenne RTK', 'Aucune (réseau)']],
@@ -56,7 +58,8 @@ const raw = [
     specs: [['Guidage', 'EFLS : réseau RTK (NRTK) + caméra 140°, sans fil ni antenne'], ['Surface maximale', '500 m²'], ['Pente maximale', '45 %'], ['Transmission', '3 roues motrices'], ['Largeur de coupe', '18 cm'], ['Hauteur de coupe', '20 à 60 mm, réglage manuel'], ['Autonomie', '60 min'], ['Bruit', '59 dB'], ['Antivol', 'Suivi GPS, alarmes de levage et de sortie de zone, code PIN'], ['Connectivité', 'Connect+ cellulaire gratuit 1 an, puis 29,90 €/an selon Navimow'], ['Inclus', 'Garage S']],
     strengths: ['Aucune installation de fil ni d’antenne', 'Motricité intégrale pour les pentes', 'Antivol complet'],
     limits: ['Abonnement cellulaire payant après la première année', 'Petite surface pour un robot de ce type', 'Hauteur de coupe à régler à la main'],
-    verdict: [{ p: 'Le plus simple à mettre en route de la sélection : pas de fil, pas d’antenne. Le positionnement réseau suppose une bonne couverture mobile au jardin.' }],
+    verdict: [{ p: 'Le plus simple à mettre en route de la sélection : pas de fil, pas d’antenne. Le positionnement réseau suppose une bonne couverture mobile au jardin.' }, { p: 'Vous hésitez avec un Mammotion ? Voir [Mammotion ou Segway Navimow](/guides/mammotion-ou-segway-navimow).' }],
+    checkedAt: '2026-12-07',
     sourceUrl: 'https://fr.navimow.com/products/navimow-i2-awd-robot-lawn-mower', sourceLabel: 'site Navimow France'
   },
   {
@@ -72,7 +75,9 @@ const raw = [
     sourceUrl: 'https://www.ecovacs.com/fr/goat-robotic-lawn-mower/goat-o600-rtk', sourceLabel: 'site Ecovacs France'
   },
   {
-    slug: 'mammotion-luba-mini-2-awd-1000', category: 'tondeuse', brand: 'Mammotion', model: 'LUBA mini 2 AWD 1000', name: 'Mammotion LUBA mini 2 AWD', asin: 'B0GL27NDQB',
+    // ASIN remplacé le 07/12/2026 : B0GL27NDQB (variante « avec support de nettoyage ») affichait « Actuellement indisponible ».
+    // B0GJ5T8DRC = « MAMMOTION LUBA Mini 2 AWD 1000 Robot Tondeuse », en stock, vendu par Mammotion Technik (amazon.fr relu le 07/12/2026).
+    slug: 'mammotion-luba-mini-2-awd-1000', category: 'tondeuse', brand: 'Mammotion', model: 'LUBA mini 2 AWD 1000', name: 'Mammotion LUBA mini 2 AWD', asin: 'B0GJ5T8DRC', guide: 'mammotion-ou-segway-navimow',
     type: 'Sans fil : RTK réseau + vision',
     bestFor: 'Pour un terrain jusqu’à 1 000 m² très pentu, sans antenne à installer, avec module 4G intégré.',
     keySpecs: [['Surface max', '1 000 m²'], ['Pente annoncée', '80 % (40 % en bordure)'], ['Hauteur de coupe', '20 à 65 mm'], ['Autonomie', '150 min']],
@@ -80,7 +85,7 @@ const raw = [
     specs: [['Guidage', 'NetRTK + vision IA à trois caméras, sans antenne'], ['Surface maximale', '1 000 m²'], ['Pente maximale annoncée', '80 % dans la zone de tonte, 40 % en bordure (notice Mammotion EN, version 1.0 de 01/2026)'], ['Transmission', 'Roues motrices intégrales'], ['Largeur de coupe', '20 cm + disque de bordure 12 cm'], ['Hauteur de coupe', '20 à 65 mm, réglable dans l’appli'], ['Autonomie', '150 min'], ['Connectivité', '4G intégrée, 3 ans de service inclus selon Mammotion']],
     strengths: ['Capacité de pente la plus élevée de la sélection', 'Disque de bordure pour finir les contours', 'Grande autonomie'],
     limits: ['Abonnement 4G requis après les trois ans offerts, tarif non publié sur la fiche du modèle', 'Antivol limité à une alerte de l’appli (robot déplacé à plus de 50 m) et au suivi GPS ; la notice ne mentionne pas d’alarme sonore', 'Robot plus complexe, beaucoup de réglages dans l’appli'],
-    verdict: [{ p: 'Le choix des terrains difficiles.' }],
+    verdict: [{ p: 'Le choix des terrains difficiles.' }, { p: 'Vous hésitez avec un Navimow ? Voir [Mammotion ou Segway Navimow](/guides/mammotion-ou-segway-navimow).' }],
     // Notice officielle EN v1.0 (couverture et journal des révisions : 01/2026), § 3.2, 3.4, 5.4 et 9.1 ; page Mammotion du modèle ; relues le 07/12/2026.
     // https://assets.eu.ctfassets.net/n0e6ajgmrw5w/2G8eWw8DimhQHdFGvcTZEE/73310abf9eaddde9e9a44d4dc46efbde/LUBA_mini_2_AWD_1000_User_Manual_v1.0_EN_202601-2.pdf
     checkedAt: '2026-12-07',

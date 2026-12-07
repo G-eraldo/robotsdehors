@@ -352,13 +352,79 @@ export const guides = [
       }
     ]
   },
+  // ——— Comparatif de marques (sous-silo « sans fil », page mère : robot-tondeuse-avec-ou-sans-fil) ———
+  // Pilote « guide des premiers euros » du 07/12/2026. Faits : lignes du catalogue (products.js) et pages fabricants relues le 07/12/2026.
+  {
+    slug: 'mammotion-ou-segway-navimow', category: 'tondeuse', parent: 'robot-tondeuse-avec-ou-sans-fil',
+    kicker: 'Comparatif', short: 'Mammotion ou Navimow ?',
+    title: 'Mammotion ou Segway Navimow : LUBA mini 2 AWD ou i205 AWD ?',
+    metaTitle: 'Mammotion ou Segway Navimow : lequel choisir ?',
+    description: 'LUBA mini 2 AWD 1000 contre Navimow i205 AWD : surface, pente, autonomie, antivol et abonnement comparés sur les données des fabricants.',
+    publishedAt: '2026-12-07', updatedAt: '2026-12-07',
+    answer: 'Jardin de moins de 400 m² avec des pentes sous 45 % : le Segway Navimow i205 AWD suffit, avec un antivol plus complet. Au-delà de 400 m², au-delà de 45 % de pente ou avec beaucoup de bordures à finir : le Mammotion LUBA mini 2 AWD 1000. Les deux se positionnent par le réseau mobile : sans bonne couverture 4G au jardin, aucun des deux.',
+    products: ['mammotion-luba-mini-2-awd-1000', 'segway-navimow-i205-awd'],
+    body: [
+      { h2: 'Le match en un tableau' },
+      { table: { head: ['', 'Mammotion LUBA mini 2 AWD 1000', 'Segway Navimow i205 AWD'], rows: [
+        ['Surface annoncée', '**1 000 m²**', '500 m² (en 8 h de tonte selon Navimow)'],
+        ['Pente maximale', '**80 % (38,6°)** en zone, 40 % en bordure', '45 % (24°), bordure non publiée'],
+        ['Transmission', 'Intégrale (moteurs indépendants)', '3 roues motrices'],
+        ['Guidage', 'RTK réseau + vision 3 caméras, sans antenne', 'RTK réseau + vision, sans antenne'],
+        ['Coupe', '20 cm + disque de bordure 12 cm', '18 cm'],
+        ['Hauteur de coupe', '20 à 65 mm, réglée dans l’appli', '20 à 60 mm, réglage manuel'],
+        ['Autonomie par charge', '**Jusqu’à 150 min**', '60 min (125 m² par charge)'],
+        ['Antivol', 'Alerte dans l’appli au-delà de 50 m, suivi GPS', '**Suivi GPS, alarme de levage, code PIN**'],
+        ['Réseau mobile', '**4G offerte 3 ans**, service iNavi annoncé gratuit à vie', 'RTK réseau inclus sans frais ; Connect+ (contrôle à distance, suivi GPS) offert 1 an, puis annuel'],
+        ['Étanchéité', 'IPX6', 'IP66'],
+        ['Garantie annoncée', '3 ans', 'Jusqu’à 3 ans']
+      ] } },
+      { p: 'En gras, l’avantage net sur la ligne. Valeurs des fabricants, relevées le 7 décembre 2026 ; aucun des deux robots n’a été testé par Le Robot Idéal. Le bruit n’est pas comparé : Mammotion publie 58 dB sur sa page et d’autres valeurs dans sa notice.' },
+      { h2: 'Pour qui chaque robot ?' },
+      { offer: 'segway-navimow-i205-awd' },
+      { offer: 'mammotion-luba-mini-2-awd-1000' },
+      { h2: 'Les trois différences qui décident' },
+      { h3: '1. La surface : du simple au double' },
+      { p: 'Le i205 AWD est donné pour 500 m², le LUBA mini 2 AWD 1000 pour 1 000 m². Gardez 20 à 30 % de marge pour les recoins et la pousse de printemps : le Navimow convient jusqu’à 400 m² environ, le Mammotion jusqu’à 800 m² environ.' },
+      { p: 'L’autonomie va dans le même sens. Le Navimow tond 125 m² par charge de 60 min, puis repart après une heure de recharge. Le Mammotion annonce jusqu’à 150 min par charge.' },
+      { h3: '2. La pente : 45 % contre 80 %' },
+      { p: 'Mesurez la partie la plus raide du terrain, pas la moyenne. Jusqu’à 35 %, les deux restent nettement sous leur limite annoncée. Entre 35 et 45 %, le Navimow travaille à sa limite, mesurée par Navimow sur herbe sèche de 5 cm. Au-delà de 45 %, seul le Mammotion est annoncé. La méthode de mesure est dans le guide [tondeuse robot en pente](/guides/tondeuse-robot-pente).' },
+      { h3: '3. Bordures et sécurité : chacun son point fort' },
+      { p: 'Le Mammotion ajoute un disque de bordure de 12 cm : selon Mammotion, il coupe à 5,5 cm des murs. Moins de finitions à la débroussailleuse le long des allées.' },
+      { p: 'Le Navimow a l’antivol le plus complet des deux : suivi GPS, alarme si on le soulève et code PIN. La notice du Mammotion décrit une alerte dans l’appli si le robot s’éloigne de plus de 50 m de sa zone, avec suivi GPS, sans alarme sonore.' },
+      { h2: 'Ce qu’ils ont en commun, et ce qu’il faut vérifier' },
+      { ul: [
+        '**Le réseau mobile.** Les deux corrigent leur position par le réseau RTK, via le réseau mobile. Vérifiez la couverture au fond du jardin. Sans elle, regardez un robot guidé par LiDAR comme le [Dreame A1 Pro](/robots-tondeuses/dreame-a1-pro).',
+        '**Les arbres.** Les deux fabricants combinent RTK et caméras. Mammotion annonce un positionnement fiable sous les arbres et les avant-toits. Ce sont des promesses de fabricant, pas des mesures.',
+        '**L’après-période offerte.** Chez Navimow, le RTK réseau reste inclus sans frais ; l’option Connect+ (contrôle à distance et suivi GPS antivol) devient payante après un an. Chez Mammotion, la 4G est offerte trois ans et le service iNavi annoncé gratuit à vie ; le tarif de la 4G ensuite n’est pas publié sur la page du modèle.',
+        '**Le contenu de la boîte.** Navimow annonce une installation sans antenne, mais sa liste de contenu mentionne une antenne GNSS et son kit. Lisez la notice pour savoir où la fixer.'
+      ] },
+      { h2: 'Le verdict' },
+      { p: '**Navimow i205 AWD** pour un jardin compact, jusqu’à 400 m² environ et 45 % de pente. Vous gagnez l’antivol le plus complet, sur un robot dimensionné pour un petit terrain.' },
+      { p: '**Mammotion LUBA mini 2 AWD 1000** pour tout le reste : de 400 à 800 m² environ, pentes au-delà de 45 %, bordures nettes. Vous gagnez la surface, l’autonomie et la pente.' },
+      { p: 'Les deux marques ont d’autres modèles : Navimow vend la même série en i206, i208 et i210 AWD, pour 600 à 1 000 m² selon son site. Ils ne sont pas encore documentés ici. Pour choisir le type de guidage avant la marque : [robot tondeuse avec ou sans fil](/guides/robot-tondeuse-avec-ou-sans-fil).' },
+      { h2: 'Questions fréquentes' },
+      { p: '**Mammotion ou Navimow : lequel est le plus fiable ?** Nous n’avons pas de données de fiabilité, et nous n’avons testé aucun des deux. Les deux annoncent une garantie de 3 ans (« jusqu’à 3 ans » chez Navimow).' },
+      { p: '**Lequel pour un terrain en pente ?** Jusqu’à 45 %, les deux. Au-delà, seul le LUBA mini 2 AWD 1000, annoncé à 80 % dans la zone de tonte et 40 % en bordure.' },
+      { p: '**Faut-il un abonnement ?** Pas au départ. Navimow inclut le RTK réseau sans frais et offre un an de Connect+ (contrôle à distance, suivi GPS), facturé chaque année ensuite. Mammotion offre trois ans de 4G et ne publie pas le tarif suivant sur la page du modèle.' },
+      { p: '**Lequel pour 600 m² ?** Le LUBA mini 2 AWD 1000. Le i205 AWD est donné pour 500 m² : trop juste.' },
+      { p: '**Lequel pour un petit jardin de 300 m² ?** Le Navimow i205 AWD, sauf pente de plus de 45 %. Le Mammotion le fera aussi, mais vous payez une surface et une autonomie inutiles.' },
+      { h2: 'Sources' },
+      { ul: [
+        'Mammotion, [page LUBA mini 2 AWD 1000](https://fr.mammotion.com/products/robot-tondeuse-luba-mini-2-awd-1000) : 80 % (38,6°), AWD à moteurs indépendants, 6,1 Ah et 150 min, 1 000 m², coupe 200 mm + bordure 120 mm à 5,5 cm des murs, 20 à 65 mm, IPX6, 4G 3 ans, iNavi gratuit à vie, garantie 3 ans, 58 dB ; consultée le 07/12/2026.',
+        'Mammotion, [notice LUBA mini 2 AWD 1000](https://assets.eu.ctfassets.net/n0e6ajgmrw5w/2G8eWw8DimhQHdFGvcTZEE/73310abf9eaddde9e9a44d4dc46efbde/LUBA_mini_2_AWD_1000_User_Manual_v1.0_EN_202601-2.pdf) (v1.0, 01/2026) : § 9.1 pentes 80 % en zone et 40 % en bordure, § 5.4 alerte au-delà de 50 m ; relue le 07/12/2026.',
+        'Segway Navimow, [page Navimow i2 AWD](https://fr.navimow.com/products/navimow-i2-awd-robot-lawn-mower) : i205 AWD 500 m² en 8 h, 45 % sur herbe sèche de 5 cm, 3 roues motrices, 60 min et 125 m² par charge, 2 à 6 cm manuel, 18 cm, suivi GPS, alarme de levage, code PIN, IP66, Connect+ 1 an offert, RTK réseau inclus, contenu de la boîte, gamme i206 à i210 AWD ; consultée le 07/12/2026.',
+        'Fiches Le Robot Idéal du [Mammotion LUBA mini 2 AWD](/robots-tondeuses/mammotion-luba-mini-2-awd-1000) et du [Segway Navimow i205 AWD](/robots-tondeuses/segway-navimow-i205-awd).'
+      ] },
+      { p: '*Le Robot Idéal n’a testé aucun de ces robots. Comparatif documentaire, établi sur les données publiées par les fabricants.*' }
+    ]
+  },
   // ——— Robots tondeuses ———
   {
     slug: 'robot-tondeuse-avec-ou-sans-fil', category: 'tondeuse', featured: true,
     kicker: 'Comparer', short: 'Avec ou sans fil ?',
     title: 'Robot tondeuse avec ou sans fil périmétrique ?',
     description: 'Fil, RTK avec antenne, RTK réseau, vision ou LiDAR : comment chaque robot sait où il est, et lequel convient à votre terrain.',
-    publishedAt: '2026-11-27', updatedAt: '2026-11-27',
+    publishedAt: '2026-11-27', updatedAt: '2026-12-07',
     answer: 'Le fil reste le plus fiable sur un terrain simple et dégagé, mais demande une installation. Le sans-fil (RTK) évite la pose et tond en lignes, à condition d’avoir assez de ciel dégagé. Sous beaucoup d’arbres ou entre des murs, préférez un robot guidé par caméra ou LiDAR.',
     products: ['bosch-indego-m-plus-700', 'mammotion-luba-mini-2-awd-1000', 'ecovacs-goat-o600-rtk', 'dreame-a1-pro'],
     body: [
@@ -375,7 +441,9 @@ export const guides = [
         ['Couverture mobile faible au jardin', 'Fil, RTK avec antenne ou LiDAR (pas de RTK réseau)']
       ] } },
       { h2: 'Quels coûts prévoir après l’achat ?' },
-      { ul: ['**Abonnement cellulaire** sur certains modèles connectés en 4G, parfois gratuit la première année seulement.', '**Lames** de rechange, à changer régulièrement.', '**Fil et cavaliers** supplémentaires si vous agrandissez la zone.'] }
+      { ul: ['**Abonnement cellulaire** sur certains modèles connectés en 4G, parfois gratuit la première année seulement.', '**Lames** de rechange, à changer régulièrement.', '**Fil et cavaliers** supplémentaires si vous agrandissez la zone.'] },
+      { h2: 'Sans fil : quelle marque ?' },
+      { p: 'Vous avez choisi le sans-fil et hésitez entre deux marques ? Notre comparatif [Mammotion ou Segway Navimow](/guides/mammotion-ou-segway-navimow) oppose le LUBA mini 2 AWD 1000 et le i205 AWD : surface, pente, antivol et abonnement.' }
     ]
   },
 
