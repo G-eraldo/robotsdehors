@@ -66,7 +66,19 @@ export const guides = [
         "p": "La requête « tondeuse robot pente 45 degrés » est fréquente, et elle est piégeuse : un robot annoncé à 45 % ne monte pas une pente à 45°. Il lui faudrait 100 %. Les fabricants qui communiquent en degrés utilisent souvent la même valeur commerciale, ce qui entretient la confusion."
       },
       {
-        "h2": "2. Mesurer sa pente en cinq minutes"
+        "h2": "2. Pente en zone ou pente en bordure : deux limites, pas une"
+      },
+      {
+        "p": "Certains constructeurs publient deux limites. La **zone de tonte** est la pente franchie en travail normal. La **bordure** est la pente tolérée le long du câble périphérique ou de la limite de zone, là où le robot ralentit, tourne et repart. À ne pas confondre avec le **disque de bordure** de 12 cm de la LUBA mini 2, qui est un organe de coupe."
+      },
+      {
+        "p": "La seconde valeur est toujours la plus basse chez ceux qui la publient. Husqvarna donne 50 % en zone et 25 % le long du câble pour l'Automower 430X NERA, 70 % et 50 % pour la 435X AWD, 40 % et 15 % pour la 430X ([table Husqvarna](https://www.husqvarna.com/fr/assistance/optimisez-l-installation-de-votre-automower-sur-les-pentes-raides-ka-01431/)). Navimow annonce 30 % en zone et 10 % en bordure pour la i105, 45 % et 10 % pour la série H-VF ([spécifications Navimow](https://navimow.segway.com/pages/navimow-i-specs)). Mammotion publie 80 % et 40 % pour la LUBA mini 2 AWD 1000 ([notice, § 9.1](https://assets.eu.ctfassets.net/n0e6ajgmrw5w/2G8eWw8DimhQHdFGvcTZEE/73310abf9eaddde9e9a44d4dc46efbde/LUBA_mini_2_AWD_1000_User_Manual_v1.0_EN_202601-2.pdf))."
+      },
+      {
+        "p": "**Règle de décision** : comparez la valeur de bordure à la pente mesurée le long de votre limite, et la valeur de zone à la partie la plus raide de la pelouse. Une pelouse à 30 % avec une limite à 20 % disqualifie un robot donné pour 45 % en zone et 10 % en bordure."
+      },
+      {
+        "h2": "3. Mesurer sa pente en cinq minutes"
       },
       {
         "p": "La méthode la plus simple ne demande qu'un niveau et un mètre :"
@@ -78,7 +90,7 @@ export const guides = [
         "p": "Mesurez **la partie la plus raide**, pas la moyenne du terrain : c'est là que le robot patinera ou s'arrêtera. Un téléphone avec un niveau à bulle donne des degrés, à convertir ensuite (tableau ci-dessus). Refaites la mesure à l'endroit où l'herbe reste humide plus longtemps : c'est souvent la même zone, et c'est celle qui décidera de l'achat."
       },
       {
-        "h2": "3. Les sept robots et leur limite annoncée"
+        "h2": "4. Les sept robots et leur limite annoncée"
       },
       {
         "table": {
@@ -89,7 +101,8 @@ export const guides = [
             "Pente max",
             "Transmission",
             "Coupe",
-            "Bruit"
+            "Bruit",
+            "Pente en bordure"
           ],
           "rows": [
             [
@@ -99,7 +112,8 @@ export const guides = [
               "35 %",
               "2 roues motrices",
               "18 cm",
-              "Non communiqué"
+              "Non communiqué",
+              "Non publiée ([page Worx](https://eu.worx.com/fr-fr/robot-tondeuse-landroid-s-robot-tondeuse-pour-pelouses-jusqua-500-m2-wr165e/), 07/12/2026)"
             ],
             [
               "[Bosch Indego M+ 700](/robots-tondeuses/bosch-indego-m-plus-700)",
@@ -108,7 +122,8 @@ export const guides = [
               "27 %",
               "Non précisée",
               "19 cm",
-              "63 dB"
+              "63 dB",
+              "Non publiée ([fiche Bosch](https://www.bosch-presse.de/pressportal/de/en/autonomous-lawn-care-for-medium-and-large-gardens-bosch-robotic-lawnmowers-indego-m-700-and-indego-m-700-207232.html), 07/12/2026)"
             ],
             [
               "[Gardena SILENO life 1000](/robots-tondeuses/gardena-sileno-life-1000)",
@@ -117,7 +132,8 @@ export const guides = [
               "35 %",
               "Non précisée",
               "22 cm",
-              "Non communiqué"
+              "Non communiqué",
+              "Non publiée ([aide Gardena](https://help.gardena.com/hc/de/articles/4450576392732-Wie-gro%C3%9F-darf-die-Steigung-f%C3%BCr-den-GARDENA-M%C3%A4hroboter-maximal-sein), 07/12/2026)"
             ],
             [
               "[Segway Navimow i205 AWD](/robots-tondeuses/segway-navimow-i205-awd)",
@@ -126,7 +142,8 @@ export const guides = [
               "45 %",
               "3 roues motrices",
               "18 cm",
-              "59 dB"
+              "59 dB",
+              "Non publiée ([page Navimow i2 AWD](https://fr.navimow.com/products/navimow-i2-awd-robot-lawn-mower), 07/12/2026)"
             ],
             [
               "[Ecovacs GOAT O600 RTK](/robots-tondeuses/ecovacs-goat-o600-rtk)",
@@ -135,7 +152,8 @@ export const guides = [
               "45 %",
               "Non précisée",
               "Non confirmée",
-              "58 dB"
+              "58 dB",
+              "Non publiée ([page Ecovacs](https://www.ecovacs.com/fr/goat-robotic-lawn-mower/goat-o600-rtk), 07/12/2026)"
             ],
             [
               "[Dreame A1 Pro](/robots-tondeuses/dreame-a1-pro)",
@@ -144,7 +162,8 @@ export const guides = [
               "45 %",
               "Non précisée",
               "22 cm",
-              "Non communiqué"
+              "Non communiqué",
+              "Non publiée ([page Dreame](https://fr.dreametech.com/products/robot-tondeuse-dreame-a1-pro), 07/12/2026)"
             ],
             [
               "[Mammotion LUBA mini 2 AWD](/robots-tondeuses/mammotion-luba-mini-2-awd-1000)",
@@ -153,16 +172,54 @@ export const guides = [
               "80 % annoncés",
               "Roues motrices intégrales",
               "20 cm + bordure 12 cm",
-              "Valeurs divergentes"
+              "Valeurs divergentes",
+              "40 % (21,8°) ([notice, § 9.1](https://assets.eu.ctfassets.net/n0e6ajgmrw5w/2G8eWw8DimhQHdFGvcTZEE/73310abf9eaddde9e9a44d4dc46efbde/LUBA_mini_2_AWD_1000_User_Manual_v1.0_EN_202601-2.pdf), 07/12/2026)"
             ]
           ]
         }
       },
       {
-        "p": "Deux précautions de lecture. D'abord, **« transmission non précisée » n'est pas un oubli** : sans mention de roues motrices, la motricité ne se déduit pas de la fiche. Ensuite, les **deux modèles à motricité intégrale documentée** affichent 45 % et plus ; pour les deux autres à 45 %, la transmission n'est pas documentée par le fabricant, et rien ne permet de la supposer."
+        "p": "Trois précautions de lecture. **« Non publiée » ne veut pas dire zéro** : la valeur est absente de la source consultée, ce n'est ni une autorisation ni une interdiction. Ensuite, **« transmission non précisée » n'est pas un oubli** : sans mention de roues motrices, la motricité ne se déduit pas de la fiche. Enfin, les **deux modèles à motricité intégrale documentée** affichent 45 % et plus ; pour les deux autres à 45 %, la transmission n'est pas documentée par le fabricant, et rien ne permet de la supposer."
       },
       {
-        "h2": "4. Le gagnant par usage"
+        "h2": "5. Quelle paire zone / bordure selon votre pente"
+      },
+      {
+        "p": "Le tableau part de votre pente mesurée et indique la paire de valeurs à exiger, avec les modèles dont le constructeur publie les deux chiffres. Il ne dit rien de la transmission : elle ne se déduit pas d'un pourcentage."
+      },
+      {
+        "table": {
+          "head": [
+            "Votre pente mesurée",
+            "Zone / bordure à exiger",
+            "Modèles documentés dans cette bande"
+          ],
+          "rows": [
+            [
+              "Jusqu'à 20 % (11,3°)",
+              "30 % en zone, et une bordure au moins égale à la pente de votre limite",
+              "Navimow i105 (30 % / 10 %) si la limite reste sous 10 % ; Automower 405X à 450X (40 % / 15 %)"
+            ],
+            [
+              "20 à 35 % (11,3 à 19,3°)",
+              "40 à 50 % en zone, 15 à 25 % en bordure selon votre limite",
+              "Automower 430X (40 % / 15 %), 430X NERA (50 % / 25 %)"
+            ],
+            [
+              "35 à 45 % (19,3 à 24,2°)",
+              "70 % en zone, 50 % en bordure",
+              "Automower 435X AWD (70 % / 50 %) ; Navimow série H-VF (45 % / 10 %) seulement si la limite reste sous 10 %"
+            ],
+            [
+              "Au-delà de 45 % (24,2°)",
+              "80 % en zone ; une seule bordure publiée dans cette bande",
+              "Mammotion LUBA mini 2 AWD 1000 (80 % / 40 %) ; LUBA 3 AWD (80 % en zone, bordure non publiée)"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "6. Le gagnant par usage"
       },
       {
         "table": {
@@ -211,7 +268,7 @@ export const guides = [
         }
       },
       {
-        "h2": "5. Ce qui compte au-delà du chiffre"
+        "h2": "7. Ce qui compte au-delà du chiffre"
       },
       {
         "p": "**L'adhérence réelle.** Un robot annoncé à 45 % peut patiner sur herbe grasse, sur terre meuble après la pluie ou en tonte transversale. Les constructeurs mesurent sur un terrain sec et préparé. Si votre pente est humide, prévoyez une marge : un robot donné pour 45 % sur une pente à 35 % est plus crédible qu'un 35 % sur une pente à 35 %."
@@ -229,10 +286,23 @@ export const guides = [
         "p": "**La sécurité.** Sur une pente forte, un robot qui glisse sort de sa zone. Vérifiez la présence d'un capteur de limite, d'une alarme de levage et d'un code PIN ; ce sont les points qui protègent aussi contre le vol."
       },
       {
-        "h2": "6. Questions fréquentes"
+        "h2": "8. Talus, bordures et zones à exclure"
       },
       {
-        "p": "**Une tondeuse robot peut-elle monter 45 degrés ?** Aucun modèle de cette sélection. 45° = 100 % de pente ; les robots plafonnent à 45 % (24°) ou 80 % annoncés (39°)."
+        "p": "Quand la pente dépasse la valeur constructeur, il ne reste pas de réglage miracle. Husqvarna recommande d'isoler les zones trop inclinées en créant des zones d'exclusion autour des pentes situées au-delà de la limite du câble ([table Husqvarna](https://www.husqvarna.com/fr/assistance/optimisez-l-installation-de-votre-automower-sur-les-pentes-raides-ka-01431/))."
+      },
+      {
+        "ul": [
+          "**Zone d'exclusion** : la pente trop raide sort du programme, le robot tond le reste.",
+          "**Talus laissé hors limite** : la limite passe en haut ou en bas du talus, la bande raide reste à la débroussailleuse.",
+          "**Cas mixte** : une pelouse à 20 % avec une limite à 25 % le long d'un muret. La zone passe pour la plupart des modèles, la bordure non : c'est elle qui décide."
+        ]
+      },
+      {
+        "h2": "9. Questions fréquentes"
+      },
+      {
+        "p": "**Une tondeuse robot peut-elle monter 45 degrés ?** Non. 45° = 100 % de pente, et aucun modèle documenté ici n'y arrive : la valeur la plus haute est 80 % (38,7°) en zone chez Mammotion. Un robot annoncé à 45 % affronte 24,2°."
       },
       {
         "p": "**Jusqu'à quelle pente avec un robot filaire ?** Les trois filaires de la sélection sont donnés pour 27 à 35 %. Au-delà, il faut regarder du côté des modèles AWD."
@@ -250,13 +320,27 @@ export const guides = [
         "p": "**Un robot peut-il tondre un talus sans le tondre en travers ?** Oui, en le traitant en zones ou en le laissant en bordure. À configurer dans l'application, et à valider sur votre terrain : c'est le genre de réglage qui ne se lit pas sur une fiche."
       },
       {
+        "p": "**Quelle pente maximale en bordure ?** Elle dépend du modèle et reste plus basse que la zone chez les constructeurs qui la publient : 10 % sur les Navimow i105 et série H-VF, 15 % sur les Automower 405X à 450X, 25 % sur la 430X NERA, 50 % sur la 435X AWD, 40 % sur la LUBA mini 2 AWD 1000. Pour six des sept robots de la sélection : non publiée."
+      },
+      {
+        "p": "**Quelle pente pour la station RTK ?** Non publiée par les constructeurs consultés. La notice de la LUBA mini 2 AWD 1000 demande pour la station de charge une surface plane, sans pente marquée, sans donner de chiffre."
+      },
+      {
+        "p": "**Que faire d'un talus trop raide ?** L'isoler par une zone d'exclusion, ou faire passer la limite en haut ou en bas du talus et le laisser à la débroussailleuse. Aucun réglage d'application ne rend praticable une pente que le constructeur exclut."
+      },
+      {
         "h2": "Sources"
       },
       {
         "ul": [
           "Fiches produit Le Robot Idéal des sept modèles cités, valeurs reprises des sites fabricants et d'Amazon.fr, vérifiées le 27/11/2026.",
           "Conversion pourcentage → degrés : arctangente (45 % = 24,2°, 80 % = 38,7°), calcul arithmétique.",
-          "Mammotion LUBA mini 2 AWD 1000 : [notice officielle en anglais](https://assets.eu.ctfassets.net/n0e6ajgmrw5w/2G8eWw8DimhQHdFGvcTZEE/73310abf9eaddde9e9a44d4dc46efbde/LUBA_mini_2_AWD_1000_User_Manual_v1.0_EN_202601-2.pdf) (version 1.0 de 01/2026, § 9.1), « Max Slope inside Task Area 80 % (38.6°) » et « Max Slope at Edge 40 % (21.8°) », consultée le 03/12/2026.",
+          "Husqvarna, [« Optimisez l'installation de votre Automower sur les pentes raides »](https://www.husqvarna.com/fr/assistance/optimisez-l-installation-de-votre-automower-sur-les-pentes-raides-ka-01431/) (page modifiée le 11/02/2026) : pente en zone et le long du câble par modèle, zones d'exclusion ; consultée le 07/12/2026.",
+          "Segway Navimow, [spécifications de la gamme i](https://navimow.segway.com/pages/navimow-i-specs) : « Maximum Slope Ability » et « Maximum Slope Performance at Boundary » (i105, i108, H-VF) ; [page i2 AWD](https://fr.navimow.com/products/navimow-i2-awd-robot-lawn-mower), 45 % sans valeur de bordure ; consultées le 07/12/2026.",
+          "Gardena, [aide « Wie groß darf die Steigung … »](https://help.gardena.com/hc/de/articles/4450576392732-Wie-gro%C3%9F-darf-die-Steigung-f%C3%BCr-den-GARDENA-M%C3%A4hroboter-maximal-sein) (en allemand) : 35 % dans la zone de travail pour la SILENO life, aucune valeur de bordure ; consultée le 07/12/2026.",
+          "Mammotion, [page LUBA 3 AWD](https://mammotion.com/pages/luba-3-awd-robot-lawn-mower) : 80 % (38,6°), aucune valeur de bordure ; consultée le 07/12/2026.",
+          "Pages fabricant des sept robots de la sélection (liens dans la colonne « Pente en bordure ») : aucune ne publie de pente en bordure, sauf la notice Mammotion ; consultées le 07/12/2026.",
+          "Mammotion LUBA mini 2 AWD 1000 : [notice officielle en anglais](https://assets.eu.ctfassets.net/n0e6ajgmrw5w/2G8eWw8DimhQHdFGvcTZEE/73310abf9eaddde9e9a44d4dc46efbde/LUBA_mini_2_AWD_1000_User_Manual_v1.0_EN_202601-2.pdf) (version 1.0 de 01/2026, § 9.1), « Max Slope inside Task Area 80 % (38.6°) » et « Max Slope at Edge 40 % (21.8°) », § 3.2 pour la station de charge, consultée le 07/12/2026.",
           "Conditions d'abonnement Navimow (29,90 €/an après la première année) : valeur constructeur reprise de la fiche Le Robot Idéal du Navimow i205 AWD, relevée le 27/11/2026 ; non revérifiée sur le site du fabricant le 28/11/2026."
         ]
       },
