@@ -77,13 +77,21 @@ const raw = [
     bestFor: 'Pour un terrain jusqu’à 1 000 m² très pentu, sans antenne à installer, avec module 4G intégré.',
     keySpecs: [['Surface max', '1 000 m²'], ['Pente annoncée', '80 % (40 % en bordure)'], ['Hauteur de coupe', '20 à 65 mm'], ['Autonomie', '150 min']],
     table: { guidage: 'NetRTK + vision', surface: '1 000 m²', pente: '80 % (40 % en bordure)', hauteur: '20–65 mm' },
-    specs: [['Guidage', 'NetRTK + vision IA à trois caméras, sans antenne'], ['Surface maximale', '1 000 m²'], ['Pente maximale annoncée', '80 % dans la zone de tonte, 40 % en bordure (notice Mammotion EN, version 1.0 de 01/2026)'], ['Transmission', 'Roues motrices intégrales'], ['Largeur de coupe', '20 cm + disque de bordure 12 cm'], ['Hauteur de coupe', '20 à 65 mm, réglable dans l’appli'], ['Autonomie', '150 min'], ['Bruit', '58 dB'], ['Connectivité', '4G intégrée, 3 ans de service inclus selon Mammotion']],
+    specs: [['Guidage', 'NetRTK + vision IA à trois caméras, sans antenne'], ['Surface maximale', '1 000 m²'], ['Pente maximale annoncée', '80 % dans la zone de tonte, 40 % en bordure (notice Mammotion EN, version 1.0 de 01/2026)'], ['Transmission', 'Roues motrices intégrales'], ['Largeur de coupe', '20 cm + disque de bordure 12 cm'], ['Hauteur de coupe', '20 à 65 mm, réglable dans l’appli'], ['Autonomie', '150 min'], ['Connectivité', '4G intégrée, 3 ans de service inclus selon Mammotion']],
     strengths: ['Capacité de pente la plus élevée de la sélection', 'Disque de bordure pour finir les contours', 'Grande autonomie'],
-    limits: ['Conditions du service 4G après trois ans non précisées', 'Fonctions antivol non détaillées par le fabricant', 'Robot plus complexe, beaucoup de réglages dans l’appli'],
+    limits: ['Abonnement 4G requis après les trois ans offerts, tarif non publié sur la fiche du modèle', 'Antivol limité à une alerte de l’appli (robot déplacé à plus de 50 m) et au suivi GPS ; la notice ne mentionne pas d’alarme sonore', 'Robot plus complexe, beaucoup de réglages dans l’appli'],
     verdict: [{ p: 'Le choix des terrains difficiles.' }],
-    // Notice officielle EN v1.0 (couverture et journal des révisions : 01/2026), § 3.2 et 3.4 ; page Mammotion du modèle ; lues le 03/12/2026.
+    // Notice officielle EN v1.0 (couverture et journal des révisions : 01/2026), § 3.2, 3.4, 5.4 et 9.1 ; page Mammotion du modèle ; relues le 07/12/2026.
     // https://assets.eu.ctfassets.net/n0e6ajgmrw5w/2G8eWw8DimhQHdFGvcTZEE/73310abf9eaddde9e9a44d4dc46efbde/LUBA_mini_2_AWD_1000_User_Manual_v1.0_EN_202601-2.pdf
-    checkedAt: '2026-12-03',
+    checkedAt: '2026-12-07',
+    // Lien partenaire Impact (programme Mammotion Europe 25162), généré le 07/12/2026 par l’éditeur ;
+    // destination configurée : https://fr.mammotion.com/products/robot-tondeuse-luba-mini-2-awd-1000. Vide = aucun bouton ni mention Impact.
+    partner: { name: 'Mammotion', url: 'https://mammotiontech.pxf.io/L07dqo' },
+    // Photo d’illustration retenue par l’éditeur (07/12/2026) : visuel Impact Mammotion Europe « Lifestyle Image3_Evergreen_2528x1696 »,
+    // ID 3788363, décrit par Impact comme « Lifestyle Image of LUBA 3 AWD » : ce n’est pas la variante 1000, ne pas l’y attribuer :
+    // photo d’ambiance, légende et alt nomment le modèle montré.
+    // Original JPEG 2528×1696 (749 557 octets) redimensionné en WebP 1200×805.
+    image: { src: '/images/mammotion-robot-tondeuse-illustration.webp', alt: 'Robot tondeuse Mammotion LUBA 3 AWD sur une pelouse devant une maison contemporaine', caption: 'Photo d’illustration : Mammotion LUBA 3 AWD', credit: 'Mammotion' },
     guidanceNote: 'Mammotion annonce que ce positionnement n’est pas affecté par les zones couvertes, comme les arbres ou les auvents ; Le Robot Idéal ne l’a pas testé. La notice demande une station de charge dégagée : ni arbre ni bâtiment à moins de 1,5 m à gauche, à droite et devant elle. L’association à l’application se fait par la carte SIM 4G intégrée ou par Wi-Fi.',
     sourceUrl: 'https://eu.mammotion.com/products/luba-mini-2-awd-1000-robot-lawn-mower', sourceLabel: 'site Mammotion Europe'
   },
@@ -198,3 +206,5 @@ export const products = raw.map(p => ({ ...amazonSource(p.asin), ...p, checkedAt
 
 export const productBySlug = slug => products.find(p => p.slug === slug)
 export const productsByCategory = key => products.filter(p => p.category === key)
+// Marques dont un lien partenaire (hors Amazon) est réellement renseigné : pilote les mentions d’affiliation.
+export const partnerNames = [...new Set(products.filter(p => p.partner?.url).map(p => p.partner.name))]

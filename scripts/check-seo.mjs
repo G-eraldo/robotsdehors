@@ -1,7 +1,8 @@
 // Démarre le serveur compilé en mode « live », parcourt toutes les URL du sitemap et des liens internes,
 // et vérifie : statut 200, un seul H1, title (≤ 65 car.), meta description, canonical, robots indexable,
-// liens Amazon en rel=sponsored. Usage : pnpm build && pnpm check:seo
+// liens Amazon et fabricants (Impact) en rel=sponsored. Usage : pnpm build && pnpm check:seo
 import { spawn } from 'node:child_process'
+import { products } from '../shared/data/products.js'
 
 const PORT = 3999
 const base = `http://localhost:${PORT}`
@@ -11,6 +12,7 @@ const server = spawn('node', ['.output/server/index.mjs'], {
 })
 const sleep = ms => new Promise(r => setTimeout(r, ms))
 const errors = []
+const partnerSeen = new Set()
 try {
   for (let i = 0; i < 50; i++) { try { await fetch(base + '/robots.txt'); break } catch { await sleep(200) } }
   const sitemap = await (await fetch(base + '/sitemap.xml')).text()
@@ -39,11 +41,17 @@ try {
       if (!/rel="[^"]*sponsored/.test(a[0])) errors.push(`${path} : lien Amazon sans rel=sponsored`)
       if (!a[1].includes('tag=test-21')) errors.push(`${path} : lien Amazon sans tag`)
     }
+    for (const p of products.filter(p => p.partner?.url)) for (const a of html.matchAll(/<a [^>]*>/g)) {
+      if (!a[0].includes(`href="${p.partner.url.replaceAll('&', '&amp;')}"`)) continue
+      if (path.endsWith(`/${p.slug}`)) partnerSeen.add(p.slug)
+      if (!/rel="[^"]*sponsored/.test(a[0])) errors.push(`${path} : lien ${p.partner.name} sans rel=sponsored`)
+    }
     for (const m of html.matchAll(/href="(\/[^"#?]*)"/g)) {
       const p = m[1]
       if (!p.startsWith('/_nuxt') && !/\.(svg|png|ico|xml|txt)$/.test(p) && !seen.has(p)) queue.push(p)
     }
   }
+  for (const p of products.filter(p => p.partner?.url && !partnerSeen.has(p.slug))) errors.push(`${p.slug} : lien ${p.partner.name} absent de la fiche`)
   console.log(`${seen.size} pages contrôlées.`)
 } finally {
   server.kill()
