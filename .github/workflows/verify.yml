@@ -23,3 +23,9 @@ jobs:
       - run: pnpm check:content
       - run: pnpm build
       - run: pnpm check:seo
+      - name: Installer Playwright pour le contrôle de mesure (Chrome du runner)
+        timeout-minutes: 5
+        run: npm install --prefix "$RUNNER_TEMP/pw" playwright@1.65.2
+      - name: Vérifier la mesure des clics marchands (consentement, un clic = un événement)
+        timeout-minutes: 5
+        run: PLAYWRIGHT_PREFIX="$RUNNER_TEMP/pw" PLAYWRIGHT_CHANNEL=chrome pnpm check:tracking

@@ -7,6 +7,7 @@ const live = config.public.siteLive === true || config.public.siteLive === 'true
 const route = useRoute()
 const isActive = slug => route.path === `/${slug}` || route.path.startsWith(`/${slug}/`)
 const year = new Date().getFullYear()
+const consent = useAnalyticsConsent()
 </script>
 
 <template>
@@ -68,10 +69,12 @@ const year = new Date().getFullYear()
           <p class="text-xs font-semibold uppercase tracking-[0.08em] text-muted">Le site</p>
           <ul class="mt-3 space-y-2 text-sm">
             <li v-for="l in legalLinks" :key="l.to"><NuxtLink :to="l.to" class="hover:text-accent-ink">{{ l.label }}</NuxtLink></li>
+            <li v-if="consent.enabled"><button type="button" class="hover:text-accent-ink" @click="consent.reopen">Gérer les cookies</button></li>
           </ul>
         </nav>
       </div>
       <p class="mx-auto max-w-6xl px-5 pb-10 text-xs text-muted sm:px-8">© {{ year }} {{ site.name }}. Aucun prix n’est affiché : il change souvent, il est vérifié sur la page du marchand.</p>
     </footer>
+    <ClientOnly><ConsentBanner /></ClientOnly>
   </div>
 </template>

@@ -41,9 +41,22 @@ Règles éditoriales (formation SEO) : une intention par page, réponse courte e
 NUXT_PUBLIC_SITE_URL=https://lerobotideal.fr
 NUXT_PUBLIC_SITE_LIVE=true        # false = recette (noindex, robots.txt bloquant, sitemap vide)
 NUXT_PUBLIC_AMAZON_TAG=xxxxx-21   # identifiant de suivi propre à ce site
+NUXT_PUBLIC_GA4_ID=G-F5T90LE8VH   # ID de mesure GA4 (public) ; vide = aucune mesure ni bannière
 ```
 
 Sans `NUXT_PUBLIC_AMAZON_TAG`, les boutons Amazon ne s’affichent pas en production.
+Sans `NUXT_PUBLIC_GA4_ID`, aucun script Google n’est chargé et la bannière de consentement n’apparaît pas. Avec l’ID, GA4 ne se charge qu’après « Accepter » et envoie l’événement `affiliate_click` (paramètres `merchant`, `link_location`) à chaque clic vers un marchand.
+
+### GA4 : mesures améliorées à désactiver
+
+Le code envoie lui-même des URL nettoyées : pas de paramètres, référent du premier chargement réduit à son origine, chemins inconnus ramenés à `/404`. Les mesures améliorées de GA4 renverraient en parallèle les URL brutes. Dans GA4, ouvrir Administration › Flux de données › flux web › **Mesures améliorées** et désactiver l’interrupteur général. Le détail :
+
+- **Pages vues** et **changements d’historique** : URL complètes, et `page_view` en double avec ceux du site.
+- **Clics sortants** : URL marchandes complètes, identifiant partenaire compris, et clics en double avec `affiliate_click`.
+- **Recherche sur le site** : termes saisis.
+- **Défilements**, **interactions avec les formulaires**, **engagement vidéo**, **téléchargements de fichiers** : inutiles ici.
+
+Sur la propriété « Le Robot Idéal » (flux 16511391721, `G-F5T90LE8VH`), l’interrupteur général est déjà désactivé. Il faut le revérifier après toute création de flux.
 
 ## Déploiement Dokploy
 
