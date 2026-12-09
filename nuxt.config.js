@@ -8,7 +8,9 @@ export default defineNuxtConfig({
     public: {
       siteUrl: 'https://lerobotideal.fr',
       siteLive: false,
-      amazonTag: ''
+      amazonTag: '',
+      // Identifiant de flux GA4 (G-XXXXXXXXXX), propriété propre au site. Vide : aucun bandeau, aucun chargement Google.
+      ga4Id: ''
     }
   },
   app: {
