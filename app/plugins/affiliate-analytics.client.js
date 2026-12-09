@@ -38,12 +38,22 @@ const originOf = url => { try { return new URL(url).origin } catch { return '' }
 let currentLocation = ''
 let currentReferrer = ''
 
-// referrer : valeur déjà nettoyée (origine seule, ou currentLocation de la page précédente).
-function sendPageView(referrer) {
+// Valeurs nettoyées posées au niveau global (`set`) : gtag.js les utilise pour `dl`, `dr` et `dt` de TOUS les hits.
+// Sans ce `set`, gtag.js envoie l’URL brute du document (paramètres, slug de 404) et une page vue automatique,
+// même avec `send_page_view: false` dans `config` (constaté en production le 09/12/2026).
+function setPage(referrer) {
   const path = currentPath()
   currentLocation = location.origin + (path ?? GENERIC_PATH)
   currentReferrer = referrer
-  window.gtag('event', 'page_view', { page_location: currentLocation, page_referrer: currentReferrer, page_title: path ? document.title : 'Page introuvable' })
+  const title = path ? document.title : 'Page introuvable'
+  window.gtag('set', { send_page_view: false, page_location: currentLocation, page_referrer: currentReferrer, page_title: title })
+  return title
+}
+
+// referrer : valeur déjà nettoyée (origine seule, ou currentLocation de la page précédente).
+function sendPageView(referrer) {
+  const title = setPage(referrer)
+  window.gtag('event', 'page_view', { page_location: currentLocation, page_referrer: currentReferrer, page_title: title })
 }
 
 function loadGa4(id) {
@@ -52,9 +62,11 @@ function loadGa4(id) {
   window.dataLayer = window.dataLayer || []
   window.gtag = function gtag() { window.dataLayer.push(arguments) }
   window.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' })
+  // `set` AVANT `js` (et donc avant `config`) : la page vue automatique du conteneur part dès `js` avec ce qui est
+  // posé à ce moment-là. Placé après `js`, le `set` ne l’empêche pas (vérifié avec le vrai gtag.js, scénario 17).
+  setPage(originOf(document.referrer))
   window.gtag('js', new Date())
-  // send_page_view: false + page_view manuel : aucune page vue automatique avec l’URL brute.
-  window.gtag('config', id, { allow_google_signals: false, allow_ad_personalization_signals: false, send_page_view: false, page_location: location.origin + (currentPath() ?? GENERIC_PATH), page_referrer: originOf(document.referrer) })
+  window.gtag('config', id, { allow_google_signals: false, allow_ad_personalization_signals: false, send_page_view: false, page_location: currentLocation, page_referrer: currentReferrer })
   sendPageView(originOf(document.referrer))
   const script = document.createElement('script')
   script.async = true

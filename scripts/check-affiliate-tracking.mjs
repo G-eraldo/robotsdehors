@@ -382,6 +382,69 @@ try {
     console.log(`Chargement complet depuis une 404 personnelle : référent ${pv16[0].page_referrer} (origine seule), puis navigation Nuxt réf. ${after16.page_referrer} — OK`)
     await s.context.close()
   }
+
+  // 17. VRAI gtag.js (googletagmanager.com), hits g/collect interceptés : rien ne part chez Google.
+  // Les scénarios précédents simulent gtag et ne voient que le dataLayer ; ici on contrôle ce que gtag.js enverrait
+  // réellement : une seule page vue par page, et dl/dr toujours nettoyés (paramètres, ancre, slug de 404, référent).
+  // L'ID doit être celui de la vraie propriété : le conteneur Google renvoyé dépend de sa configuration (avec un ID de
+  // test, gtag.js n'envoie pas la page vue automatique qui a fait fuiter les URL brutes en production le 09/12/2026).
+  // ID public ; aucun hit ne quitte la machine (tous interceptés ci-dessous).
+  {
+    const realId = process.env.CHECK_GA4_REAL_ID || 'G-F5T90LE8VH'
+    const real = await startServer({ NUXT_PUBLIC_GA4_ID: realId }); servers.push(real.child)
+    const ctx = await browser.newContext()
+    const hits = []
+    await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, route => {
+      const req = route.request()
+      const url = new URL(req.url())
+      if (url.hostname === 'www.googletagmanager.com' && url.pathname === '/gtag/js') return route.continue()
+      if (/(^|\.)google-analytics\.com$/.test(url.hostname) && url.pathname.endsWith('/collect')) {
+        const body = req.postData()
+        for (const e of (body ? body.split(/\r?\n/).filter(Boolean).map(l => new URLSearchParams(l)) : [url.searchParams])) {
+          const get = k => e.get(k) ?? url.searchParams.get(k)
+          hits.push({ tid: url.searchParams.get('tid'), en: get('en'), dl: get('dl'), dr: get('dr'), dt: get('dt'), raw: req.url() + '\n' + (body || '') })
+        }
+      }
+      return route.fulfill({ status: 204, body: '' })
+    })
+    const p = await ctx.newPage()
+    ctx.on('page', x => { if (x !== p) x.close().catch(() => {}) })
+    const pageViews = () => hits.filter(h => h.en === 'page_view')
+    const waitPageViews = async n => { const end = Date.now() + 20000; while (pageViews().length < n && Date.now() < end) await p.waitForTimeout(200) }
+    const leak = '/robots-tondeuses/jean-dupont-0612345678'
+    await p.goto(real.base + product + '?utm_source=test&email=a%40b.fr#offres', { waitUntil: 'networkidle', referer: 'https://www.google.com/search?q=secret' })
+    await p.getByRole('button', { name: 'Accepter' }).click()
+    await p.waitForFunction(() => typeof window.google_tag_manager === 'object', null, { timeout: 20000 })
+    await waitPageViews(1)
+    // Navigation Nuxt vers une autre fiche, puis vers une 404 au slug personnel.
+    const other = await p.locator('main a[href^="/robots-tondeuses/"]:not([rel~="sponsored"]):not(p a)').evaluateAll(l => l.map(a => a.getAttribute('href')).find(h => h !== location.pathname))
+    await p.locator(`main a[href="${other}"]`).first().click()
+    await waitPageViews(2)
+    await p.evaluate(x => document.querySelector('#__nuxt').__vue_app__.config.globalProperties.$router.push(x), leak)
+    await waitPageViews(3)
+    // Chargement complet depuis la 404 : nouveau gtag.js, référent document = chemin de la 404.
+    await Promise.all([p.waitForNavigation({ waitUntil: 'networkidle' }), p.evaluate(x => { location.href = x + '?utm_campaign=test' }, product)])
+    await p.waitForFunction(() => typeof window.google_tag_manager === 'object', null, { timeout: 20000 })
+    await waitPageViews(4)
+    await p.locator('a[rel~="sponsored"]').first().click()
+    const clickInLayer = await p.evaluate(() => dataLayer.some(a => a[0] === 'event' && a[1] === 'affiliate_click'))
+    // gtag.js groupe les événements et les envoie quelques secondes plus tard : on attend l'envoi du clic.
+    { const end = Date.now() + 15000; while (!hits.some(h => h.en === 'affiliate_click') && Date.now() < end) await p.waitForTimeout(250) }
+    await p.waitForTimeout(1500)
+    const pv = pageViews()
+    assert.ok(hits.length && hits.every(h => h.tid === realId), 'vrai gtag.js : hits de la vraie propriété')
+    assert.equal(pv.length, 4, `vrai gtag.js : une page vue par page (4 attendues), reçues ${pv.length} : ${JSON.stringify(pv.map(h => h.dl))}`)
+    assert.deepEqual(pv.map(h => h.dl), [real.base + product, real.base + other, real.base + '/404', real.base + product], 'vrai gtag.js : dl nettoyés')
+    assert.ok(clickInLayer, 'vrai gtag.js : affiliate_click dans le dataLayer')
+    assert.ok(hits.some(h => h.en === 'affiliate_click' && h.dl === real.base + product), 'vrai gtag.js : affiliate_click envoyé avec dl propre')
+    for (const h of hits) {
+      assert.ok(!/[?#]|utm|email|secret|jean|dupont|0612/i.test(`${h.dl} ${h.dr ?? ''} ${h.dt ?? ''}`), `vrai gtag.js : donnée brute dans ${h.en} : ${h.dl} / ${h.dr}`)
+      assert.ok(!/utm_|email|%40|jean|dupont|0612|secret/i.test(h.raw.replace(/[?&]dl=[^&\n]*|[?&]dr=[^&\n]*/g, '')), `vrai gtag.js : donnée brute ailleurs dans le hit ${h.en}`)
+    }
+    assert.ok(hits.every(h => h.dr === null || h.dr === '' || h.dr === 'https://www.google.com' || h.dr === real.base || h.dr.startsWith(real.base + '/')), 'vrai gtag.js : dr nettoyé')
+    console.log(`Vrai gtag.js : ${pv.length} pages vues pour 4 pages, dl ${pv.map(h => new URL(h.dl).pathname).join(' → ')}, aucun paramètre ni slug de 404 — OK`)
+    await ctx.close()
+  }
   console.log('Mesure des clics marchands : contrôles OK.')
 } finally {
   await browser.close()
