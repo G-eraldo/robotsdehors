@@ -29,17 +29,20 @@ let pageError = null
 // Barre oblique finale retirée (/guides/ sert la même page que /guides, dont l’URL canonique est sans slash).
 const safePath = p => { const n = p.length > 1 && p.endsWith('/') ? p.slice(0, -1) : p; return SAFE_PATH.test(n) ? n : null }
 const currentPath = () => pageError?.value ? null : safePath(location.pathname)
-// Ni paramètres ni ancre ; référent externe réduit à son origine, interne à un chemin éditorial.
-const cleanUrl = url => { try { const u = new URL(url); return u.origin === location.origin ? u.origin + (safePath(u.pathname) ?? GENERIC_PATH) : u.origin } catch { return '' } }
+// Référent du chargement complet (document.referrer) : toujours réduit à son origine, interne comme externe.
+// Le statut de la page précédente est inconnu ici : une 404 au slug bien formé (/fiche/jean-dupont-0612…)
+// passerait le filtre de forme. Seule la navigation Nuxt donne un référent avec chemin (currentLocation, déjà assaini).
+const originOf = url => { try { return new URL(url).origin } catch { return '' } }
 
 // Page vue en cours (déjà nettoyée) : reprise par affiliate_click et comme référent de la navigation suivante.
 let currentLocation = ''
 let currentReferrer = ''
 
+// referrer : valeur déjà nettoyée (origine seule, ou currentLocation de la page précédente).
 function sendPageView(referrer) {
   const path = currentPath()
   currentLocation = location.origin + (path ?? GENERIC_PATH)
-  currentReferrer = cleanUrl(referrer)
+  currentReferrer = referrer
   window.gtag('event', 'page_view', { page_location: currentLocation, page_referrer: currentReferrer, page_title: path ? document.title : 'Page introuvable' })
 }
 
@@ -51,8 +54,8 @@ function loadGa4(id) {
   window.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' })
   window.gtag('js', new Date())
   // send_page_view: false + page_view manuel : aucune page vue automatique avec l’URL brute.
-  window.gtag('config', id, { allow_google_signals: false, allow_ad_personalization_signals: false, send_page_view: false, page_location: location.origin + (currentPath() ?? GENERIC_PATH), page_referrer: cleanUrl(document.referrer) })
-  sendPageView(document.referrer)
+  window.gtag('config', id, { allow_google_signals: false, allow_ad_personalization_signals: false, send_page_view: false, page_location: location.origin + (currentPath() ?? GENERIC_PATH), page_referrer: originOf(document.referrer) })
+  sendPageView(originOf(document.referrer))
   const script = document.createElement('script')
   script.async = true
   script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`

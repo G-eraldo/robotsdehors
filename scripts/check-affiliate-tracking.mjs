@@ -345,6 +345,43 @@ try {
     console.log('Retrait par removeItem dans un autre onglet : gtag.js déchargé, cookies effacés — OK')
     await ctx.close()
   }
+
+  // 16. Chargement complet depuis une 404 au slug bien formé (nom + téléphone) : le référent initial
+  // (document.referrer, chemin complet) est réduit à l'origine ; la navigation Nuxt suivante garde un référent assaini.
+  {
+    s = await newPage(browser, on.base)
+    await s.page.goto(on.base + '/', { waitUntil: 'networkidle' })
+    await s.page.getByRole('button', { name: 'Accepter' }).click()
+    const leak = '/robots-tondeuses/jean-dupont-0612345678'
+    // Une 404 chargée directement porte `Referrer-Policy: no-referrer` (page d'erreur Nuxt). Atteinte par navigation
+    // Nuxt, elle garde la politique de la page d'origine (aucune) : le chemin personnel devient document.referrer.
+    const n16a = await s.page.evaluate(() => dataLayer.filter(a => a[1] === 'page_view').length)
+    await s.page.evaluate(p => document.querySelector('#__nuxt').__vue_app__.config.globalProperties.$router.push(p), leak)
+    await s.page.waitForFunction(n => dataLayer.filter(a => a[1] === 'page_view').length > n, n16a)
+    assert.equal(new URL(s.page.url()).pathname, leak, 'navigation Nuxt vers la 404 au slug personnel')
+    assert.equal((await s.page.evaluate(() => dataLayer.filter(a => a[1] === 'page_view').map(a => a[2]))).at(-1).page_location, on.base + '/404', '404 : chemin généralisé')
+    // Chargement complet déclenché depuis cette page : le navigateur transmet le chemin complet (même origine).
+    await Promise.all([s.page.waitForNavigation({ waitUntil: 'networkidle' }), s.page.evaluate(p => { location.href = p }, product)])
+    assert.equal(await s.page.evaluate(() => document.referrer), on.base + leak, 'précondition : document.referrer contient le chemin de la 404')
+    const dl16 = () => s.page.evaluate(() => (window.dataLayer || []).map(a => Array.from(a)))
+    const pv16 = (await dl16()).filter(a => a[1] === 'page_view').map(a => a[2])
+    assert.equal(pv16.length, 1, 'chargement complet : une page vue')
+    assert.equal(pv16[0].page_location, on.base + product, 'chargement complet : page_location = fiche')
+    assert.equal(pv16[0].page_referrer, on.base, 'chargement complet : référent interne réduit à l’origine')
+    assert.equal((await dl16()).find(a => a[0] === 'config')[2].page_referrer, on.base, 'config : référent réduit à l’origine')
+    await s.page.locator('a[rel~="sponsored"]').first().click()
+    const ev16 = (await events(s.page)).at(-1)
+    assert.equal(ev16.page_referrer, on.base, 'clic : référent réduit à l’origine')
+    assert.ok(!/jean|dupont|0612/i.test(JSON.stringify(await dl16())), 'rien de personnel transmis (page vue, config, clic)')
+    // Navigation Nuxt ensuite : référent = page précédente assainie (chemin éditorial conservé).
+    const n16 = pv16.length
+    await s.page.locator('main a[href^="/robots-tondeuses/"]:not([rel~="sponsored"]):not(p a)').first().click()
+    await s.page.waitForFunction(n => dataLayer.filter(a => a[1] === 'page_view').length > n, n16)
+    const after16 = (await dl16()).filter(a => a[1] === 'page_view').map(a => a[2]).at(-1)
+    assert.equal(after16.page_referrer, on.base + product, 'navigation Nuxt : référent assaini conservé')
+    console.log(`Chargement complet depuis une 404 personnelle : référent ${pv16[0].page_referrer} (origine seule), puis navigation Nuxt réf. ${after16.page_referrer} — OK`)
+    await s.context.close()
+  }
   console.log('Mesure des clics marchands : contrôles OK.')
 } finally {
   await browser.close()
