@@ -390,10 +390,20 @@ try {
   // test, gtag.js n'envoie pas la page vue automatique qui a fait fuiter les URL brutes en production le 09/12/2026).
   // ID public ; aucun hit ne quitte la machine (tous interceptés ci-dessous).
   {
-    const realId = process.env.CHECK_GA4_REAL_ID || 'G-F5T90LE8VH'
+    // En CI, l'ID doit être fourni explicitement (CHECK_GA4_REAL_ID) : un changement de réglage côté GA4 peut alors
+    // faire échouer ce scénario sans changement de code, et l'échec doit dire pourquoi.
+    const realId = process.env.CHECK_GA4_REAL_ID || (process.env.CI ? '' : 'G-F5T90LE8VH')
+    assert.ok(/^G-[A-Z0-9]{6,12}$/.test(realId), 'CHECK_GA4_REAL_ID requis en CI : ID public de la vraie propriété GA4 (contrôle du vrai gtag.js)')
+    const gtagUrl = `https://www.googletagmanager.com/gtag/js?id=${realId}`
+    const reachable = await fetch(gtagUrl).then(r => r.ok, () => false)
+    assert.ok(reachable, `gtag.js injoignable (${gtagUrl}) : contrôle du vrai gtag.js impossible, relancer la CI`)
     const real = await startServer({ NUXT_PUBLIC_GA4_ID: realId }); servers.push(real.child)
     const ctx = await browser.newContext()
     const hits = []
+    const unexpected = []
+    // Seuls gtag.js (chargé) et les hits */collect de google-analytics.com (lus puis 204) sont attendus. Toute autre
+    // requête vers un hôte Google est un canal non prévu : interrompue (abort, rien ne part) et signalée.
+    const googleHost = /(^|\.)(google|googletagmanager|google-analytics|googleadservices|googlesyndication|doubleclick|gstatic)\.[a-z.]+$/
     await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, route => {
       const req = route.request()
       const url = new URL(req.url())
@@ -404,17 +414,20 @@ try {
           const get = k => e.get(k) ?? url.searchParams.get(k)
           hits.push({ tid: url.searchParams.get('tid'), en: get('en'), dl: get('dl'), dr: get('dr'), dt: get('dt'), raw: req.url() + '\n' + (body || '') })
         }
+        return route.fulfill({ status: 204, body: '' })
       }
-      return route.fulfill({ status: 204, body: '' })
+      if (googleHost.test(url.hostname)) { unexpected.push(req.url().slice(0, 200)); return route.abort() }
+      return route.fulfill({ status: 204, body: '' }) // marchands (Amazon…) : aucune visite réelle
     })
     const p = await ctx.newPage()
     ctx.on('page', x => { if (x !== p) x.close().catch(() => {}) })
     const pageViews = () => hits.filter(h => h.en === 'page_view')
     const waitPageViews = async n => { const end = Date.now() + 20000; while (pageViews().length < n && Date.now() < end) await p.waitForTimeout(200) }
+    const gtagReady = () => p.waitForFunction(() => typeof window.google_tag_manager === 'object', null, { timeout: 20000 })
     const leak = '/robots-tondeuses/jean-dupont-0612345678'
     await p.goto(real.base + product + '?utm_source=test&email=a%40b.fr#offres', { waitUntil: 'networkidle', referer: 'https://www.google.com/search?q=secret' })
     await p.getByRole('button', { name: 'Accepter' }).click()
-    await p.waitForFunction(() => typeof window.google_tag_manager === 'object', null, { timeout: 20000 })
+    await gtagReady()
     await waitPageViews(1)
     // Navigation Nuxt vers une autre fiche, puis vers une 404 au slug personnel.
     const other = await p.locator('main a[href^="/robots-tondeuses/"]:not([rel~="sponsored"]):not(p a)').evaluateAll(l => l.map(a => a.getAttribute('href')).find(h => h !== location.pathname))
@@ -424,25 +437,48 @@ try {
     await waitPageViews(3)
     // Chargement complet depuis la 404 : nouveau gtag.js, référent document = chemin de la 404.
     await Promise.all([p.waitForNavigation({ waitUntil: 'networkidle' }), p.evaluate(x => { location.href = x + '?utm_campaign=test' }, product)])
-    await p.waitForFunction(() => typeof window.google_tag_manager === 'object', null, { timeout: 20000 })
+    await gtagReady()
     await waitPageViews(4)
     await p.locator('a[rel~="sponsored"]').first().click()
     const clickInLayer = await p.evaluate(() => dataLayer.some(a => a[0] === 'event' && a[1] === 'affiliate_click'))
-    // gtag.js groupe les événements et les envoie quelques secondes plus tard : on attend l'envoi du clic.
+    // gtag.js groupe les événements et les envoie quelques secondes plus tard : on attend l'envoi du clic,
+    // puis 5 s de plus pour qu'une page vue doublée envoyée en retard soit vue.
     { const end = Date.now() + 15000; while (!hits.some(h => h.en === 'affiliate_click') && Date.now() < end) await p.waitForTimeout(250) }
-    await p.waitForTimeout(1500)
+    await p.waitForTimeout(5000)
+    assert.equal(pageViews().length, 4, `vrai gtag.js : une page vue par page (4 attendues), reçues ${pageViews().length} : ${JSON.stringify(pageViews().map(h => h.dl))}`)
+    // Départ vers l'accueil puis retour arrière : une page vue par page affichée, y compris une page restaurée
+    // depuis le cache du navigateur (BFCache, écouteur pageshow), avec un dl propre.
+    await p.evaluate(() => { window.__persisted = false; addEventListener('pageshow', e => { if (e.persisted) window.__persisted = true }) })
+    await p.goto(real.base + '/', { waitUntil: 'networkidle' })
+    await gtagReady()
+    await waitPageViews(5)
+    await p.goBack({ waitUntil: 'networkidle' })
+    await waitPageViews(6)
+    const restored = await p.evaluate(() => window.__persisted === true).catch(() => false)
+    // Chrome piloté par Playwright recharge souvent au lieu de servir le BFCache : on rejoue alors l'événement
+    // de restauration (pageshow, persisted) pour contrôler l'écouteur : une page vue de plus, dl propre.
+    let expected = 6
+    if (!restored) {
+      await p.evaluate(() => dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })))
+      expected = 7
+      await waitPageViews(7)
+    }
+    await p.waitForTimeout(5000)
     const pv = pageViews()
     assert.ok(hits.length && hits.every(h => h.tid === realId), 'vrai gtag.js : hits de la vraie propriété')
-    assert.equal(pv.length, 4, `vrai gtag.js : une page vue par page (4 attendues), reçues ${pv.length} : ${JSON.stringify(pv.map(h => h.dl))}`)
-    assert.deepEqual(pv.map(h => h.dl), [real.base + product, real.base + other, real.base + '/404', real.base + product], 'vrai gtag.js : dl nettoyés')
+    assert.deepEqual(unexpected, [], 'vrai gtag.js : aucune requête vers un autre hôte Google')
+    const allowedEvents = new Set(['page_view', 'affiliate_click', 'user_engagement', 'first_visit', 'session_start'])
+    assert.deepEqual(hits.map(h => h.en).filter(en => !allowedEvents.has(en)), [], 'vrai gtag.js : aucun événement hors liste (mesure améliorée désactivée)')
+    assert.equal(pv.length, expected, `vrai gtag.js : une page vue par page affichée (${expected} attendues), reçues ${pv.length} : ${JSON.stringify(pv.map(h => h.dl))}`)
+    assert.deepEqual(pv.map(h => h.dl), [real.base + product, real.base + other, real.base + '/404', real.base + product, real.base + '/', real.base + product, ...(restored ? [] : [real.base + product])], 'vrai gtag.js : dl nettoyés')
     assert.ok(clickInLayer, 'vrai gtag.js : affiliate_click dans le dataLayer')
     assert.ok(hits.some(h => h.en === 'affiliate_click' && h.dl === real.base + product), 'vrai gtag.js : affiliate_click envoyé avec dl propre')
     for (const h of hits) {
-      assert.ok(!/[?#]|utm|email|secret|jean|dupont|0612/i.test(`${h.dl} ${h.dr ?? ''} ${h.dt ?? ''}`), `vrai gtag.js : donnée brute dans ${h.en} : ${h.dl} / ${h.dr}`)
-      assert.ok(!/utm_|email|%40|jean|dupont|0612|secret/i.test(h.raw.replace(/[?&]dl=[^&\n]*|[?&]dr=[^&\n]*/g, '')), `vrai gtag.js : donnée brute ailleurs dans le hit ${h.en}`)
+      assert.ok(!/[?#]|utm|email|secret|jean|dupont|0612|amazon\.|tag=/i.test(`${h.dl} ${h.dr ?? ''} ${h.dt ?? ''}`), `vrai gtag.js : donnée brute dans ${h.en} : ${h.dl} / ${h.dr}`)
+      assert.ok(!/utm_|email|%40|jean|dupont|0612|secret|amazon\.|link_url|tag%3D/i.test(h.raw.replace(/[?&]dl=[^&\n]*|[?&]dr=[^&\n]*/g, '')), `vrai gtag.js : donnée brute ailleurs dans le hit ${h.en}`)
     }
     assert.ok(hits.every(h => h.dr === null || h.dr === '' || h.dr === 'https://www.google.com' || h.dr === real.base || h.dr.startsWith(real.base + '/')), 'vrai gtag.js : dr nettoyé')
-    console.log(`Vrai gtag.js : ${pv.length} pages vues pour 4 pages, dl ${pv.map(h => new URL(h.dl).pathname).join(' → ')}, aucun paramètre ni slug de 404 — OK`)
+    console.log(`Vrai gtag.js : ${pv.length} pages vues pour ${expected} pages affichées (retour arrière ${restored ? 'depuis le BFCache' : 'rechargé par ce navigateur, puis restauration BFCache rejouée par pageshow'}), dl ${pv.map(h => new URL(h.dl).pathname).join(' → ')}, événements ${[...new Set(hits.map(h => h.en))].join(', ')}, aucun autre hôte Google — OK`)
     await ctx.close()
   }
   console.log('Mesure des clics marchands : contrôles OK.')

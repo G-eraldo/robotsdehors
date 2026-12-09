@@ -70,6 +70,8 @@ function loadGa4(id) {
   sendPageView(originOf(document.referrer))
   const script = document.createElement('script')
   script.async = true
+  script.referrerPolicy = 'origin' // la requête vers gtag.js ne porte jamais le chemin de la page
+
   script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`
   document.head.appendChild(script)
 }
@@ -104,6 +106,12 @@ export default defineNuxtPlugin(nuxtApp => {
     const referrer = pendingReferrer
     pendingReferrer = null
     if (referrer && window.__robotGaLoaded && choice.value === true) setTimeout(() => { if (granted()) sendPageView(referrer) }, 0)
+  })
+  // Retour arrière servi par le cache du navigateur (BFCache) : la page revient sans rechargement ni page:finish.
+  // On compte la page vue et on remet page_location/page_referrer de cette page (sinon un clic marchand
+  // porterait le référent de la page quittée).
+  window.addEventListener('pageshow', event => {
+    if (event.persisted && window.__robotGaLoaded && choice.value === true && granted()) sendPageView(originOf(document.referrer))
   })
   // Choix fait dans un autre onglet : on l’applique ici aussi (retrait = arrêt de la mesure).
   // key === null : localStorage.clear() dans un autre onglet. Relecture seule, jamais de réécriture : pas de boucle.

@@ -25,6 +25,9 @@ export default defineNuxtConfig({
   },
   // Guide absorbé par sa rubrique (décision du 29/11/2026) : redirection permanente.
   routeRules: {
+    // Politique explicite (revue Victor, PR #16) : vers un autre site, seule l'origine part dans le Referer,
+    // même pour un navigateur dont le réglage par défaut serait plus large.
+    '/**': { headers: { 'referrer-policy': 'strict-origin-when-cross-origin' } },
     '/guides/quel-robot-tondeuse-choisir': { redirect: { to: '/robots-tondeuses', statusCode: 301 } }
   },
   nitro: { compressPublicAssets: true }

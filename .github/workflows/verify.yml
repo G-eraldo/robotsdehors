@@ -28,4 +28,4 @@ jobs:
         run: npm install --prefix "$RUNNER_TEMP/pw" playwright@1.65.2
       - name: Vérifier la mesure des clics marchands (consentement, un clic = un événement)
         timeout-minutes: 5
-        run: PLAYWRIGHT_PREFIX="$RUNNER_TEMP/pw" PLAYWRIGHT_CHANNEL=chrome pnpm check:tracking
+        run: PLAYWRIGHT_PREFIX="$RUNNER_TEMP/pw" PLAYWRIGHT_CHANNEL=chrome CHECK_GA4_REAL_ID=G-F5T90LE8VH pnpm check:tracking
