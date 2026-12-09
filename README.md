@@ -41,9 +41,11 @@ Règles éditoriales (formation SEO) : une intention par page, réponse courte e
 NUXT_PUBLIC_SITE_URL=https://lerobotideal.fr
 NUXT_PUBLIC_SITE_LIVE=true        # false = recette (noindex, robots.txt bloquant, sitemap vide)
 NUXT_PUBLIC_AMAZON_TAG=xxxxx-21   # identifiant de suivi propre à ce site
+NUXT_PUBLIC_GA4_ID=G-F5T90LE8VH   # ID de mesure GA4 (public) ; vide = aucune mesure ni bannière
 ```
 
 Sans `NUXT_PUBLIC_AMAZON_TAG`, les boutons Amazon ne s’affichent pas en production.
+Sans `NUXT_PUBLIC_GA4_ID`, aucun script Google n’est chargé et la bannière de consentement n’apparaît pas. Avec l’ID, GA4 ne se charge qu’après « Accepter » et envoie l’événement `affiliate_click` (paramètres `merchant`, `link_location`) à chaque clic vers un marchand.
 
 ## Déploiement Dokploy
 
