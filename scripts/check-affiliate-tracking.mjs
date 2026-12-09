@@ -401,9 +401,10 @@ try {
     const ctx = await browser.newContext()
     const hits = []
     const unexpected = []
-    // Seuls gtag.js (chargé) et les hits */collect de google-analytics.com (lus puis 204) sont attendus. Toute autre
-    // requête vers un hôte Google est un canal non prévu : interrompue (abort, rien ne part) et signalée.
-    const googleHost = /(^|\.)(google|googletagmanager|google-analytics|googleadservices|googlesyndication|doubleclick|gstatic)\.[a-z.]+$/
+    // Liste blanche : gtag.js (chargé), hits */collect de google-analytics.com (lus puis 204) et pages marchandes
+    // (204, aucune visite réelle). Toute autre requête externe, Google ou non, est un canal non prévu :
+    // interrompue (abort, rien ne part) et signalée.
+    const merchantHost = /(^|\.)(amazon\.fr|mammotiontech\.pxf\.io)$/
     await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, route => {
       const req = route.request()
       const url = new URL(req.url())
@@ -416,8 +417,9 @@ try {
         }
         return route.fulfill({ status: 204, body: '' })
       }
-      if (googleHost.test(url.hostname)) { unexpected.push(req.url().slice(0, 200)); return route.abort() }
-      return route.fulfill({ status: 204, body: '' }) // marchands (Amazon…) : aucune visite réelle
+      if (merchantHost.test(url.hostname)) return route.fulfill({ status: 204, body: '' })
+      unexpected.push(req.url().slice(0, 200))
+      return route.abort()
     })
     const p = await ctx.newPage()
     ctx.on('page', x => { if (x !== p) x.close().catch(() => {}) })
@@ -466,7 +468,7 @@ try {
     await p.waitForTimeout(5000)
     const pv = pageViews()
     assert.ok(hits.length && hits.every(h => h.tid === realId), 'vrai gtag.js : hits de la vraie propriété')
-    assert.deepEqual(unexpected, [], 'vrai gtag.js : aucune requête vers un autre hôte Google')
+    assert.deepEqual(unexpected, [], 'vrai gtag.js : aucune requête externe hors liste blanche')
     const allowedEvents = new Set(['page_view', 'affiliate_click', 'user_engagement', 'first_visit', 'session_start'])
     assert.deepEqual(hits.map(h => h.en).filter(en => !allowedEvents.has(en)), [], 'vrai gtag.js : aucun événement hors liste (mesure améliorée désactivée)')
     assert.equal(pv.length, expected, `vrai gtag.js : une page vue par page affichée (${expected} attendues), reçues ${pv.length} : ${JSON.stringify(pv.map(h => h.dl))}`)
@@ -478,8 +480,26 @@ try {
       assert.ok(!/utm_|email|%40|jean|dupont|0612|secret|amazon\.|link_url|tag%3D/i.test(h.raw.replace(/[?&]dl=[^&\n]*|[?&]dr=[^&\n]*/g, '')), `vrai gtag.js : donnée brute ailleurs dans le hit ${h.en}`)
     }
     assert.ok(hits.every(h => h.dr === null || h.dr === '' || h.dr === 'https://www.google.com' || h.dr === real.base || h.dr.startsWith(real.base + '/')), 'vrai gtag.js : dr nettoyé')
-    console.log(`Vrai gtag.js : ${pv.length} pages vues pour ${expected} pages affichées (retour arrière ${restored ? 'depuis le BFCache' : 'rechargé par ce navigateur, puis restauration BFCache rejouée par pageshow'}), dl ${pv.map(h => new URL(h.dl).pathname).join(' → ')}, événements ${[...new Set(hits.map(h => h.en))].join(', ')}, aucun autre hôte Google — OK`)
+    console.log(`Vrai gtag.js : ${pv.length} pages vues pour ${expected} pages affichées (retour arrière ${restored ? 'depuis le BFCache' : 'rechargé par ce navigateur, puis restauration BFCache rejouée par pageshow'}), dl ${pv.map(h => new URL(h.dl).pathname).join(' → ')}, événements ${[...new Set(hits.map(h => h.en))].join(', ')}, aucune requête hors liste blanche — OK`)
     await ctx.close()
+  }
+  // 18. Page mise en cache (BFCache) avant tout choix, accord donné ailleurs, puis page restaurée : une page en
+  // cache ne reçoit pas l'événement storage ; pageshow relit l'accord, charge GA4 et envoie la page vue.
+  {
+    const t = await newPage(browser, on.base)
+    await t.page.goto(on.base + product, { waitUntil: 'networkidle' })
+    assert.equal(await t.page.locator('.consent-banner').count(), 1, 'BFCache : bandeau avant choix')
+    // Écriture dans la même page : aucun événement storage ici, comme pour une page en cache.
+    await t.page.evaluate(() => localStorage.setItem('robot-consent', JSON.stringify({ analytics: true, at: Date.now() })))
+    assert.equal(await t.page.evaluate(() => window.__gaLoads || 0), 0, 'BFCache : GA non chargé avant restauration')
+    await t.page.evaluate(() => dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })))
+    await t.page.waitForFunction(() => window.__gaLoads === 1)
+    const pv18 = await t.page.evaluate(() => dataLayer.filter(a => a[1] === 'page_view').map(a => a[2]))
+    assert.equal(pv18.length, 1, 'BFCache : une page vue après restauration')
+    assert.equal(pv18[0].page_location, on.base + product, 'BFCache : page_location propre')
+    await t.page.waitForFunction(() => !document.querySelector('.consent-banner'))
+    console.log('Page restaurée du BFCache après un accord donné ailleurs : GA4 chargé, une page vue, bandeau fermé — OK')
+    await t.context.close()
   }
   console.log('Mesure des clics marchands : contrôles OK.')
 } finally {
