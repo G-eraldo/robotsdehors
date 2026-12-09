@@ -501,6 +501,22 @@ try {
     console.log('Page restaurée du BFCache après un accord donné ailleurs : GA4 chargé, une page vue, bandeau fermé — OK')
     await t.context.close()
   }
+  // 19. Même situation avec un REFUS donné ailleurs : la page restaurée ferme le bandeau, ne charge rien, n'envoie rien.
+  {
+    const t = await newPage(browser, on.base)
+    await t.page.goto(on.base + product, { waitUntil: 'networkidle' })
+    assert.equal(await t.page.locator('.consent-banner').count(), 1, 'BFCache refus : bandeau avant choix')
+    await t.page.evaluate(() => localStorage.setItem('robot-consent', JSON.stringify({ analytics: false, at: Date.now() })))
+    await t.page.evaluate(() => dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })))
+    await t.page.waitForFunction(() => !document.querySelector('.consent-banner'))
+    await t.page.locator('a[rel~="sponsored"]').first().click()
+    await t.page.waitForTimeout(300)
+    assert.equal(await t.page.evaluate(() => window.__gaLoads || 0), 0, 'BFCache refus : GA non chargé')
+    assert.equal(t.gaRequests().length, 0, 'BFCache refus : aucun appel Google')
+    assert.equal(await t.page.evaluate(() => (window.dataLayer || []).filter(a => a[0] === 'event').length), 0, 'BFCache refus : aucun événement')
+    console.log('Page restaurée du BFCache après un refus donné ailleurs : bandeau fermé, rien chargé ni envoyé — OK')
+    await t.context.close()
+  }
   console.log('Mesure des clics marchands : contrôles OK.')
 } finally {
   await browser.close()

@@ -111,11 +111,15 @@ export default defineNuxtPlugin(nuxtApp => {
   // On compte la page vue et on remet page_location/page_referrer de cette page (sinon un clic marchand
   // porterait le référent de la page quittée).
   // Une page en cache ne reçoit pas les événements storage : un accord donné entre-temps dans un autre onglet
-  // est relu ici (GA4 se charge alors et envoie la page vue) ; un retrait est appliqué par granted().
+  // est relu ici (GA4 se charge alors et envoie la page vue), un refus ferme le bandeau ; un retrait est appliqué par granted().
   window.addEventListener('pageshow', event => {
     if (!event.persisted) return
     if (window.__robotGaLoaded && choice.value === true) { if (granted()) sendPageView(originOf(document.referrer)); return }
-    if (!window.__robotGaLoaded && readStoredConsent() === true) { choice.value = true; bannerOpen.value = false; loadGa4(id) }
+    if (window.__robotGaLoaded) return
+    const stored = readStoredConsent()
+    if (stored === true) { choice.value = true; bannerOpen.value = false; loadGa4(id) }
+    // Refus donné ailleurs pendant la mise en cache : on l'applique sans rien charger (bandeau fermé).
+    else if (stored === false) { choice.value = false; bannerOpen.value = false }
   })
   // Choix fait dans un autre onglet : on l’applique ici aussi (retrait = arrêt de la mesure).
   // key === null : localStorage.clear() dans un autre onglet. Relecture seule, jamais de réécriture : pas de boucle.
