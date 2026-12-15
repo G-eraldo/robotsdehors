@@ -517,16 +517,43 @@ export const guides = [
 
   // ——— Robots de piscine ———
   {
+    slug: 'robot-piscine-hors-sol', category: 'piscine',
+    kicker: 'Guide', short: 'Robot piscine hors-sol',
+    title: 'Robot de piscine hors-sol : lequel pour un bassin rigide ou souple ?',
+    metaTitle: 'Robot piscine hors sol : rigide ou tubulaire, lequel choisir',
+    description: 'Robot pour piscine hors-sol : parois rigides ou souples, dimensions, câble ou batterie, poids à sortir de l’eau. Ce que disent les fabricants.',
+    publishedAt: '2026-12-15', updatedAt: '2026-12-15',
+    answer: 'Regardez d’abord la paroi de votre bassin. Les robots de notre sélection sont annoncés pour les hors-sol à parois rigides (acier, bois, résine) ; aucun ne l’est explicitement pour une piscine tubulaire ou autoportante à parois souples. Vérifiez ensuite la longueur maximale du bassin et le poids du robot, qu’il faudra sortir par-dessus le bord.',
+    products: ['zodiac-tornax-gt3220', 'dolphin-liberty-300'],
+    body: [
+      { p: 'En tant que Partenaire Amazon, Le Robot Idéal réalise un bénéfice sur les achats remplissant les conditions requises. Cela ne change pas le prix payé. Les robots cités n’ont pas été testés : les informations viennent des fiches fabricant et marchand, avec leur source.' },
+      { h2: '1. Paroi rigide ou souple : le critère qui élimine' },
+      { p: 'Un hors-sol « rigide » a une structure en acier, en bois ou en résine, avec un liner tendu à l’intérieur. Un hors-sol « souple » regroupe les piscines tubulaires (armature en tubes) et autoportantes (boudin gonflable). Pour un robot qui grimpe aux parois, la différence compte : une paroi souple se déforme sous son poids, et les fabricants de robots ne s’engagent que sur les parois rigides.' },
+      { chart: 'piscine-compat', products: ['zodiac-tornax-gt3220', 'dolphin-liberty-300', 'dolphin-nautilus-cc-pro'], caption: '« Non annoncé » signifie que la fiche ne mentionne pas ce type de bassin, pas qu’il est interdit.' },
+      { p: 'Zodiac présente le [Tornax GT3220](/robots-piscine/zodiac-tornax-gt3220) pour les piscines enterrées et hors-sol à parois rigides. Maytronics annonce le [Dolphin Liberty 300](/robots-piscine/dolphin-liberty-300) pour les piscines enterrées et hors-sol, sans préciser le type de paroi. Le [Dolphin Nautilus CC Pro](/robots-piscine/dolphin-nautilus-cc-pro) est un cas à part : Amazon le présente comme un robot hors-sol, alors que la fiche européenne de Maytronics le réserve aux piscines enterrées.' },
+      { callout: 'Piscine tubulaire ou autoportante ? Avant d’acheter un robot, regardez le catalogue du fabricant de votre bassin, qui vend parfois son propre robot, ou faites confirmer la compatibilité par écrit par le vendeur du robot.', title: 'Bassin souple' },
+      { h2: '2. Les dimensions du bassin' },
+      { p: 'Comparez la longueur de votre bassin avec la limite annoncée : 9 × 4 m pour le Tornax GT3220, 10 m pour le Liberty 300. Un robot filaire doit aussi atteindre le fond le plus éloigné avec son câble (16,5 m pour le GT3220), en tenant compte de la hauteur de la paroi à franchir depuis la prise.' },
+      { h2: '3. Câble ou batterie au bord d’un hors-sol' },
+      { p: 'Sur un hors-sol, le câble passe par-dessus le bord et la margelle est souvent étroite : il faut un endroit stable pour le boîtier et une prise protégée. Un robot sur batterie évite ce passage ; le Liberty 300 annonce 150 min d’autonomie et une recharge par induction. Les deux options sont comparées dans [robot de piscine filaire ou sans fil](/guides/robot-piscine-filaire-ou-sans-fil).' },
+      { h2: '4. Le poids à sortir de l’eau' },
+      { p: 'Après chaque cycle, il faut sortir le robot pour vider son filtre, et sur un hors-sol on le soulève par-dessus une paroi haute, souvent depuis une échelle. Le GT3220 pèse 5,5 kg, le Liberty 300 8,1 kg, à vide : plein d’eau, c’est davantage.' },
+      { h2: '5. Le robot ne dépend pas de la pompe du bassin' },
+      { p: 'Un robot électrique, filaire ou sur batterie, aspire et filtre l’eau avec son propre moteur. Il ne demande rien au groupe de filtration du hors-sol, souvent modeste. Ce n’est pas le cas des nettoyeurs hydrauliques, qui se branchent sur la prise balai et ont besoin d’un débit suffisant.' },
+      { p: 'Pour les autres critères (zones nettoyées, filtration, appli), voir [quel robot de piscine choisir](/guides/quel-robot-piscine-choisir).' }
+    ]
+  },
+  {
     slug: 'quel-robot-piscine-choisir', category: 'piscine', featured: true,
     kicker: 'Guide d’achat', short: 'Quel robot de piscine ?',
     title: 'Quel robot de piscine choisir ?',
     description: 'Taille et type de bassin, zones à nettoyer, filaire ou batterie, filtration : comment choisir un robot de piscine sans payer pour l’inutile.',
-    publishedAt: '2026-11-27', updatedAt: '2026-11-27',
+    publishedAt: '2026-11-27', updatedAt: '2026-12-15',
     answer: 'Vérifiez d’abord que le robot est compatible avec votre type de bassin (enterré, hors-sol rigide ou souple) et sa longueur. Prenez un modèle qui nettoie fond, parois et ligne d’eau si votre bassin a des parois verticales. Filaire pour la puissance et les longs cycles, sans fil pour la simplicité.',
     products: ['zodiac-cnx-20', 'dolphin-liberty-300', 'beatbot-aquasense-2'],
     body: [
       { h2: 'Le robot est-il compatible avec votre bassin ?' },
-      { p: 'C’est le critère éliminatoire. Un robot prévu pour une piscine enterrée peut ne pas convenir à un hors-sol à parois souples. Vérifiez aussi la longueur maximale ou la surface du bassin : pour un modèle filaire, la longueur de câble doit permettre d’atteindre le point le plus éloigné.' },
+      { p: 'C’est le critère éliminatoire. Un robot prévu pour une piscine enterrée peut ne pas convenir à un hors-sol à parois souples. Le détail est dans [robot de piscine hors-sol](/guides/robot-piscine-hors-sol). Vérifiez aussi la longueur maximale ou la surface du bassin : pour un modèle filaire, la longueur de câble doit permettre d’atteindre le point le plus éloigné.' },
       { h2: 'Quelles zones doit-il nettoyer ?' },
       { table: { head: ['Nettoie', 'Pour qui'], rows: [
         ['Fond seul', 'Petits bassins, budget serré'],

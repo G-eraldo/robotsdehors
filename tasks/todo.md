@@ -14,7 +14,8 @@
 
 ## Avant le printemps (saison mars–juin)
 - [x] Guides robot tondeuse et pente (07/12), hivernage du robot tondeuse (15/12).
-- [ ] Guides : installer un fil périmétrique, robot piscine hors-sol souple.
+- [x] Guide robot piscine hors-sol (15/12, 4 400 recherches/mois, KD 0).
+- [ ] Guide installer un fil périmétrique (demande faible, après la saison piscine).
 - [ ] Remettre Husqvarna (écarté : fiche Amazon mélangeant deux variantes) si une fiche propre existe.
 - [ ] Vérifier sur Amazon si la station RTK est fournie avec l’Ecovacs GOAT O600.
 - [ ] Contrôle mensuel des ASIN (nouveaux millésimes en février-mars).
