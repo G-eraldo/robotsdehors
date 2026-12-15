@@ -393,6 +393,7 @@ export const guides = [
       ] } },
       { p: 'En gras, l’avantage net sur la ligne. **Bruit** : les deux notices donnent la même grandeur, avec la même incertitude de 3 dB, donc les chiffres se comparent. La page Mammotion affiche 58 dB sans préciser la mesure ; la valeur de 59 dB(A) de la page Navimow est sa puissance LWA.' },
       { h2: 'Où se place votre terrain' },
+      { chart: 'surface-pente', products: ['segway-navimow-i205-awd', 'mammotion-luba-mini-2-awd-1000'], caption: 'Chaque rectangle couvre la surface recommandée et la pente maximale dans la zone annoncées par le fabricant. Le pointillé vertical marque la surface conseillée, 20 % plus bas (haut de notre marge de 20 à 30 %) ; le pointillé horizontal, la pente maximale en bordure. Placez le point de votre jardin : surface tondue et pente la plus raide.' },
       { h2: 'Pour qui chaque robot ?' },
       { offer: 'segway-navimow-i205-awd' },
       { offer: 'mammotion-luba-mini-2-awd-1000' },
