@@ -13,7 +13,8 @@
 - [ ] Dépôt GitHub + Dokploy (voir README), `NUXT_PUBLIC_SITE_LIVE=true`, Search Console.
 
 ## Avant le printemps (saison mars–juin)
-- [ ] Guides : installer un fil périmétrique, robot tondeuse et pente, hivernage du robot tondeuse, robot piscine hors-sol souple.
+- [x] Guides robot tondeuse et pente (07/12), hivernage du robot tondeuse (15/12).
+- [ ] Guides : installer un fil périmétrique, robot piscine hors-sol souple.
 - [ ] Remettre Husqvarna (écarté : fiche Amazon mélangeant deux variantes) si une fiche propre existe.
 - [ ] Vérifier sur Amazon si la station RTK est fournie avec l’Ecovacs GOAT O600.
 - [ ] Contrôle mensuel des ASIN (nouveaux millésimes en février-mars).
