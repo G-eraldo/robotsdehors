@@ -7,9 +7,9 @@ const cols = ['Enterrée', 'Hors-sol rigide', 'Hors-sol souple']
 const status = t => {
   const doubt = /selon/.test(t)
   return [
-    /^Enterrée/.test(t) ? 'oui' : 'à vérifier',
-    doubt ? 'à vérifier' : /hors-sol/.test(t) ? 'oui' : 'non annoncé',
-    /souple|tubulaire/.test(t) ? 'oui' : 'non annoncé'
+    /^Enterrée|enterrée/.test(t) ? 'oui' : 'non annoncé',
+    doubt ? 'à vérifier' : /hors-sol à parois rigides|hors-sol$|Hors sol/.test(t) ? 'oui' : 'non annoncé',
+    /Tubulaires Intex/.test(t) ? 'tubulaires Intex' : 'non annoncé'
   ]
 }
 const rows = props.products.map(slug => {
@@ -17,7 +17,7 @@ const rows = props.products.map(slug => {
   const t = p.specs.find(s => s[0] === 'Type de piscine')[1]
   return { name: p.name, cells: status(t) }
 })
-const tone = { oui: 'bg-[#1f7a4a] text-white', 'à vérifier': 'bg-[#f3e3c4] text-[#7a4a10]', 'non annoncé': 'bg-black/5 text-muted' }
+const tone = { oui: 'bg-[#1f7a4a] text-white', 'tubulaires Intex': 'bg-[#1f7a4a] text-white', 'à vérifier': 'bg-[#f3e3c4] text-[#7a4a10]', 'non annoncé': 'bg-black/5 text-muted' }
 </script>
 
 <template>

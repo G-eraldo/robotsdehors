@@ -14,8 +14,8 @@
 
 ## Avant le printemps (saison mars–juin)
 - [x] Guides robot tondeuse et pente (07/12), hivernage du robot tondeuse (15/12).
-- [x] Guide robot piscine hors-sol (15/12, 4 400 recherches/mois, KD 0).
+- [x] Guide robot piscine hors-sol (15/12, 4 400 recherches/mois, KD 0) ; robots Intex ZX300 (tubulaires) et ZX500R ajoutés. ZX100 écarté (vendu en seconde main, fond seul).
 - [ ] Guide installer un fil périmétrique (demande faible, après la saison piscine).
-- [ ] Remettre Husqvarna (écarté : fiche Amazon mélangeant deux variantes) si une fiche propre existe.
-- [ ] Vérifier sur Amazon si la station RTK est fournie avec l’Ecovacs GOAT O600.
+- [ ] Husqvarna Automower Aspire R4 (B0DNYJXJ89) repéré le 15/12, 1 seul en stock : à ajouter si le stock se confirme (fiche husqvarna.com à lire).
+- [x] Station RTK du GOAT O600 : listée dans le colis par Ecovacs UK, pas par la fiche Amazon ni la page française (15/12). Formulation prudente sur la fiche.
 - [ ] Contrôle mensuel des ASIN (nouveaux millésimes en février-mars).
