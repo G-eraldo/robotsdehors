@@ -469,50 +469,49 @@ export const guides = [
     kicker: 'Entretien', short: 'Hivernage',
     title: 'Hivernage du robot tondeuse : robot, batterie et station',
     metaTitle: 'Hivernage robot tondeuse : les bons gestes',
-    description: 'Ranger son robot tondeuse pour l’hiver : nettoyage, charge de la batterie, station dedans ou dehors. Ce que disent Gardena, Husqvarna et Navimow.',
+    description: 'Ranger son robot tondeuse pour l’hiver : nettoyage, charge de la batterie, station dedans ou dehors. Ce que disent Gardena, Husqvarna et Worx.',
     publishedAt: '2026-12-15', updatedAt: '2026-12-15',
-    answer: 'Nettoyez le robot, chargez la batterie, puis rangez-le à l’intérieur, au sec et hors gel. Pour la station, les fabricants ne disent pas tous la même chose : rentrez-la si vous pouvez, sinon suivez la notice de votre modèle.',
-    products: ['gardena-sileno-life-1000', 'segway-navimow-i205-awd'],
+    answer: 'Nettoyez le robot, chargez la batterie comme l’indique le fabricant, éteignez-le et rangez-le à l’intérieur, au sec et à l’abri du gel. Pour la station de charge, les consignes varient selon la marque : la rentrer est toujours possible, la laisser dehors seulement si la notice l’autorise.',
+    products: ['worx-landroid-plus-wr165e', 'gardena-sileno-life-1000'],
+    editorialFigures: { '70 à 80 %': 'Niveau de charge de stockage publié par Worx (wiki officiel, Winter Season Preparation, lu le 15/12/2026).' },
     sources: [
-      { label: 'Gardena — Hivernage des robots tondeuses', url: 'https://gardena.com/be-fr/c/assistance/planification-conseils/tondeuse-robot/entretien/hivernage-robots-tondeuses' },
-      { label: 'Husqvarna — Guide de remisage hivernal complet pour votre Automower', url: 'https://www.husqvarna.com/fr/assistance/husqvarna-self-service/guide-de-remisage-hivernal-complet-pour-votre-robot-tondeuse-automower-ka-70051/' },
-      { label: 'Navimow — Faut-il rentrer la station de charge en hiver ? (en anglais)', url: 'https://navimow.segway.com/blogs/maintenance/does-the-robotic-lawnmowers-charging-station-need-to-be-removed-in-winter-tips-for-the-winter-break' }
+      { label: 'Gardena — Hivernage de votre robot tondeuse', url: 'https://gardena.com/be-fr/c/assistance/planification-conseils/tondeuse-robot/entretien/hivernage-robots-tondeuses' },
+      { label: 'Husqvarna — Guide de remisage hivernal complet pour votre robot tondeuse Automower', url: 'https://www.husqvarna.com/fr/assistance/husqvarna-self-service/guide-de-remisage-hivernal-complet-pour-votre-robot-tondeuse-automower-ka-70051/' },
+      { label: 'Worx — How to prepare Landroid for winter storage? (en anglais)', url: 'https://wiki.worx.com/en/Landroid-Vision-Maintenance/Winter-Season-Preparation' }
     ],
     body: [
       { p: 'En tant que Partenaire Amazon, Le Robot Idéal réalise un bénéfice sur les achats remplissant les conditions requises. Cela ne change pas le prix payé.' },
-      { p: 'Le Robot Idéal n’a testé aucun de ces robots : ce guide s’appuie sur les notices et pages d’assistance des fabricants, consultées le 15 décembre 2026.' },
-      { h2: 'Quand arrêter le robot ?' },
-      { p: 'Quand l’herbe ne pousse presque plus et que les nuits approchent du gel, en général entre fin octobre et décembre selon la région. Tondre une pelouse gelée ou détrempée abîme l’herbe et encrasse le robot. Certains modèles suspendent d’eux-mêmes leur programme à l’approche du gel (c’est le cas des SILENO selon Gardena) : c’est le signal qu’il est temps de les rentrer.' },
-      { h2: '1. Nettoyer avant de ranger' },
+      { p: 'Le Robot Idéal n’a testé aucun de ces robots : ce guide s’appuie sur les pages d’assistance des fabricants, consultées le 15 décembre 2026.' },
+      { h2: 'Quand rentrer le robot ?' },
+      { p: 'Avant les premières gelées. Gardena explique que les batteries de ses robots ne supportent pas le gel et situe le bon moment entre la fin octobre et le début novembre ([Gardena](https://gardena.com/be-fr/c/assistance/planification-conseils/tondeuse-robot/entretien/hivernage-robots-tondeuses)). Husqvarna conseille de laisser l’herbe un peu plus haute avant l’hiver ([Husqvarna](https://www.husqvarna.com/fr/assistance/husqvarna-self-service/guide-de-remisage-hivernal-complet-pour-votre-robot-tondeuse-automower-ka-70051/)).' },
+      { h2: '1. Nettoyer et contrôler' },
       { ul: [
-        '**Coupez l’alimentation** avec l’interrupteur ou la clé de sécurité avant toute manipulation des lames.',
-        '**Brossez le dessous** : carter, disque de coupe et roues. Pas de jet d’eau sous pression, sauf si la notice l’autorise.',
-        '**Inspectez les lames** : émoussées ou ébréchées, remplacez-les maintenant plutôt qu’au printemps, quand tout le monde commande en même temps.',
-        '**Essuyez les contacts de charge** du robot et de la station. Gardena conseille de les nettoyer avant le rangement, au papier de verre fin.'
+        '**Coupez l’alimentation** du robot avant de toucher au disque de coupe.',
+        '**Nettoyez la coque, le disque de coupe et les roues.** Worx déconseille le jet haute pression : l’humidité peut abîmer les composants.',
+        '**Nettoyez les contacts de charge** du robot et de la station. Gardena et Worx proposent un léger ponçage au papier fin s’ils sont ternis ; Husqvarna demande de vérifier l’absence de corrosion.',
+        '**Remplacez les lames émoussées** maintenant : les trois fabricants le conseillent avant le rangement, pour repartir prêt au printemps.'
       ] },
-      { h2: '2. La batterie : ne jamais la ranger vide' },
-      { p: 'Une batterie lithium-ion stockée à plat pendant des mois peut s’abîmer. Les fabricants demandent de **charger avant de ranger**. Rechargez le robot sur sa station juste avant de le rentrer.' },
-      { p: 'Le niveau idéal de stockage (pleine charge ou charge partielle) et la fréquence de recharge pendant l’hiver varient selon les modèles : c’est la notice qui tranche. À défaut, un contrôle de charge en milieu d’hiver évite la mauvaise surprise d’avril.' },
-      { h2: '3. Où ranger le robot ?' },
-      { p: 'Gardena, Husqvarna et Navimow disent la même chose : **à l’intérieur, au sec, hors gel**. Garage, cave ou cellier conviennent, sans rien dessus ; la position exacte suit la notice (Gardena conseille de le ranger debout ou accroché au mur). Évitez la proximité d’une chaudière ou d’un radiateur : trop de chaleur n’est pas meilleure pour la batterie que le gel.' },
-      { h2: '4. Et la station de charge ?' },
-      { p: 'C’est le seul point où les consignes divergent. Le bon geste dépend de votre modèle :' },
-      { table: { head: ['Fabricant', 'Consigne publiée'], rows: [
-        ['Husqvarna (Automower)', 'Station rentrée fortement recommandée ; si elle reste dehors, la laisser branchée'],
-        ['Gardena (SILENO)', 'Station rentrée conseillée, ou laissée dehors et branchée ; contacts à nettoyer avant le rangement'],
-        ['Navimow', 'Robot et station à stocker en hiver quand ils ne servent pas (blog Navimow)']
+      { h2: '2. La batterie : suivez la consigne de votre marque' },
+      { p: 'Tous demandent de ne pas ranger une batterie vide, mais pas de la même façon :' },
+      { table: { head: ['Fabricant', 'Charge avant rangement', 'Pendant l’hiver'], rows: [
+        ['Gardena (SILENO)', 'Charge complète, puis robot éteint au bouton marche/arrêt', 'Rien de précisé'],
+        ['Husqvarna (Automower)', 'Charge complète, puis robot éteint', 'Pas de recharge sur la plupart des modèles ; tous les trois mois sur certains modèles plus anciens'],
+        ['Worx (Landroid)', 'Environ 70 à 80 %, batterie retirée du robot', 'Recharge tous les deux mois si possible']
       ] } },
-      { p: 'Si vous rentrez la station, débranchez d’abord l’alimentation, puis repérez la position exacte (photo, piquet) pour la reposer au même endroit. Sur un robot à **fil périmétrique**, le fil reste en place : il supporte l’hiver. Sur un robot **RTK** avec station de référence, Husqvarna demande de la remettre à sa position d’origine au printemps pour conserver les zones.' },
-      { h2: '5. La remise en route au printemps' },
-      { ul: [
-        'Reposez la station au même endroit, rebranchez, puis remettez le robot dessus pour une charge complète.',
-        'Vérifiez le fil périmétrique : un fil coupé par le gel ou un outil se repère avec le voyant de la station.',
-        'Mettez à jour le logiciel via l’appli avant la première tonte.',
-        'Commencez par une hauteur de coupe haute, puis descendez par paliers sur deux ou trois semaines.'
-      ] },
-      { h2: 'Changer de robot pour la saison prochaine ?' },
-      { p: 'L’hiver est le bon moment pour comparer à froid, et pour se demander si l’on garde le fil périmétrique. Si vous envisagez le sans-fil, voyez aussi notre comparatif [Mammotion ou Segway Navimow](/guides/mammotion-ou-segway-navimow).' },
-      { p: 'Notre guide [avec ou sans fil périmétrique](/guides/robot-tondeuse-avec-ou-sans-fil) aide à choisir le bon guidage, et [celui sur la pente](/guides/tondeuse-robot-pente) à lire les chiffres des fabricants.' }
+      { p: 'Worx est le seul des trois à demander de **toujours retirer la batterie** avant de ranger le robot, puis de stocker robot et batterie au sec, hors gel, loin du soleil et des sources de chaleur. Pour les autres marques, la notice de votre modèle fait foi.' },
+      { chart: 'hivernage', caption: 'Les repères de rentrée et de recharge publiés par Gardena, Worx et Husqvarna, sur un hiver type. Votre notice prime sur ce calendrier.' },
+      { h2: '3. Où ranger le robot ?' },
+      { p: 'À l’intérieur, au sec, à l’abri du gel : garage, abri, sous-sol. Husqvarna demande de le poser sur ses quatre roues sur une surface plane, ou sur un support mural ; Gardena accepte qu’il soit rangé debout ou accroché au mur.' },
+      { h2: '4. Et la station de charge ?' },
+      { table: { head: ['Fabricant', 'Station de charge', 'Câbles et antenne'], rows: [
+        ['Gardena', 'À rentrer de préférence ; si elle reste sur la pelouse, elle doit rester branchée', 'Les câbles restent dans la pelouse'],
+        ['Husqvarna', 'Fortement conseillé de rentrer station et alimentation ; si la station reste dehors, la laisser branchée', 'Câbles périphérique et guide en place ; station de référence EPOS (RTK) dehors et branchée, ce qui conserve la carte'],
+        ['Worx', 'Peut rester dehors ; à rentrer si vous attendez des froids extrêmes', 'Non précisé']
+      ] } },
+      { p: 'Retenez la logique commune : une station dehors **reste branchée**, une station rentrée se range avec son alimentation, au sec. Sur un Automower sans fil, Husqvarna précise que la station de référence EPOS doit être reposée exactement au même endroit si vous la rentrez, sinon il faut recréer les limites virtuelles.' },
+      { callout: 'Sur un Landroid, le verrouillage antivol s’enclenche si le robot perd le Wi-Fi pendant 72 heures. Si vous le rangez hors de portée du Wi-Fi, Worx demande de désactiver cette fonction dans l’appli avant le rangement. Chez Husqvarna, la fonction GeoFence se désactive si le robot est remisé hors de sa zone.', title: 'Antivol' },
+      { h2: '5. Au printemps' },
+      { p: 'Remettez la station en place et branchez-la, rechargez le robot, puis vérifiez les réglages dans l’appli avant la première tonte. Si vous hésitez à changer de robot pour la saison prochaine, notre guide [avec ou sans fil périmétrique](/guides/robot-tondeuse-avec-ou-sans-fil) aide à choisir le guidage, et [celui sur la pente](/guides/tondeuse-robot-pente) à lire les chiffres des fabricants.' }
     ]
   },
 

@@ -52,8 +52,7 @@ const textOf = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(textOf)
 const productFigures = new Map(products.map(p => [p.slug, figures(textOf(p))]))
 for (const g of guides.filter(g => g.publishedAt >= RULES_SINCE)) {
   const body = g.body || []
-  // Le visuel n’est exigé que pour les guides qui portent un encadré produit (bloc offer) : un guide d’entretien sans lien marchand dans le corps en est dispensé.
-  if (body.some(b => b.offer) && !body.some(b => b.chart || b.image)) errors.push(`guide ${g.slug} : aucun visuel utile (schéma du catalogue ou image aux droits confirmés)`)
+  if (!body.some(b => b.chart || b.image)) errors.push(`guide ${g.slug} : aucun visuel utile (schéma du catalogue ou image aux droits confirmés)`)
   const editorial = g.editorialFigures || {}
   for (const [k, why] of Object.entries(editorial)) if (!why || why.length < 20) errors.push(`guide ${g.slug} : chiffre éditorial ${k} sans justification`)
   const allowedEditorial = new Set(Object.keys(editorial).flatMap(k => [...figures(k)]))
