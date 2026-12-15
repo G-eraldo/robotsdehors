@@ -2,6 +2,7 @@
 // Rend un contenu éditorial décrit en blocs : { p | h2 | h3 | ul | ol | table | callout | offer | chart }.
 // offer = slug d’un produit du catalogue, rendu en encadré produit (OfferBox).
 // chart = 'surface-pente' : schéma tiré du catalogue (SurfaceSlopeChart), avec products et caption.
+// chart = 'hivernage' : calendrier d’hivernage (WinterTimelineChart), avec caption.
 // Le texte peut contenir des liens internes au format [libellé](/chemin), du **gras** et de l'*italique*.
 defineProps({ blocks: { type: Array, required: true } })
 
@@ -26,6 +27,7 @@ const slug = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '
       <h3 v-else-if="b.h3">{{ b.h3 }}</h3>
       <OfferBox v-else-if="b.offer" :slug="b.offer" />
       <SurfaceSlopeChart v-else-if="b.chart === 'surface-pente'" :products="b.products" :caption="b.caption" />
+      <WinterTimelineChart v-else-if="b.chart === 'hivernage'" :caption="b.caption" />
       <ul v-else-if="b.ul"><li v-for="(li, j) in b.ul" :key="j" v-html="inline(li)" /></ul>
       <ol v-else-if="b.ol"><li v-for="(li, j) in b.ol" :key="j" v-html="inline(li)" /></ol>
       <aside v-else-if="b.callout" class="rounded-2xl border border-line bg-surface px-5 py-4 text-[0.98rem] shadow-card">
