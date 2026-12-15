@@ -73,8 +73,8 @@ const raw = [
     table: { guidage: 'RTK + vision', surface: '600 m²', pente: '45 %', hauteur: '30–80 mm' },
     specs: [['Guidage', 'RTK TrueMapping 2.0 + positionnement visuel'], ['Surface maximale', '600 m²'], ['Pente maximale', '45 %'], ['Hauteur de coupe', '30 à 80 mm'], ['Largeur de coupe', 'Non confirmée (valeur Amazon incohérente)'], ['Bruit', '58 dB'], ['Détection', 'Caméra IA, plus de 200 types d’obstacles'], ['Mise en route', 'Annoncée en 15 minutes']],
     strengths: ['Détection d’obstacles avancée', 'Plage de hauteur de coupe très large', 'Sans fil périmétrique'],
-    limits: ['Présence d’une station RTK dans la boîte non précisée par le fabricant', 'Largeur de coupe non confirmée', 'Assemblage requis'],
-    verdict: [{ p: 'Intéressant pour un jardin encombré (jeux, mobilier, animaux). Avant achat, vérifiez sur la page du marchand si la station RTK est fournie et où l’installer, à l’écart des arbres et des murs.' }],
+    limits: ['Station RTK listée dans le colis par Ecovacs UK, pas par la page française', 'Largeur de coupe non confirmée', 'Assemblage requis'],
+    verdict: [{ p: 'Intéressant pour un jardin encombré (jeux, mobilier, animaux). D’après la fiche Ecovacs UK, la station de référence RTK est dans le colis, avec son câble de 10 m et ses piquets ; la page française ne détaille pas le contenu, vérifiez la fiche Amazon avant achat. Installez la station à l’écart des arbres et des murs.' }],
     sourceUrl: 'https://www.ecovacs.com/fr/goat-robotic-lawn-mower/goat-o600-rtk', sourceLabel: 'site Ecovacs France'
   },
   {
@@ -118,6 +118,30 @@ const raw = [
   },
 
   // ——— Robots de piscine ———
+  {
+    slug: 'intex-zx300', category: 'piscine', brand: 'Intex', model: 'ZX300 (28005EX)', name: 'Intex ZX300', asin: 'B08DJ8JDMB',
+    sourceUrl: 'https://www.intex.fr/robot-piscine/4173-28005ex-robot-de-piscine-zx300-6941057420714.html', sourceLabel: 'fiche produit Intex France', checkedAt: '2026-12-15',
+    type: 'Hydraulique, fond + parois',
+    bestFor: 'Pour une piscine tubulaire Intex : branché sur la filtration du bassin, sans moteur ni câble électrique dans l’eau.',
+    keySpecs: [['Bassin max', '6,10 m (rond) ou 7,32 × 3,66 m'], ['Nettoie', 'Fond + parois'], ['Alimentation', 'Filtration du bassin'], ['Débit requis', '6 à 13 m³/h']],
+    table: { nettoie: 'Fond, parois', alim: 'Hydraulique (filtration)', duree: 'Tant que la filtration tourne', bassin: '6,10 m rond, 7,32 × 3,66 m' },
+    specs: [['Alimentation', 'Hydraulique : se branche sur la buse de refoulement (38 mm, adaptateur 32 mm inclus)'], ['Débit de filtration requis', '6 à 13 m³/h'], ['Bassin', 'Jusqu’à 6,10 m de diamètre (rond), 7,32 × 3,66 m (rectangulaire)'], ['Nettoie', 'Fond et parois, jusqu’à la ligne d’eau'], ['Collecteur', '1,8 L, particules dès 0,15 mm'], ['Brosses', '2 brosses rotatives et 2 brosses PVC, 4 roues'], ['Type de piscine', 'Tubulaires Intex (sauf autostables)']],
+    strengths: ['Conçu par le fabricant des piscines tubulaires Intex', 'Aucun moteur électrique dans le bassin', 'Monte aux parois'],
+    limits: ['Ne convient pas aux piscines autostables (autoportantes)', 'Dépend du débit de la filtration : 6 m³/h minimum', 'Tubulaires Intex uniquement selon le fabricant'],
+    verdict: [{ p: 'Le choix logique pour une tubulaire Intex : c’est le fabricant du bassin qui annonce la compatibilité. Vérifiez le débit de votre groupe de filtration, au moins 6 m³/h. Pour une piscine autostable, Intex l’exclut.' }]
+  },
+  {
+    slug: 'intex-zx500r', category: 'piscine', brand: 'Intex', model: 'ZX500R (28624)', name: 'Intex ZX500R', asin: 'B0DVH5TQ2S',
+    sourceUrl: 'https://www.intex.fr/robot-piscine/4994-28624-robot-de-piscine-electrique-zx500r-6941057429106.html', sourceLabel: 'fiche produit Intex France', checkedAt: '2026-12-15',
+    type: 'Sans fil, fond + parois + ligne d’eau',
+    bestFor: 'Pour un hors-sol sans câble ni branchement sur la filtration : batterie, deux modes de trajet pour bassins ronds ou non.',
+    keySpecs: [['Surface par cycle', '176 m²'], ['Autonomie', '2 h (recharge 3 h)'], ['Profondeur max', '2 m'], ['Filtration', '180 µm, panier 3 L']],
+    table: { nettoie: 'Fond, parois, ligne', alim: 'Batterie', duree: '2 h (recharge 3 h)', bassin: '176 m²' },
+    specs: [['Alimentation', 'Batterie rechargeable, 2 h d’autonomie, recharge 3 h'], ['Surface', 'Jusqu’à 176 m² par cycle, profondeur jusqu’à 2 m'], ['Nettoie', 'Fond, parois et ligne d’eau'], ['Filtration', '180 µm, panier de 3 L'], ['Trajets', '2 modes : piscines rondes et non rondes, boussole électronique'], ['Filtration du bassin', 'Utilisable avec un débit jusqu’à 11 m³/h'], ['Autres', 'IPX8, arrêt hors de l’eau, crochet de récupération inclus'], ['Type de piscine', 'Hors sol et enterrée']],
+    strengths: ['Aucun câble ni branchement sur la filtration', 'Mode de trajet pour les bassins ronds', 'Nettoie aussi la ligne d’eau'],
+    limits: ['Intex ne cite pas les piscines tubulaires ni autostables nommément', 'Autonomie de 2 h', 'Stock faible sur Amazon au 15/12/2026'],
+    verdict: [{ p: 'L’option sans fil d’Intex, annoncée pour toutes les piscines hors sol. La fiche ne cite pas nommément les tubulaires ni les autostables : pour un bassin souple, faites confirmer la compatibilité par le vendeur.' }]
+  },
   {
     slug: 'zodiac-tornax-gt3220', category: 'piscine', brand: 'Zodiac', model: 'TornaX GT 3220 (WR000189)', name: 'Zodiac TornaX GT 3220', asin: 'B089KNWSZL',
     type: 'Filaire, fond + parois',
