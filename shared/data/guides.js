@@ -494,7 +494,7 @@ export const guides = [
       { p: 'Une batterie lithium-ion stockée à plat pendant des mois peut s’abîmer. Les fabricants demandent de **charger avant de ranger**. Rechargez le robot sur sa station juste avant de le rentrer.' },
       { p: 'Le niveau idéal de stockage (pleine charge ou charge partielle) et la fréquence de recharge pendant l’hiver varient selon les modèles : c’est la notice qui tranche. À défaut, un contrôle de charge en milieu d’hiver évite la mauvaise surprise d’avril.' },
       { h2: '3. Où ranger le robot ?' },
-      { p: 'Gardena, Husqvarna et Navimow disent la même chose : **à l’intérieur, au sec, hors gel**. Garage, cave ou cellier conviennent, posé à plat sur ses roues, sans rien dessus. Évitez la proximité d’une chaudière ou d’un radiateur : trop de chaleur n’est pas meilleure pour la batterie que le gel.' },
+      { p: 'Gardena, Husqvarna et Navimow disent la même chose : **à l’intérieur, au sec, hors gel**. Garage, cave ou cellier conviennent, sans rien dessus ; la position exacte suit la notice (Gardena conseille de le ranger debout ou accroché au mur). Évitez la proximité d’une chaudière ou d’un radiateur : trop de chaleur n’est pas meilleure pour la batterie que le gel.' },
       { h2: '4. Et la station de charge ?' },
       { p: 'C’est le seul point où les consignes divergent. Le bon geste dépend de votre modèle :' },
       { table: { head: ['Fabricant', 'Consigne publiée'], rows: [
