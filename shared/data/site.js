@@ -9,7 +9,7 @@ export const site = {
     name: 'Gérald François',
     company: 'La Fabrique du Code — Gérald François, entrepreneur individuel',
     rcs: 'R.C.S. d’Amiens : 994 074 458',
-    siret: '994 074 458 00010',
+    siret: '994 074 458 00021',
     address: '11 rue de la Gare, 80360 Guillemont, France',
     email: 'contact@lafabriqueducode.fr',
     phone: '07 67 26 53 66',
