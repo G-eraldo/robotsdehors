@@ -382,6 +382,141 @@ try {
     console.log(`Chargement complet depuis une 404 personnelle : référent ${pv16[0].page_referrer} (origine seule), puis navigation Nuxt réf. ${after16.page_referrer} — OK`)
     await s.context.close()
   }
+
+  // 17. VRAI gtag.js (googletagmanager.com), hits g/collect interceptés : rien ne part chez Google.
+  // Les scénarios précédents simulent gtag et ne voient que le dataLayer ; ici on contrôle ce que gtag.js enverrait
+  // réellement : une seule page vue par page, et dl/dr toujours nettoyés (paramètres, ancre, slug de 404, référent).
+  // L'ID doit être celui de la vraie propriété : le conteneur Google renvoyé dépend de sa configuration (avec un ID de
+  // test, gtag.js n'envoie pas la page vue automatique qui a fait fuiter les URL brutes en production le 09/12/2026).
+  // ID public ; aucun hit ne quitte la machine (tous interceptés ci-dessous).
+  {
+    // En CI, l'ID doit être fourni explicitement (CHECK_GA4_REAL_ID) : un changement de réglage côté GA4 peut alors
+    // faire échouer ce scénario sans changement de code, et l'échec doit dire pourquoi.
+    const realId = process.env.CHECK_GA4_REAL_ID || (process.env.CI ? '' : 'G-F5T90LE8VH')
+    assert.ok(/^G-[A-Z0-9]{6,12}$/.test(realId), 'CHECK_GA4_REAL_ID requis en CI : ID public de la vraie propriété GA4 (contrôle du vrai gtag.js)')
+    const gtagUrl = `https://www.googletagmanager.com/gtag/js?id=${realId}`
+    const reachable = await fetch(gtagUrl).then(r => r.ok, () => false)
+    assert.ok(reachable, `gtag.js injoignable (${gtagUrl}) : contrôle du vrai gtag.js impossible, relancer la CI`)
+    const real = await startServer({ NUXT_PUBLIC_GA4_ID: realId }); servers.push(real.child)
+    const ctx = await browser.newContext()
+    const hits = []
+    const unexpected = []
+    // Liste blanche : gtag.js (chargé), hits */collect de google-analytics.com (lus puis 204) et pages marchandes
+    // (204, aucune visite réelle). Toute autre requête externe, Google ou non, est un canal non prévu :
+    // interrompue (abort, rien ne part) et signalée.
+    const merchantHost = /(^|\.)(amazon\.fr|mammotiontech\.pxf\.io)$/
+    await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, route => {
+      const req = route.request()
+      const url = new URL(req.url())
+      if (url.hostname === 'www.googletagmanager.com' && url.pathname === '/gtag/js') return route.continue()
+      if (/(^|\.)google-analytics\.com$/.test(url.hostname) && url.pathname.endsWith('/collect')) {
+        const body = req.postData()
+        for (const e of (body ? body.split(/\r?\n/).filter(Boolean).map(l => new URLSearchParams(l)) : [url.searchParams])) {
+          const get = k => e.get(k) ?? url.searchParams.get(k)
+          hits.push({ tid: url.searchParams.get('tid'), en: get('en'), dl: get('dl'), dr: get('dr'), dt: get('dt'), raw: req.url() + '\n' + (body || '') })
+        }
+        return route.fulfill({ status: 204, body: '' })
+      }
+      if (merchantHost.test(url.hostname)) return route.fulfill({ status: 204, body: '' })
+      unexpected.push(req.url().slice(0, 200))
+      return route.abort()
+    })
+    const p = await ctx.newPage()
+    ctx.on('page', x => { if (x !== p) x.close().catch(() => {}) })
+    const pageViews = () => hits.filter(h => h.en === 'page_view')
+    const waitPageViews = async n => { const end = Date.now() + 20000; while (pageViews().length < n && Date.now() < end) await p.waitForTimeout(200) }
+    const gtagReady = () => p.waitForFunction(() => typeof window.google_tag_manager === 'object', null, { timeout: 20000 })
+    const leak = '/robots-tondeuses/jean-dupont-0612345678'
+    await p.goto(real.base + product + '?utm_source=test&email=a%40b.fr#offres', { waitUntil: 'networkidle', referer: 'https://www.google.com/search?q=secret' })
+    await p.getByRole('button', { name: 'Accepter' }).click()
+    await gtagReady()
+    await waitPageViews(1)
+    // Navigation Nuxt vers une autre fiche, puis vers une 404 au slug personnel.
+    const other = await p.locator('main a[href^="/robots-tondeuses/"]:not([rel~="sponsored"]):not(p a)').evaluateAll(l => l.map(a => a.getAttribute('href')).find(h => h !== location.pathname))
+    await p.locator(`main a[href="${other}"]`).first().click()
+    await waitPageViews(2)
+    await p.evaluate(x => document.querySelector('#__nuxt').__vue_app__.config.globalProperties.$router.push(x), leak)
+    await waitPageViews(3)
+    // Chargement complet depuis la 404 : nouveau gtag.js, référent document = chemin de la 404.
+    await Promise.all([p.waitForNavigation({ waitUntil: 'networkidle' }), p.evaluate(x => { location.href = x + '?utm_campaign=test' }, product)])
+    await gtagReady()
+    await waitPageViews(4)
+    await p.locator('a[rel~="sponsored"]').first().click()
+    const clickInLayer = await p.evaluate(() => dataLayer.some(a => a[0] === 'event' && a[1] === 'affiliate_click'))
+    // gtag.js groupe les événements et les envoie quelques secondes plus tard : on attend l'envoi du clic,
+    // puis 5 s de plus pour qu'une page vue doublée envoyée en retard soit vue.
+    { const end = Date.now() + 15000; while (!hits.some(h => h.en === 'affiliate_click') && Date.now() < end) await p.waitForTimeout(250) }
+    await p.waitForTimeout(5000)
+    assert.equal(pageViews().length, 4, `vrai gtag.js : une page vue par page (4 attendues), reçues ${pageViews().length} : ${JSON.stringify(pageViews().map(h => h.dl))}`)
+    // Départ vers l'accueil puis retour arrière : une page vue par page affichée, y compris une page restaurée
+    // depuis le cache du navigateur (BFCache, écouteur pageshow), avec un dl propre.
+    await p.evaluate(() => { window.__persisted = false; addEventListener('pageshow', e => { if (e.persisted) window.__persisted = true }) })
+    await p.goto(real.base + '/', { waitUntil: 'networkidle' })
+    await gtagReady()
+    await waitPageViews(5)
+    await p.goBack({ waitUntil: 'networkidle' })
+    await waitPageViews(6)
+    const restored = await p.evaluate(() => window.__persisted === true).catch(() => false)
+    // Chrome piloté par Playwright recharge souvent au lieu de servir le BFCache : on rejoue alors l'événement
+    // de restauration (pageshow, persisted) pour contrôler l'écouteur : une page vue de plus, dl propre.
+    let expected = 6
+    if (!restored) {
+      await p.evaluate(() => dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })))
+      expected = 7
+      await waitPageViews(7)
+    }
+    await p.waitForTimeout(5000)
+    const pv = pageViews()
+    assert.ok(hits.length && hits.every(h => h.tid === realId), 'vrai gtag.js : hits de la vraie propriété')
+    assert.deepEqual(unexpected, [], 'vrai gtag.js : aucune requête externe hors liste blanche')
+    const allowedEvents = new Set(['page_view', 'affiliate_click', 'user_engagement', 'first_visit', 'session_start'])
+    assert.deepEqual(hits.map(h => h.en).filter(en => !allowedEvents.has(en)), [], 'vrai gtag.js : aucun événement hors liste (mesure améliorée désactivée)')
+    assert.equal(pv.length, expected, `vrai gtag.js : une page vue par page affichée (${expected} attendues), reçues ${pv.length} : ${JSON.stringify(pv.map(h => h.dl))}`)
+    assert.deepEqual(pv.map(h => h.dl), [real.base + product, real.base + other, real.base + '/404', real.base + product, real.base + '/', real.base + product, ...(restored ? [] : [real.base + product])], 'vrai gtag.js : dl nettoyés')
+    assert.ok(clickInLayer, 'vrai gtag.js : affiliate_click dans le dataLayer')
+    assert.ok(hits.some(h => h.en === 'affiliate_click' && h.dl === real.base + product), 'vrai gtag.js : affiliate_click envoyé avec dl propre')
+    for (const h of hits) {
+      assert.ok(!/[?#]|utm|email|secret|jean|dupont|0612|amazon\.|tag=/i.test(`${h.dl} ${h.dr ?? ''} ${h.dt ?? ''}`), `vrai gtag.js : donnée brute dans ${h.en} : ${h.dl} / ${h.dr}`)
+      assert.ok(!/utm_|email|%40|jean|dupont|0612|secret|amazon\.|link_url|tag%3D/i.test(h.raw.replace(/[?&]dl=[^&\n]*|[?&]dr=[^&\n]*/g, '')), `vrai gtag.js : donnée brute ailleurs dans le hit ${h.en}`)
+    }
+    assert.ok(hits.every(h => h.dr === null || h.dr === '' || h.dr === 'https://www.google.com' || h.dr === real.base || h.dr.startsWith(real.base + '/')), 'vrai gtag.js : dr nettoyé')
+    console.log(`Vrai gtag.js : ${pv.length} pages vues pour ${expected} pages affichées (retour arrière ${restored ? 'depuis le BFCache' : 'rechargé par ce navigateur, puis restauration BFCache rejouée par pageshow'}), dl ${pv.map(h => new URL(h.dl).pathname).join(' → ')}, événements ${[...new Set(hits.map(h => h.en))].join(', ')}, aucune requête hors liste blanche — OK`)
+    await ctx.close()
+  }
+  // 18. Page mise en cache (BFCache) avant tout choix, accord donné ailleurs, puis page restaurée : une page en
+  // cache ne reçoit pas l'événement storage ; pageshow relit l'accord, charge GA4 et envoie la page vue.
+  {
+    const t = await newPage(browser, on.base)
+    await t.page.goto(on.base + product, { waitUntil: 'networkidle' })
+    assert.equal(await t.page.locator('.consent-banner').count(), 1, 'BFCache : bandeau avant choix')
+    // Écriture dans la même page : aucun événement storage ici, comme pour une page en cache.
+    await t.page.evaluate(() => localStorage.setItem('robot-consent', JSON.stringify({ analytics: true, at: Date.now() })))
+    assert.equal(await t.page.evaluate(() => window.__gaLoads || 0), 0, 'BFCache : GA non chargé avant restauration')
+    await t.page.evaluate(() => dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })))
+    await t.page.waitForFunction(() => window.__gaLoads === 1)
+    const pv18 = await t.page.evaluate(() => dataLayer.filter(a => a[1] === 'page_view').map(a => a[2]))
+    assert.equal(pv18.length, 1, 'BFCache : une page vue après restauration')
+    assert.equal(pv18[0].page_location, on.base + product, 'BFCache : page_location propre')
+    await t.page.waitForFunction(() => !document.querySelector('.consent-banner'))
+    console.log('Page restaurée du BFCache après un accord donné ailleurs : GA4 chargé, une page vue, bandeau fermé — OK')
+    await t.context.close()
+  }
+  // 19. Même situation avec un REFUS donné ailleurs : la page restaurée ferme le bandeau, ne charge rien, n'envoie rien.
+  {
+    const t = await newPage(browser, on.base)
+    await t.page.goto(on.base + product, { waitUntil: 'networkidle' })
+    assert.equal(await t.page.locator('.consent-banner').count(), 1, 'BFCache refus : bandeau avant choix')
+    await t.page.evaluate(() => localStorage.setItem('robot-consent', JSON.stringify({ analytics: false, at: Date.now() })))
+    await t.page.evaluate(() => dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })))
+    await t.page.waitForFunction(() => !document.querySelector('.consent-banner'))
+    await t.page.locator('a[rel~="sponsored"]').first().click()
+    await t.page.waitForTimeout(300)
+    assert.equal(await t.page.evaluate(() => window.__gaLoads || 0), 0, 'BFCache refus : GA non chargé')
+    assert.equal(t.gaRequests().length, 0, 'BFCache refus : aucun appel Google')
+    assert.equal(await t.page.evaluate(() => (window.dataLayer || []).filter(a => a[0] === 'event').length), 0, 'BFCache refus : aucun événement')
+    console.log('Page restaurée du BFCache après un refus donné ailleurs : bandeau fermé, rien chargé ni envoyé — OK')
+    await t.context.close()
+  }
   console.log('Mesure des clics marchands : contrôles OK.')
 } finally {
   await browser.close()

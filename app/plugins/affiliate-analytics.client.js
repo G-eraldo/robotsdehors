@@ -38,12 +38,22 @@ const originOf = url => { try { return new URL(url).origin } catch { return '' }
 let currentLocation = ''
 let currentReferrer = ''
 
-// referrer : valeur déjà nettoyée (origine seule, ou currentLocation de la page précédente).
-function sendPageView(referrer) {
+// Valeurs nettoyées posées au niveau global (`set`) : gtag.js les utilise pour `dl`, `dr` et `dt` de TOUS les hits.
+// Sans ce `set`, gtag.js envoie l’URL brute du document (paramètres, slug de 404) et une page vue automatique,
+// même avec `send_page_view: false` dans `config` (constaté en production le 09/12/2026).
+function setPage(referrer) {
   const path = currentPath()
   currentLocation = location.origin + (path ?? GENERIC_PATH)
   currentReferrer = referrer
-  window.gtag('event', 'page_view', { page_location: currentLocation, page_referrer: currentReferrer, page_title: path ? document.title : 'Page introuvable' })
+  const title = path ? document.title : 'Page introuvable'
+  window.gtag('set', { send_page_view: false, page_location: currentLocation, page_referrer: currentReferrer, page_title: title })
+  return title
+}
+
+// referrer : valeur déjà nettoyée (origine seule, ou currentLocation de la page précédente).
+function sendPageView(referrer) {
+  const title = setPage(referrer)
+  window.gtag('event', 'page_view', { page_location: currentLocation, page_referrer: currentReferrer, page_title: title })
 }
 
 function loadGa4(id) {
@@ -52,12 +62,16 @@ function loadGa4(id) {
   window.dataLayer = window.dataLayer || []
   window.gtag = function gtag() { window.dataLayer.push(arguments) }
   window.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' })
+  // `set` AVANT `js` (et donc avant `config`) : la page vue automatique du conteneur part dès `js` avec ce qui est
+  // posé à ce moment-là. Placé après `js`, le `set` ne l’empêche pas (vérifié avec le vrai gtag.js, scénario 17).
+  setPage(originOf(document.referrer))
   window.gtag('js', new Date())
-  // send_page_view: false + page_view manuel : aucune page vue automatique avec l’URL brute.
-  window.gtag('config', id, { allow_google_signals: false, allow_ad_personalization_signals: false, send_page_view: false, page_location: location.origin + (currentPath() ?? GENERIC_PATH), page_referrer: originOf(document.referrer) })
+  window.gtag('config', id, { allow_google_signals: false, allow_ad_personalization_signals: false, send_page_view: false, page_location: currentLocation, page_referrer: currentReferrer })
   sendPageView(originOf(document.referrer))
   const script = document.createElement('script')
   script.async = true
+  script.referrerPolicy = 'origin' // la requête vers gtag.js ne porte jamais le chemin de la page
+
   script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`
   document.head.appendChild(script)
 }
@@ -92,6 +106,20 @@ export default defineNuxtPlugin(nuxtApp => {
     const referrer = pendingReferrer
     pendingReferrer = null
     if (referrer && window.__robotGaLoaded && choice.value === true) setTimeout(() => { if (granted()) sendPageView(referrer) }, 0)
+  })
+  // Retour arrière servi par le cache du navigateur (BFCache) : la page revient sans rechargement ni page:finish.
+  // On compte la page vue et on remet page_location/page_referrer de cette page (sinon un clic marchand
+  // porterait le référent de la page quittée).
+  // Une page en cache ne reçoit pas les événements storage : un accord donné entre-temps dans un autre onglet
+  // est relu ici (GA4 se charge alors et envoie la page vue), un refus ferme le bandeau ; un retrait est appliqué par granted().
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted) return
+    if (window.__robotGaLoaded && choice.value === true) { if (granted()) sendPageView(originOf(document.referrer)); return }
+    if (window.__robotGaLoaded) return
+    const stored = readStoredConsent()
+    if (stored === true) { choice.value = true; bannerOpen.value = false; loadGa4(id) }
+    // Refus donné ailleurs pendant la mise en cache : on l'applique sans rien charger (bandeau fermé).
+    else if (stored === false) { choice.value = false; bannerOpen.value = false }
   })
   // Choix fait dans un autre onglet : on l’applique ici aussi (retrait = arrêt de la mesure).
   // key === null : localStorage.clear() dans un autre onglet. Relecture seule, jamais de réécriture : pas de boucle.
