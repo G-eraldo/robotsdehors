@@ -19,3 +19,8 @@
 - [ ] Husqvarna Automower Aspire R4 (B0DNYJXJ89) repéré le 15/12, 1 seul en stock : à ajouter si le stock se confirme (fiche husqvarna.com à lire).
 - [x] Station RTK du GOAT O600 : listée dans le colis par Ecovacs UK, pas par la fiche Amazon ni la page française (15/12). Formulation prudente sur la fiche.
 - [ ] Contrôle mensuel des ASIN (nouveaux millésimes en février-mars).
+
+## Plan de reprise (19/12/2026, mots-clés Bing + Google)
+- [x] Lot 1, remise au propre (19/12) : Nuxt 4.7.1, Vue 3.5.47, audit sans faille (remplace la PR 1), au moins 3 liens reçus par fiche.
+- [ ] Lot 2, janvier-février : étoffer les guides piscine `quel-robot-piscine-choisir` et `robot-piscine-filaire-ou-sans-fil` (« robot piscine sans fil », Google 14 800).
+- [ ] Lot 3, avant mars : guide par surface (1 000 / 2 000 m²), Husqvarna (Google 22 200) si un modèle est disponible et sourcé.
