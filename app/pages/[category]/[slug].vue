@@ -9,7 +9,10 @@ const cat = categoryBySlug(route.params.category)
 const product = productBySlug(route.params.slug)
 if (!cat || product?.category !== cat.key) throw createError({ statusCode: 404, statusMessage: 'Fiche introuvable', fatal: true })
 
-const alternatives = productsByCategory(cat.key).filter(p => p.slug !== product.slug).slice(0, 3)
+// Les trois fiches suivantes de la rubrique, en boucle : chaque fiche reçoit ainsi des liens, pas seulement les premières.
+const siblings = productsByCategory(cat.key)
+const position = siblings.findIndex(p => p.slug === product.slug)
+const alternatives = [...siblings.slice(position + 1), ...siblings.slice(0, position)].slice(0, 3)
 const guide = guideBySlug(product.guide || cat.pillarGuide)
 const checked = new Date(product.checkedAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
 const path = `/${cat.slug}/${product.slug}`
