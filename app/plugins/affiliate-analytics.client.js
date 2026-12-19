@@ -14,6 +14,8 @@ function merchantOf(href) {
 }
 
 function locationOf(link) {
+  const tagged = link.closest('[data-link-location]')
+  if (tagged) return tagged.dataset.linkLocation
   if (link.closest('table')) return 'tableau'
   if (link.closest('aside')) return 'encadre_lateral'
   if (link.closest('[aria-labelledby="en-bref"]')) return 'en_bref'
