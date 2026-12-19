@@ -548,54 +548,143 @@ export const guides = [
   },
   {
     slug: 'quel-robot-piscine-choisir', category: 'piscine', featured: true,
-    kicker: 'Guide d’achat', short: 'Quel robot de piscine ?',
-    title: 'Quel robot de piscine choisir ?',
-    description: 'Taille et type de bassin, zones à nettoyer, filaire ou batterie, filtration : comment choisir un robot de piscine sans payer pour l’inutile.',
-    publishedAt: '2026-11-27', updatedAt: '2026-12-15',
-    answer: 'Vérifiez d’abord que le robot est compatible avec votre type de bassin (enterré, hors-sol rigide ou souple) et sa longueur. Prenez un modèle qui nettoie fond, parois et ligne d’eau si votre bassin a des parois verticales. Filaire pour la puissance et les longs cycles, sans fil pour la simplicité.',
-    products: ['zodiac-cnx-20', 'dolphin-liberty-300', 'beatbot-aquasense-2'],
+    kicker: 'Guide d’achat', short: 'Quel robot de piscine ?',
+    title: 'Quel robot de piscine choisir ?',
+    metaTitle: 'Quel robot piscine choisir ? Le bon modèle selon votre bassin',
+    description: 'Tubulaire, hors-sol ou enterrée, 8 ou 15 m de long, fond seul ou parois : quel robot de piscine choisir selon votre bassin, d’après les fiches fabricants.',
+    publishedAt: '2026-11-27', updatedAt: '2026-12-19',
+    answer: 'Partez du bassin, pas du robot. Son type (tubulaire, hors-sol rigide, enterré) élimine déjà une partie des modèles, sa longueur en élimine d’autres. Choisissez ensuite les zones à nettoyer, puis le câble ou la batterie. Pour une piscine familiale jusqu’à 10 × 5 m, un filaire fond, parois et ligne d’eau comme le Zodiac CNX 20 couvre le besoin.',
+    products: ['intex-zx300', 'zodiac-tornax-gt3220', 'zodiac-cnx-20', 'dolphin-nautilus-cc-pro', 'dolphin-liberty-300', 'beatbot-aquasense-2'],
+    sources: [
+      { label: 'Intex — fiche du robot ZX300', url: 'https://www.intex.fr/robot-piscine/4173-28005ex-robot-de-piscine-zx300-6941057420714.html' },
+      { label: 'Maytronics — fiche du Dolphin Liberty 300 (consultée le 19 décembre 2026)', url: 'https://www.maytronics.com/global/dolphin-liberty-300/99998130-EU.html' },
+      { label: 'Maytronics — fiche du Dolphin Nautilus CC Pro', url: 'https://www.maytronics.com/global/robotic-pool-cleaners/dolphin-pool-cleaners/best-performance/dolphin-nautilus-cc-pro/99996207-EU.html' },
+      { label: 'Beatbot — fiche de l’AquaSense 2 (consultée le 19 décembre 2026)', url: 'https://fr.beatbot.com/products/aquasense-2' }
+    ],
     body: [
-      { h2: 'Le robot est-il compatible avec votre bassin ?' },
-      { p: 'C’est le critère éliminatoire. Un robot prévu pour une piscine enterrée peut ne pas convenir à un hors-sol à parois souples. Le détail est dans [robot de piscine hors-sol](/guides/robot-piscine-hors-sol). Vérifiez aussi la longueur maximale ou la surface du bassin : pour un modèle filaire, la longueur de câble doit permettre d’atteindre le point le plus éloigné.' },
-      { h2: 'Quelles zones doit-il nettoyer ?' },
-      { table: { head: ['Nettoie', 'Pour qui'], rows: [
-        ['Fond seul', 'Petits bassins, budget serré'],
-        ['Fond + parois', 'La plupart des bassins enterrés et hors-sol rigides'],
-        ['Fond + parois + ligne d’eau', 'Bassins où la ligne d’eau s’encrasse (crème solaire, pollens)'],
-        ['Surface (skimmer)', 'En complément, sous les arbres']
+      { h2: 'Quel robot pour quel bassin ?' },
+      { p: 'Trouvez votre ligne, puis vérifiez la fiche du modèle. Les limites viennent des fabricants ou des fiches marchandes. Nous n’avons testé aucun de ces robots.' },
+      { table: { head: ['Votre bassin', 'Modèle à regarder', 'Pourquoi'], rows: [
+        ['Tubulaire Intex, jusqu’à 7,32 × 3,66 m', '[Intex ZX300](/robots-piscine/intex-zx300)', 'Intex l’annonce pour ses tubulaires, sauf autostables. Il se branche sur la filtration'],
+        ['Enterré ou hors-sol rigide, jusqu’à 9 × 4 m', '[Zodiac TornaX GT 3220](/robots-piscine/zodiac-tornax-gt3220)', 'Filaire de 5,5 kg, fond et parois'],
+        ['Familial, jusqu’à 10 × 5 m', '[Zodiac CNX 20](/robots-piscine/zodiac-cnx-20)', 'Filaire, fond, parois et ligne d’eau, filtre de 4 L'],
+        ['Enterré, jusqu’à 15 m', '[Dolphin Nautilus CC Pro](/robots-piscine/dolphin-nautilus-cc-pro)', 'Filaire, câble de 17 m, programmation par appli'],
+        ['Enterré ou hors-sol jusqu’à 10 m, sans câble', '[Dolphin Liberty 300](/robots-piscine/dolphin-liberty-300)', 'Batterie, 150 min annoncées'],
+        ['Grande surface, sans câble', '[Beatbot AquaSense 2](/robots-piscine/beatbot-aquasense-2)', 'Jusqu’à 300 m² annoncés, remonte seul en surface']
       ] } },
-      { h2: 'Filaire ou sur batterie ?' },
-      { p: 'Le filaire offre des cycles longs et une puissance constante, au prix d’un câble à gérer. Le sans-fil est plus simple à lancer, mais son autonomie limite la surface couverte et il faut le sortir de l’eau pour le recharger. Détails dans [filaire ou sans fil](/guides/robot-piscine-filaire-ou-sans-fil).' },
-      { h2: 'Quelle filtration et quel entretien ?' },
+      { h2: '1. Le type de bassin élimine en premier' },
+      { p: 'Un robot qui grimpe a besoin d’une paroi qui résiste. Les modèles prévus pour une piscine enterrée ou un hors-sol en acier, en bois ou en résine ne sont pas annoncés pour une paroi souple. Pour une tubulaire ou une autoportante, partez toujours de la liste de compatibilité du fabricant.' },
+      { chart: 'piscine-compat', products: ['intex-zx300', 'intex-zx500r', 'zodiac-tornax-gt3220', 'dolphin-liberty-300', 'dolphin-nautilus-cc-pro'], caption: '« Non annoncé » signifie que la fiche ne mentionne pas ce type de bassin, pas qu’il est interdit.' },
+      { p: 'Le cas des bassins hors-sol est détaillé dans [robot de piscine hors-sol](/guides/robot-piscine-hors-sol).' },
+      { h2: '2. La taille : longueur, câble et surface réelle' },
+      { p: 'Pour un filaire, la longueur du bassin compte plus que sa surface. Le câble doit aller du boîtier au point le plus éloigné, en descendant jusqu’au fond. Mesurez aussi la distance entre la prise et le bord.' },
+      { p: 'Pour un robot sur batterie, les fabricants annoncent des m². Demandez-vous lesquels. Un bassin de 8 × 4 m a 32 m² de fond, mais ses parois en ajoutent 36 si l’eau fait 1,5 m de profondeur. Un robot qui nettoie tout doit donc couvrir environ 68 m², plus du double de la surface d’eau.' },
+      { h2: '3. Fond, parois, ligne d’eau ou surface ?' },
+      { table: { head: ['Zones', 'Ce que ça change', 'Pour qui'], rows: [
+        ['Fond seul', 'Les parois restent à brosser à la main', 'Petit bassin, fond plat'],
+        ['Fond et parois', 'Retire aussi le dépôt et les algues qui s’installent sur les côtés', 'La plupart des bassins'],
+        ['Fond, parois et ligne d’eau', 'Frotte la bande grasse laissée par la crème solaire', 'Bassin très fréquenté'],
+        ['Surface', 'Ramasse feuilles et insectes avant qu’ils ne coulent', 'Bassin sous les arbres, en plus du robot de fond']
+      ] } },
+      { p: 'Aucun robot de fond de la sélection ne ramasse ce qui flotte. Pour cela, il faut un appareil à part, comme le skimmer solaire [Aiper EcoSurfer S2](/robots-piscine/aiper-ecosurfer-s2).' },
+      { h2: '4. Filaire, batterie ou hydraulique ?' },
       { ul: [
-        '**Finesse de filtration** en microns : plus le chiffre est bas, plus les particules retenues sont fines. Les filtres fins se colmatent aussi plus vite.',
-        '**Volume du panier** : un grand panier se vide moins souvent, utile au printemps et en automne.',
-        '**Poids** : un robot plein d’eau est lourd. Une remontée automatique ou un robot léger simplifie la sortie.'
+        '**Filaire** : pas de batterie à recharger ni à remplacer. Il faut dérouler et ranger le câble.',
+        '**Sur batterie** : rien à brancher au bord de l’eau. Il faut le sortir et le recharger après l’usage.',
+        '**Hydraulique** : branché sur la filtration, sans moteur électrique dans l’eau. Il dépend du débit de votre pompe : 6 à 13 m³/h pour l’Intex ZX300.'
       ] },
-      { callout: 'Les notices recommandent généralement de ne pas se baigner pendant le cycle de nettoyage et de rincer le filtre après chaque utilisation.', title: 'Usage' }
+      { p: 'La comparaison complète, modèle par modèle, est dans [robot de piscine sans fil ou filaire](/guides/robot-piscine-filaire-ou-sans-fil).' },
+      { h2: '5. Filtration : que veulent dire les microns ?' },
+      { p: 'Le chiffre indique la taille des particules retenues : plus il est bas, plus le filtre est fin. Les Zodiac de la sélection sont à 100 µm, le Beatbot AquaSense 2 à 150 µm, le Wybot C1 à 180 µm. L’[Aiper Scuba S1](/robots-piscine/aiper-scuba-s1) ajoute un filtre ultra-fin de 3 µm. Maytronics ne publie pas la finesse de ses filtres.' },
+      { p: 'Un filtre très fin retient mieux la poussière, mais se bouche plus vite. Pour des feuilles, c’est le volume du panier qui compte : 4 L sur le CNX 20, 2 L sur l’AquaSense 2.' },
+      { h2: '6. Le poids, qu’on oublie toujours' },
+      { p: 'Vous sortirez le robot de l’eau à chaque nettoyage. Le TornaX GT 3220 pèse 5,5 kg, le Liberty 300 8,1 kg et l’AquaSense 2 10,5 kg, à vide. Plein d’eau, c’est plus. Si le poids vous gêne, regardez comment il revient : l’AquaSense 2 remonte en surface, le Liberty 300 [grimpe jusqu’au bord](https://www.maytronics.com/global/dolphin-liberty-300/99998130-EU.html) en fin de cycle.' },
+      { callout: 'Les fiches marchandes et celles des fabricants se contredisent parfois. Exemple : Amazon présente le Nautilus CC Pro comme un robot hors-sol, alors que Maytronics Europe l’annonce pour les piscines enterrées. En cas d’écart, suivez le fabricant.', title: 'Avant de commander' },
+      { h2: 'Questions fréquentes' },
+      { h3: 'Quel est le robot de piscine le plus efficace ?' },
+      { p: 'Nous ne pouvons pas désigner un gagnant : nous n’avons pas testé ces robots, et les fabricants ne publient pas de mesure commune. Le plus sûr est un modèle annoncé pour votre type de bassin, à la bonne longueur, qui nettoie les zones qui s’encrassent chez vous.' },
+      { h3: 'Quelle marque choisir ?' },
+      { p: 'Zodiac et Dolphin sont des marques spécialisées, avec surtout des filaires. Aiper, Beatbot et Wybot se concentrent sur la batterie. Intex fabrique à la fois le bassin et le robot, ce qui règle la question de la compatibilité pour ses tubulaires. Comparez aussi la garantie : 2 ans annoncés par Maytronics pour le Liberty 300, 3 ans par Beatbot pour l’AquaSense 2.' },
+      { h3: 'Peut-on se baigner pendant que le robot travaille ?' },
+      { p: 'Non : les notices le déconseillent généralement. Lancez-le quand personne n’est dans l’eau, puis rincez le filtre.' },
+      { h3: 'Un robot remplace-t-il la pompe et le filtre ?' },
+      { p: 'Non. Il ramasse ce qui s’est déposé. La filtration et le traitement de l’eau restent nécessaires.' },
+      { p: 'Tous les modèles, avec leurs caractéristiques côte à côte, sont sur la page [robots de piscine](/robots-piscine).' }
     ]
   },
   {
     slug: 'robot-piscine-filaire-ou-sans-fil', category: 'piscine', featured: true,
-    kicker: 'Comparer', short: 'Filaire ou sans fil ?',
-    title: 'Robot de piscine filaire ou sans fil ?',
-    description: 'Câble ou batterie : autonomie, surface couverte, recharge, sortie de l’eau. Ce qui change vraiment au quotidien.',
-    publishedAt: '2026-11-27', updatedAt: '2026-11-27',
-    answer: 'Filaire si votre bassin est grand ou si vous voulez des cycles longs sans vous soucier de la charge. Sans fil si vous voulez lancer le robot en dix secondes, sans câble qui s’emmêle, et que son autonomie couvre votre bassin.',
-    products: ['zodiac-tornax-gt3220', 'dolphin-nautilus-cc-pro', 'wybot-c1', 'aiper-scuba-s1'],
+    kicker: 'Comparer', short: 'Sans fil ou filaire ?',
+    title: 'Robot de piscine sans fil ou filaire : lequel choisir ?',
+    metaTitle: 'Robot piscine sans fil ou filaire : lequel choisir ?',
+    description: 'Cinq robots de piscine sans fil comparés : autonomie, recharge, filtration, poids, sortie de l’eau. Et les cas où un filaire reste le meilleur choix.',
+    publishedAt: '2026-11-27', updatedAt: '2026-12-19',
+    answer: 'Sans fil si votre bassin reste dans la surface annoncée et que vous acceptez de sortir le robot pour le recharger. Filaire si le bassin est long, si vous nettoyez souvent ou si vous voulez éviter une batterie qui vieillit. Les cinq robots sans fil de notre sélection annoncent 2 à 4 heures d’autonomie selon le mode.',
+    products: ['dolphin-liberty-300', 'beatbot-aquasense-2', 'wybot-c1', 'aiper-scuba-s1', 'intex-zx500r', 'zodiac-cnx-20'],
+    sources: [
+      { label: 'Maytronics — fiche du Dolphin Liberty 300 (consultée le 19 décembre 2026)', url: 'https://www.maytronics.com/global/dolphin-liberty-300/99998130-EU.html' },
+      { label: 'Beatbot — fiche de l’AquaSense 2 (consultée le 19 décembre 2026)', url: 'https://fr.beatbot.com/products/aquasense-2' },
+      { label: 'Intex — fiche du robot ZX500R', url: 'https://www.intex.fr/robot-piscine/4994-28624-robot-de-piscine-electrique-zx500r-6941057429106.html' },
+      { label: 'Fiche d’hivernage Dolphin Liberty, diffusée par Piscine Center', url: 'https://piscine-center.net/pdf/telechargement/67005/liberty-hivernage.pdf' },
+      { label: 'Fiche d’hivernage Wybot, diffusée par Piscine Center', url: 'https://www.piscine-center.net/pdf/telechargement/75027/hivernage-robot-wybot-75027.pdf' }
+    ],
     body: [
-      { h2: 'Qu’est-ce qui change au quotidien ?' },
-      { table: { head: ['', 'Filaire', 'Sans fil'], rows: [
-        ['Mise en route', 'Brancher le boîtier, dérouler le câble', 'Poser le robot dans l’eau'],
-        ['Durée de nettoyage', 'Cycles programmés, puissance constante', 'Limitée par la batterie'],
-        ['Taille de bassin', 'Limitée par la longueur du câble', 'Limitée par l’autonomie'],
-        ['Câble', 'Peut s’entortiller avec le temps', 'Aucun'],
-        ['Recharge', 'Aucune', 'Robot à sortir et recharger (sauf rares exceptions)']
+      { h2: 'Sans fil ou filaire : qu’est-ce qui change ?' },
+      { table: { head: ['', 'Sans fil', 'Filaire'], rows: [
+        ['Mise en route', 'Poser le robot dans l’eau', 'Brancher le boîtier, dérouler le câble'],
+        ['Durée de nettoyage', 'Limitée par la batterie', 'Un cycle complet à chaque fois'],
+        ['Taille de bassin', 'Limitée par l’autonomie', 'Limitée par la longueur du câble'],
+        ['Après le cycle', 'Le sortir, rincer le filtre, recharger', 'Le sortir, rincer le filtre, ranger le câble'],
+        ['Deux nettoyages de suite', 'Il faut attendre la recharge', 'Possible'],
+        ['Avec le temps', 'La batterie perd en capacité', 'Le câble peut s’entortiller'],
+        ['L’hiver', 'Batterie à stocker partiellement chargée', 'Rangement au sec']
       ] } },
-      { h2: 'Comment sortir un robot sans fil de l’eau ?' },
-      { p: 'Un robot sans fil doit être récupéré pour être rechargé. Certains reviennent vers le bord ou remontent seuls à la surface en fin de cycle, ce qui évite de les pêcher avec un crochet. C’est un critère de confort majeur si vous le lancez souvent.' },
-      { h2: 'Alors, filaire ou sans fil ?' },
-      { ul: ['Bassin de plus de 10 m ou très fréquenté : un filaire à long cycle.', 'Usage simple, plusieurs fois par semaine : un sans-fil avec retour au bord ou remontée automatique.', 'Sous les arbres : ajoutez un skimmer de surface, quel que soit le robot principal.'] }
+      { h2: 'Quel robot de piscine sans fil choisir ?' },
+      { p: 'Voici les cinq modèles sur batterie de notre sélection. Les chiffres viennent des fiches fabricants ou marchandes citées sur chaque page. Robots non testés.' },
+      { table: { head: ['Modèle', 'Autonomie', 'Recharge', 'Bassin annoncé', 'Filtration', 'Poids'], rows: [
+        ['[Dolphin Liberty 300](/robots-piscine/dolphin-liberty-300)', '150 min', 'Induction, durée non relevée', '10 m, enterré ou hors-sol', 'Non publiée', '8,1 kg'],
+        ['[Beatbot AquaSense 2](/robots-piscine/beatbot-aquasense-2)', '240 min (fond), 150 min (complet)', '3,5 à 4 h, sans fil', '300 m²', '150 µm', '10,5 kg'],
+        ['[Wybot C1](/robots-piscine/wybot-c1)', '150 min', '3 h', '150 m²', '180 µm', '8,5 kg'],
+        ['[Aiper Scuba S1](/robots-piscine/aiper-scuba-s1)', '180 min (270 en Éco)', 'Durée non relevée', 'Non confirmé', '180 µm + 3 µm', '7,5 kg'],
+        ['[Intex ZX500R](/robots-piscine/intex-zx500r)', '120 min', '3 h', '176 m², hors-sol et enterré', '180 µm', 'Non relevé']
+      ] } },
+      { p: 'Tous nettoient le fond, les parois et la ligne d’eau. La différence se fait sur l’usage :' },
+      { ul: [
+        '**Bassin jusqu’à 10 m, sans appli** : le Liberty 300. Maytronics annonce clairement la compatibilité enterré et hors-sol, ce que Wybot et Beatbot ne précisent pas.',
+        '**Grand bassin, ou difficulté à soulever le robot** : l’AquaSense 2, qui [se gare en surface](https://fr.beatbot.com/products/aquasense-2) en fin de cycle. C’est aussi le plus lourd une fois hors de l’eau.',
+        '**Programmation régulière** : le Wybot C1, tous les 2, 3 ou 7 jours.',
+        '**Poussière fine** : le Scuba S1, pour son filtre de 3 µm. Faites confirmer la taille de bassin avant l’achat.',
+        '**Hors-sol Intex** : le ZX500R, annoncé par Intex pour les piscines hors sol.'
+      ] },
+      { h2: 'Les inconvénients d’un robot sans fil' },
+      { p: '**L’autonomie n’est pas une surface.** Les durées sont annoncées batterie neuve, parfois pour le fond seul. L’AquaSense 2 passe ainsi de 240 à 150 minutes quand il nettoie aussi les parois.' },
+      { p: '**Il faut le sortir à chaque fois.** Un filaire aussi, mais lui n’attend pas d’être rechargé pour resservir. Regardez donc comment le robot revient : surface pour l’AquaSense 2, bord du bassin pour le Wybot C1 quand la batterie faiblit, montée à la paroi en fin de cycle pour le Liberty 300. Avec l’Intex ZX500R, un crochet est fourni.' },
+      { p: '**La batterie s’use.** C’est la pièce qui fixera la durée de vie de l’appareil. Avant d’acheter, demandez au vendeur si elle se remplace, par qui, et pendant combien de temps la pièce restera disponible.' },
+      { h2: 'Quand préférer un filaire ?' },
+      { ul: [
+        '**Bassin de plus de 10 m de long** : le [Dolphin Nautilus CC Pro](/robots-piscine/dolphin-nautilus-cc-pro) est annoncé jusqu’à 15 m, en piscine enterrée.',
+        '**Nettoyages rapprochés**, au printemps ou après un orage : pas d’attente entre deux cycles.',
+        '**Robot que vous voulez garder longtemps** : pas de batterie à remplacer.',
+        '**Petit bassin et envie de léger** : le [Zodiac TornaX GT 3220](/robots-piscine/zodiac-tornax-gt3220) pèse 5,5 kg, moins que tous les sans-fil dont nous avons le poids.'
+      ] },
+      { p: 'Pour un bassin familial jusqu’à 10 × 5 m, le [Zodiac CNX 20](/robots-piscine/zodiac-cnx-20) nettoie fond, parois et ligne d’eau en 150 minutes, avec un filtre de 4 L.' },
+      { h2: 'Comment ranger un robot sans fil l’hiver ?' },
+      { p: 'C’est l’étape qui abîme ou préserve la batterie. Les consignes changent d’une marque à l’autre, suivez celles de votre modèle.' },
+      { table: { head: ['', 'Dolphin Liberty', 'Wybot'], rows: [
+        ['Charge avant rangement', 'Au moins 50 %', 'Entre 70 et 80 %'],
+        ['Pendant l’hiver', 'Chargeur débranché', 'Vérifier la charge tous les trois mois'],
+        ['Lieu', 'À l’ombre et au sec, de −10 à 40 °C', 'Sec, ventilé, à l’ombre'],
+        ['Au printemps', 'Charger à 100 % pour le réveiller', 'Charger à 100 %']
+      ] } },
+      { p: 'Sources : fiches d’hivernage [Liberty](https://piscine-center.net/pdf/telechargement/67005/liberty-hivernage.pdf) et [Wybot](https://www.piscine-center.net/pdf/telechargement/75027/hivernage-robot-wybot-75027.pdf). Dans tous les cas, rincez le filtre et laissez-le sécher avant de fermer.' },
+      { h2: 'Questions fréquentes' },
+      { h3: 'Un robot sans fil peut-il rester dans l’eau ?' },
+      { p: 'Pas entre deux nettoyages, sauf si la notice le prévoit. Il faut le sortir pour vider le filtre et le recharger.' },
+      { h3: 'Un robot sans fil convient-il à une piscine hors-sol ?' },
+      { p: 'Seulement si le fabricant l’annonce. C’est le cas du Liberty 300 et de l’Intex ZX500R. Pour une paroi souple, lisez d’abord [robot de piscine hors-sol](/guides/robot-piscine-hors-sol).' },
+      { h3: 'Un robot sans fil ramasse-t-il les feuilles à la surface ?' },
+      { p: 'Non, pas ceux de cette sélection. Ils travaillent au fond, sur les parois et à la ligne d’eau. Sous des arbres, un skimmer comme l’[Aiper EcoSurfer S2](/robots-piscine/aiper-ecosurfer-s2) les complète.' },
+      { p: 'Vous hésitez encore sur la taille ou le type de bassin ? Reprenez le choix depuis le début avec [quel robot de piscine choisir](/guides/quel-robot-piscine-choisir).' }
     ]
   }
 ]
@@ -653,10 +742,10 @@ export const hubs = {
   },
   piscine: {
     h1: 'Robots de piscine',
-    metaTitle: 'Robot de piscine : choisir selon le bassin',
-    description: 'Huit robots de piscine comparés : filaires, sans fil, skimmer solaire. Zones nettoyées, taille de bassin, autonomie et filtration.',
-    lead: 'Type de bassin, zones à nettoyer, câble ou batterie : huit robots comparés pour trouver celui qui correspond à votre piscine.',
-    updatedAt: '2026-11-28',
+    metaTitle: 'Robot piscine : comparatif de 10 modèles selon le bassin',
+    description: 'Dix robots de piscine comparés : filaires, sans fil, skimmer solaire. Zones nettoyées, taille de bassin, autonomie et filtration.',
+    lead: 'Type de bassin, zones à nettoyer, câble ou batterie : dix robots comparés pour trouver celui qui correspond à votre piscine.',
+    updatedAt: '2026-12-19',
     picks: [
       { label: 'Piscine tubulaire Intex', slug: 'intex-zx300', why: 'Robot hydraulique annoncé par Intex pour ses tubulaires (sauf autostables), branché sur la filtration.' },
       { label: 'Petit bassin', slug: 'zodiac-tornax-gt3220', why: 'Filaire léger (5,5 kg) pour bassins jusqu’à 9 × 4 m, enterrés ou hors-sol rigides.' },
@@ -664,12 +753,12 @@ export const hubs = {
       { label: 'Sans fil, sans appli', slug: 'dolphin-liberty-300', why: 'Batterie 150 min, recharge par induction, enterrée et hors-sol jusqu’à 10 m.' },
       { label: 'Grand bassin, confort', slug: 'beatbot-aquasense-2', why: 'Remonte seul en surface pour être récupéré, jusqu’à 300 m².' }
     ],
-    selectionNote: 'Caractéristiques relevées sur les pages fabricants ou fiches Amazon.fr le 27 novembre 2026. Robots non testés par l’éditeur.',
+    selectionNote: 'Caractéristiques relevées sur les pages fabricants ou fiches Amazon.fr entre le 27 novembre et le 15 décembre 2026. Robots non testés par l’éditeur.',
     compare: [{ key: 'nettoie', label: 'Nettoie' }, { key: 'alim', label: 'Alimentation' }, { key: 'duree', label: 'Cycle / autonomie' }, { key: 'bassin', label: 'Bassin max' }],
     body: [
       { p: 'Commencez par vérifier la **compatibilité avec votre bassin** (enterré, hors-sol rigide ou souple) et sa **taille**. Ensuite seulement, choisissez entre filaire et batterie.' },
       { ul: ['Parois verticales : fond + parois au minimum.', 'Ligne d’eau qui jaunit : modèle qui la nettoie.', 'Grand bassin : filaire long cycle ou sans-fil à grande autonomie.', 'Beaucoup de feuilles : grand panier, et un skimmer en complément.'] },
-      { p: 'Méthode complète dans le [guide d’achat](/guides/quel-robot-piscine-choisir) et comparaison détaillée dans [filaire ou sans fil](/guides/robot-piscine-filaire-ou-sans-fil).' }
+      { p: 'Méthode complète dans le [guide d’achat](/guides/quel-robot-piscine-choisir) et comparaison détaillée dans [sans fil ou filaire](/guides/robot-piscine-filaire-ou-sans-fil).' }
     ],
     faq: [
       { q: 'Un robot de piscine remplace-t-il la filtration ?', a: 'Non. Il ramasse les débris au fond et sur les parois, mais la pompe et le filtre de la piscine restent indispensables pour filtrer et traiter l’eau.' },

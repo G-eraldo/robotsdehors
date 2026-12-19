@@ -141,6 +141,19 @@ try {
   console.log(`Ventilation : ${JSON.stringify(tally)} (4 Amazon : bouton ×2 avec la molette, source, encadré ; clic droit 0) ; liens intacts — OK`)
   await s.context.close()
 
+  // 5 ter. Guide : le bouton Amazon d’une carte part chez le marchand (pas vers la fiche) et se mesure à part.
+  s = await newPage(browser, on.base)
+  await s.page.goto(on.base + '/guides/quel-robot-piscine-choisir', { waitUntil: 'networkidle' })
+  await s.page.getByRole('button', { name: 'Accepter' }).click()
+  const card = s.page.locator('article article a[rel~="sponsored"]')
+  assert.ok(await card.count() > 1, 'guide : un bouton Amazon par appareil cité')
+  await card.first().click()
+  const evG = await events(s.page)
+  assert.deepEqual(evG.map(e => `${e.merchant}/${e.link_location}`), ['amazon/carte_guide'])
+  assert.equal(new URL(s.page.url()).pathname, '/guides/quel-robot-piscine-choisir', 'guide : le clic n’ouvre pas la fiche')
+  console.log('Guide : bouton Amazon des cartes mesuré (carte_guide) — OK')
+  await s.context.close()
+
   // 6. URL envoyées à GA4 : ni paramètres, ni ancre, référent externe réduit à son origine, navigation interne propre.
   s = await newPage(browser, on.base)
   await s.page.goto(on.base + '/', { waitUntil: 'networkidle' })

@@ -64,8 +64,9 @@ usePageSeo({
 
         <section v-if="related.length" class="mt-14">
           <h2 class="text-[1.6rem] font-semibold tracking-[-0.02em]">Appareils cités</h2>
+          <AffiliateDisclosure v-if="!offers.length" class="mt-3" />
           <div class="mt-6 grid gap-5 sm:grid-cols-2">
-            <ProductCard v-for="p in related" :key="p.slug" :product="p" />
+            <ProductCard v-for="p in related" :key="p.slug" :product="p" buy />
           </div>
         </section>
 

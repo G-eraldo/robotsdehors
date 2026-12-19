@@ -1,7 +1,11 @@
 <script setup>
 import { categoryByKey } from '#shared/data/site.js'
-const props = defineProps({ product: { type: Object, required: true } })
+const props = defineProps({
+  product: { type: Object, required: true },
+  buy: { type: Boolean, default: false } // bouton Amazon, pour les pages sans autre lien marchand
+})
 const cat = categoryByKey(props.product.category)
+const showBuy = props.buy && Boolean(useRuntimeConfig().public.amazonTag)
 </script>
 
 <template>
@@ -19,6 +23,11 @@ const cat = categoryByKey(props.product.category)
           <dd class="font-medium">{{ v }}</dd>
         </div>
       </dl>
+      <!-- relative z-10 : au-dessus du lien vers la fiche, étiré sur toute la carte. -->
+      <div v-if="showBuy" class="relative z-10 mt-auto flex flex-wrap items-center gap-x-2 gap-y-1 self-start pt-4" data-link-location="carte_guide">
+        <AmazonButton :asin="product.asin" size="sm" label="Voir le prix" :aria-label="`Voir le prix sur Amazon : ${product.name}`" />
+        <span class="text-xs text-muted">Lien partenaire</span>
+      </div>
     </div>
   </article>
 </template>
