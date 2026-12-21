@@ -1,3 +1,5 @@
+import { withArticle } from './products.js'
+
 // Guides et contenus des pages rubriques. Méthode de choix ; aucun test revendiqué.
 export const guides = [
   {
@@ -5,13 +7,13 @@ export const guides = [
     "featured": true,
     "category": "tondeuse",
     "kicker": "Guide",
-    "short": "Tondeuse robot en pente : ce que veulent dire 27 %, 45 % et 80 %",
-    "title": "Tondeuse robot en pente : ce que veulent dire 27 %, 45 % et 80 %",
-    "metaTitle": "Tondeuse robot en pente : quel modèle",
-    "description": "Tondeuse robot et pente : ce que signifient 27 %, 45 % ou 80 %, comment mesurer son terrain et quel robot pour quel dénivelé. Sept modèles documentés.",
+    "short": "Robot tondeuse en pente",
+    "title": "Robot tondeuse en pente : quel modèle pour 27, 45 ou 80 % ?",
+    "metaTitle": "Robot tondeuse pente : quel modèle pour 27, 45 ou 80 % ?",
+    "description": "45 % de pente, c’est 24°, pas 45°. Mesurez votre terrain en cinq minutes, puis comparez les limites annoncées de sept robots tondeuses, bordures comprises.",
     "answer": "Une pente se mesure en pourcentage, pas en degrés : 45 % correspond à 24°, et 80 % à 39°. Aucun robot de notre sélection n'atteint 45° (100 %). Le chiffre constructeur est un maximum sur terrain sec et adhérent ; la motricité, les pneus et l'herbe mouillée comptent autant que la valeur annoncée.",
     "publishedAt": "2026-11-28",
-    "updatedAt": "2026-12-07",
+    "updatedAt": "2026-12-21",
     "products": [
       "worx-landroid-plus-wr165e",
       "bosch-indego-m-plus-700",
@@ -112,8 +114,8 @@ export const guides = [
               "35 %",
               "2 roues motrices",
               "18 cm",
-              "Non communiqué",
-              "Non publiée ([page Worx](https://eu.worx.com/fr-fr/robot-tondeuse-landroid-s-robot-tondeuse-pour-pelouses-jusqua-500-m2-wr165e/), 07/12/2026)"
+              "67 dB (page Worx, mesure non précisée)",
+              "Non publiée ([page Worx](https://eu.worx.com/fr-fr/robot-tondeuse-landroid-s-robot-tondeuse-pour-pelouses-jusqua-500-m2-wr165e/), 21/12/2026)"
             ],
             [
               "[Bosch Indego M+ 700](/robots-tondeuses/bosch-indego-m-plus-700)",
@@ -132,8 +134,8 @@ export const guides = [
               "35 %",
               "Non précisée",
               "22 cm",
-              "Non communiqué",
-              "Non publiée ([aide Gardena](https://help.gardena.com/hc/de/articles/4450576392732-Wie-gro%C3%9F-darf-die-Steigung-f%C3%BCr-den-GARDENA-M%C3%A4hroboter-maximal-sein), 07/12/2026)"
+              "58 dB(A) garantis (puissance, notice)",
+              "10 % ([notice Gardena, § 8.1](https://content.tdr.dss.husqvarnagroup.net/pub000082233/doc000150014), 21/12/2026)"
             ],
             [
               "[Segway Navimow i205 AWD](/robots-tondeuses/segway-navimow-i205-awd)",
@@ -198,7 +200,7 @@ export const guides = [
             [
               "Jusqu'à 20 % (11,3°)",
               "30 % en zone, et une bordure au moins égale à la pente de votre limite",
-              "Navimow i105 (30 % / 10 %) si la limite reste sous 10 % ; Automower 405X à 450X (40 % / 15 %)"
+              "Navimow i105 (30 % / 10 %) et Gardena SILENO life 1000 (35 % / 10 %) si la limite reste sous 10 % ; Automower 405X à 450X (40 % / 15 %)"
             ],
             [
               "20 à 35 % (11,3 à 19,3°)",
@@ -240,7 +242,7 @@ export const guides = [
               "Tonte en lignes parallèles plutôt qu'aléatoire"
             ],
             [
-              "Jusqu'à 1 000 m², pente ≤ 35 %, pas d'appli",
+              "Jusqu'à 1 000 m², pente ≤ 35 % (10 % en bordure), pas d'appli",
               "Gardena SILENO life 1000",
               "Grande surface filaire simple ; vérifier la disponibilité, gamme en fin de cycle"
             ],
@@ -302,7 +304,7 @@ export const guides = [
         "h2": "9. Questions fréquentes"
       },
       {
-        "p": "**Une tondeuse robot peut-elle monter 45 degrés ?** Non. 45° = 100 % de pente, et aucun modèle documenté ici n'y arrive : la valeur la plus haute est 80 % (38,7°) en zone chez Mammotion. Un robot annoncé à 45 % affronte 24,2°."
+        "p": "**Un robot tondeuse peut-il monter 45 degrés ?** Non. 45° = 100 % de pente, et aucun modèle documenté ici n'y arrive : la valeur la plus haute est 80 % (38,7°) en zone chez Mammotion. Un robot annoncé à 45 % affronte 24,2°."
       },
       {
         "p": "**Jusqu'à quelle pente avec un robot filaire ?** Les trois filaires de la sélection sont donnés pour 27 à 35 %. Au-delà, il faut regarder du côté des modèles AWD."
@@ -320,7 +322,7 @@ export const guides = [
         "p": "**Un robot peut-il tondre un talus sans le tondre en travers ?** Oui, en le traitant en zones ou en le laissant en bordure. À configurer dans l'application, et à valider sur votre terrain : c'est le genre de réglage qui ne se lit pas sur une fiche."
       },
       {
-        "p": "**Quelle pente maximale en bordure ?** Elle dépend du modèle et reste plus basse que la zone chez les constructeurs qui la publient : 10 % sur les Navimow i105 et série H-VF, 15 % sur les Automower 405X à 450X, 25 % sur la 430X NERA, 50 % sur la 435X AWD, 40 % sur la LUBA mini 2 AWD 1000. Exception notable : 45 % en zone comme en bordure sur le Navimow i205 AWD. Pour cinq des sept robots de la sélection : non publiée."
+        "p": "**Quelle pente maximale en bordure ?** Elle dépend du modèle et reste plus basse que la zone chez les constructeurs qui la publient : 10 % sur les Navimow i105 et série H-VF et sur la Gardena SILENO life, 15 % sur les Automower 405X à 450X, 25 % sur la 430X NERA, 50 % sur la 435X AWD, 40 % sur la LUBA mini 2 AWD 1000. Exception notable : 45 % en zone comme en bordure sur le Navimow i205 AWD. Pour quatre des sept robots de la sélection : non publiée."
       },
       {
         "p": "**Quelle pente pour la station RTK ?** Non publiée par les constructeurs consultés. La notice de la LUBA mini 2 AWD 1000 demande pour la station de charge une surface plane, sans pente marquée, sans donner de chiffre."
@@ -337,9 +339,9 @@ export const guides = [
           "Conversion pourcentage → degrés : arctangente (45 % = 24,2°, 80 % = 38,7°), calcul arithmétique.",
           "Husqvarna, [« Optimisez l'installation de votre Automower sur les pentes raides »](https://www.husqvarna.com/fr/assistance/optimisez-l-installation-de-votre-automower-sur-les-pentes-raides-ka-01431/) (page modifiée le 11/02/2026) : pente en zone et le long du câble par modèle, zones d'exclusion ; consultée le 07/12/2026.",
           "Segway Navimow, [spécifications de la gamme i](https://navimow.segway.com/pages/navimow-i-specs) : « Maximum Slope Ability » et « Maximum Slope Performance at Boundary » (i105, i108, H-VF) ; [page i2 AWD](https://fr.navimow.com/products/navimow-i2-awd-robot-lawn-mower), 45 % ; [notice i2 AWD](https://navimow-support.zendesk.com/hc/en-us/article_attachments/55040459175193) (rév. 260109-A, § 2.3), 45 % en zone et 45 % à la limite ; consultées le 07/12/2026.",
-          "Gardena, [aide « Wie groß darf die Steigung … »](https://help.gardena.com/hc/de/articles/4450576392732-Wie-gro%C3%9F-darf-die-Steigung-f%C3%BCr-den-GARDENA-M%C3%A4hroboter-maximal-sein) (en allemand) : 35 % dans la zone de travail pour la SILENO life, aucune valeur de bordure ; consultée le 07/12/2026.",
+          "Gardena, [aide « Wie groß darf die Steigung … »](https://help.gardena.com/hc/de/articles/4450576392732-Wie-gro%C3%9F-darf-die-Steigung-f%C3%BCr-den-GARDENA-M%C3%A4hroboter-maximal-sein) (en allemand) : 35 % dans la zone de travail pour la SILENO life, aucune valeur de bordure ; consultée le 07/12/2026. [Notice SILENO city / SILENO life](https://content.tdr.dss.husqvarnagroup.net/pub000082233/doc000150014) (en anglais, 20/08/2021, § 8.1) : 35 % en zone, 10 % le long du fil ; consultée le 21/12/2026.",
           "Mammotion, [page LUBA 3 AWD](https://mammotion.com/pages/luba-3-awd-robot-lawn-mower) : 80 % (38,6°), aucune valeur de bordure ; consultée le 07/12/2026.",
-          "Pages fabricant des sept robots de la sélection (liens dans la colonne « Pente en bordure ») : aucune ne publie de pente en bordure ; les notices Mammotion et Navimow i2 AWD la publient ; consultées le 07/12/2026.",
+          "Pages fabricant des sept robots de la sélection (liens dans la colonne « Pente en bordure ») : aucune ne publie de pente en bordure ; les notices Mammotion, Navimow i2 AWD et Gardena la publient ; consultées les 07/12/2026 et 21/12/2026.",
           "Mammotion LUBA mini 2 AWD 1000 : [notice officielle en anglais](https://assets.eu.ctfassets.net/n0e6ajgmrw5w/2G8eWw8DimhQHdFGvcTZEE/73310abf9eaddde9e9a44d4dc46efbde/LUBA_mini_2_AWD_1000_User_Manual_v1.0_EN_202601-2.pdf) (version 1.0 de 01/2026, § 9.1), « Max Slope inside Task Area 80 % (38.6°) » et « Max Slope at Edge 40 % (21.8°) », § 3.2 pour la station de charge, consultée le 07/12/2026.",
           "Conditions d'abonnement Navimow (Connect+ offert un an, puis payant ; antivol soumis à un service 4G actif) : [page Navimow i2 AWD](https://fr.navimow.com/products/navimow-i2-awd-robot-lawn-mower) et notice i2 AWD, § 4.4, relues le 07/12/2026. Aucun tarif n’est repris ici."
         ]
@@ -401,7 +403,7 @@ export const guides = [
       { h3: 'La surface : du simple au double' },
       { p: 'Navimow recommande le i205 AWD pour 500 m², Mammotion le LUBA mini 2 AWD 1000 pour 1 000 m². Nous retirons 20 à 30 % pour les recoins et la pousse de printemps ([même règle que notre sélection](/robots-tondeuses)) : 400 m² environ d’un côté, 800 m² environ de l’autre. L’autonomie suit : 60 min et 125 m²/h pour le Navimow, 150 min pour le Mammotion.' },
       { h3: 'La pente : zone et bordure' },
-      { p: 'Dans la zone de tonte, le Mammotion est annoncé à 80 %, le Navimow à 45 %, mesuré par Navimow sur herbe sèche de 5 cm. Le long de la limite, l’ordre s’inverse : 45 % pour le Navimow, 40 % pour le Mammotion. Mesurez les deux endroits : la méthode est dans le guide [tondeuse robot en pente](/guides/tondeuse-robot-pente).' },
+      { p: 'Dans la zone de tonte, le Mammotion est annoncé à 80 %, le Navimow à 45 %, mesuré par Navimow sur herbe sèche de 5 cm. Le long de la limite, l’ordre s’inverse : 45 % pour le Navimow, 40 % pour le Mammotion. Mesurez les deux endroits : la méthode est dans le guide [robot tondeuse en pente](/guides/tondeuse-robot-pente).' },
       { h3: 'Antivol : fonction par fonction' },
       { table: { head: ['Fonction (notices)', 'Mammotion LUBA mini 2 AWD 1000', 'Segway Navimow i205 AWD'], rows: [
         ['Localisation GPS du robot', 'Oui', 'Oui'],
@@ -519,10 +521,10 @@ export const guides = [
   {
     slug: 'robot-piscine-hors-sol', category: 'piscine',
     kicker: 'Guide', short: 'Robot piscine hors-sol',
-    title: 'Robot de piscine hors-sol : lequel pour un bassin rigide ou souple ?',
-    metaTitle: 'Robot piscine hors sol : rigide ou tubulaire, lequel choisir',
-    description: 'Robot pour piscine hors-sol : parois rigides ou souples, dimensions, câble ou batterie, poids à sortir de l’eau. Ce que disent les fabricants.',
-    publishedAt: '2026-12-15', updatedAt: '2026-12-15',
+    title: 'Robot de piscine hors-sol : lequel pour une paroi rigide ou souple ?',
+    metaTitle: 'Robot piscine hors sol : lequel pour rigide ou tubulaire ?',
+    description: 'Paroi rigide, tubulaire ou autoportante : quel robot de piscine hors-sol est annoncé compatible, jusqu’à quelle taille et pour quel poids.',
+    publishedAt: '2026-12-15', updatedAt: '2026-12-21',
     answer: 'Regardez d’abord la paroi de votre bassin. Pour une piscine tubulaire Intex, le fabricant annonce son robot hydraulique ZX300 (pas pour les autostables). Pour un hors-sol rigide (acier, bois, résine), les Zodiac et Dolphin de notre sélection conviennent. Aucun robot de la sélection n’est annoncé nommément pour une piscine autoportante. Vérifiez ensuite la longueur maximale du bassin et le poids du robot, qu’il faudra sortir par-dessus le bord.',
     products: ['intex-zx300', 'intex-zx500r', 'zodiac-tornax-gt3220', 'dolphin-liberty-300'],
     body: [
@@ -615,15 +617,16 @@ export const guides = [
   {
     slug: 'robot-piscine-filaire-ou-sans-fil', category: 'piscine', featured: true,
     kicker: 'Comparer', short: 'Sans fil ou filaire ?',
-    title: 'Robot de piscine sans fil ou filaire : lequel choisir ?',
-    metaTitle: 'Robot piscine sans fil ou filaire : lequel choisir ?',
-    description: 'Cinq robots de piscine sans fil comparés : autonomie, recharge, filtration, poids, sortie de l’eau. Et les cas où un filaire reste le meilleur choix.',
-    publishedAt: '2026-11-27', updatedAt: '2026-12-19',
+    title: 'Robot de piscine sans fil : 5 modèles comparés au filaire',
+    metaTitle: 'Robot piscine sans fil : 5 modèles comparés au filaire',
+    description: 'Autonomie, recharge, poids, filtration : cinq robots de piscine sans fil comparés sur documents, et les cas où un filaire reste préférable.',
+    publishedAt: '2026-11-27', updatedAt: '2026-12-21',
     answer: 'Sans fil si votre bassin reste dans la surface annoncée et que vous acceptez de sortir le robot pour le recharger. Filaire si le bassin est long, si vous nettoyez souvent ou si vous voulez éviter une batterie qui vieillit. Les cinq robots sans fil de notre sélection annoncent 2 à 4 heures d’autonomie selon le mode.',
     products: ['dolphin-liberty-300', 'beatbot-aquasense-2', 'wybot-c1', 'aiper-scuba-s1', 'intex-zx500r', 'zodiac-cnx-20'],
     sources: [
       { label: 'Maytronics — fiche du Dolphin Liberty 300 (consultée le 19 décembre 2026)', url: 'https://www.maytronics.com/global/dolphin-liberty-300/99998130-EU.html' },
       { label: 'Beatbot — fiche de l’AquaSense 2 (consultée le 19 décembre 2026)', url: 'https://fr.beatbot.com/products/aquasense-2' },
+      { label: 'Aiper — fiche du Scuba S1 (consultée le 21 décembre 2026)', url: 'https://aiper.com/fr/aiper-scuba-series/aiper-scuba-s1' },
       { label: 'Intex — fiche du robot ZX500R', url: 'https://www.intex.fr/robot-piscine/4994-28624-robot-de-piscine-electrique-zx500r-6941057429106.html' },
       { label: 'Fiche d’hivernage Dolphin Liberty, diffusée par Piscine Center', url: 'https://piscine-center.net/pdf/telechargement/67005/liberty-hivernage.pdf' },
       { label: 'Fiche d’hivernage Wybot, diffusée par Piscine Center', url: 'https://www.piscine-center.net/pdf/telechargement/75027/hivernage-robot-wybot-75027.pdf' }
@@ -645,15 +648,15 @@ export const guides = [
         ['[Dolphin Liberty 300](/robots-piscine/dolphin-liberty-300)', '150 min', 'Induction, durée non relevée', '10 m, enterré ou hors-sol', 'Non publiée', '8,1 kg'],
         ['[Beatbot AquaSense 2](/robots-piscine/beatbot-aquasense-2)', '240 min (fond), 150 min (complet)', '3,5 à 4 h, sans fil', '300 m²', '150 µm', '10,5 kg'],
         ['[Wybot C1](/robots-piscine/wybot-c1)', '150 min', '3 h', '150 m²', '180 µm', '8,5 kg'],
-        ['[Aiper Scuba S1](/robots-piscine/aiper-scuba-s1)', '180 min (270 en Éco)', 'Durée non relevée', 'Non confirmé', '180 µm + 3 µm', '7,5 kg'],
+        ['[Aiper Scuba S1](/robots-piscine/aiper-scuba-s1)', '180 min (270 en Éco)', '3 à 4 h', '150 m², 15 m de long', '180 µm + 3 µm', '7,5 kg'],
         ['[Intex ZX500R](/robots-piscine/intex-zx500r)', '120 min', '3 h', '176 m², hors-sol et enterré', '180 µm', 'Non relevé']
       ] } },
       { p: 'Tous nettoient le fond, les parois et la ligne d’eau. La différence se fait sur l’usage :' },
       { ul: [
-        '**Bassin jusqu’à 10 m, sans appli** : le Liberty 300. Maytronics annonce clairement la compatibilité enterré et hors-sol, ce que Wybot et Beatbot ne précisent pas.',
+        '**Bassin jusqu’à 10 m, sans appli** : le Liberty 300. Maytronics annonce clairement la compatibilité enterré et hors-sol, ce que Beatbot ne précise pas. Wybot l’annonce pour la version 2026 du C1, pas pour la référence de notre sélection.',
         '**Grand bassin, ou difficulté à soulever le robot** : l’AquaSense 2, qui [se gare en surface](https://fr.beatbot.com/products/aquasense-2) en fin de cycle. C’est aussi le plus lourd une fois hors de l’eau.',
         '**Programmation régulière** : le Wybot C1, tous les 2, 3 ou 7 jours.',
-        '**Poussière fine** : le Scuba S1, pour son filtre de 3 µm. Faites confirmer la taille de bassin avant l’achat.',
+        '**Poussière fine** : le Scuba S1, pour son filtre de 3 µm. Aiper l’annonce jusqu’à 150 m², d’abord pour les piscines enterrées.',
         '**Hors-sol Intex** : le ZX500R, annoncé par Intex pour les piscines hors sol.'
       ] },
       { h2: 'Les inconvénients d’un robot sans fil' },
@@ -692,18 +695,18 @@ export const guides = [
 // Pages rubriques (hubs).
 export const hubs = {
   tondeuse: {
-    h1: 'Robot tondeuse : lequel choisir selon votre terrain',
-    metaTitle: 'Robot tondeuse : lequel choisir selon votre terrain',
-    description: 'Sept robots tondeuses comparés : fil périmétrique, RTK, vision et LiDAR. Surface, pente, hauteur de coupe, avec leurs limites.',
+    h1: 'Robot tondeuse : 7 modèles comparés selon votre terrain',
+    metaTitle: 'Robot tondeuse : comparatif de 7 modèles selon le terrain',
+    description: 'Avec ou sans fil, de 500 à 2 000 m², de 27 à 80 % de pente : sept robots tondeuses comparés sur documents, avec un choix par terrain.',
     lead: 'Fil ou pas fil, petit ou grand terrain, pentes et arbres : sept robots comparés sur les données de leurs fabricants.',
-    updatedAt: '2026-11-28',
+    updatedAt: '2026-12-21',
     picks: [
       { label: 'Petit jardin simple', slug: 'worx-landroid-plus-wr165e', why: 'Jusqu’à 500 m² avec fil : fiable, indépendant du ciel et du réseau, appli et capteur de pluie.' },
       { label: 'Rien à installer', slug: 'segway-navimow-i205-awd', why: 'Sans fil (RTK réseau + caméra, antenne fournie seulement en secours), 3 roues motrices, 500 m² recommandés et 45 % de pente.' },
       { label: 'Terrain très pentu', slug: 'mammotion-luba-mini-2-awd-1000', why: 'La plus forte pente annoncée de la sélection (80 %), jusqu’à 1 000 m², disque de bordure.' },
       { label: 'Grand terrain arboré', slug: 'dreame-a1-pro', why: 'Guidage LiDAR sans satellite, à l’aise sous les arbres, jusqu’à 2 000 m².' }
     ],
-    selectionNote: 'Caractéristiques relevées sur les pages fabricants ou fiches Amazon.fr le 27 novembre 2026. Robots non testés par l’éditeur.',
+    selectionNote: 'Caractéristiques relevées sur les pages et notices des fabricants entre le 27 novembre et le 21 décembre 2026. Robots non testés par l’éditeur.',
     compare: [{ key: 'guidage', label: 'Guidage' }, { key: 'surface', label: 'Surface max' }, { key: 'pente', label: 'Pente max' }, { key: 'hauteur', label: 'Hauteur de coupe' }],
     body: [
       { p: 'Partez de votre terrain : surface réelle avec une marge de 20 à 30 %, pente la plus forte, présence d’arbres et de zones séparées. Jardin simple et dégagé : un robot à fil suffit. Pentes fortes, plusieurs zones ou envie de ne rien installer : un robot sans fil (RTK, vision ou LiDAR), en vérifiant la couverture satellite ou mobile.' },
@@ -741,11 +744,11 @@ export const hubs = {
     ]
   },
   piscine: {
-    h1: 'Robots de piscine',
+    h1: 'Robot de piscine : 10 modèles comparés selon votre bassin',
     metaTitle: 'Robot piscine : comparatif de 10 modèles selon le bassin',
-    description: 'Dix robots de piscine comparés : filaires, sans fil, skimmer solaire. Zones nettoyées, taille de bassin, autonomie et filtration.',
+    description: 'Tubulaire, hors-sol ou enterrée : dix robots de piscine comparés par taille de bassin, zones nettoyées et alimentation, avec leurs limites.',
     lead: 'Type de bassin, zones à nettoyer, câble ou batterie : dix robots comparés pour trouver celui qui correspond à votre piscine.',
-    updatedAt: '2026-12-19',
+    updatedAt: '2026-12-21',
     picks: [
       { label: 'Piscine tubulaire Intex', slug: 'intex-zx300', why: 'Robot hydraulique annoncé par Intex pour ses tubulaires (sauf autostables), branché sur la filtration.' },
       { label: 'Petit bassin', slug: 'zodiac-tornax-gt3220', why: 'Filaire léger (5,5 kg) pour bassins jusqu’à 9 × 4 m, enterrés ou hors-sol rigides.' },
@@ -753,7 +756,7 @@ export const hubs = {
       { label: 'Sans fil, sans appli', slug: 'dolphin-liberty-300', why: 'Batterie 150 min, recharge par induction, enterrée et hors-sol jusqu’à 10 m.' },
       { label: 'Grand bassin, confort', slug: 'beatbot-aquasense-2', why: 'Remonte seul en surface pour être récupéré, jusqu’à 300 m².' }
     ],
-    selectionNote: 'Caractéristiques relevées sur les pages fabricants ou fiches Amazon.fr entre le 27 novembre et le 15 décembre 2026. Robots non testés par l’éditeur.',
+    selectionNote: 'Caractéristiques relevées sur les pages fabricants ou fiches Amazon.fr entre le 27 novembre et le 21 décembre 2026. Robots non testés par l’éditeur.',
     compare: [{ key: 'nettoie', label: 'Nettoie' }, { key: 'alim', label: 'Alimentation' }, { key: 'duree', label: 'Cycle / autonomie' }, { key: 'bassin', label: 'Bassin max' }],
     body: [
       { p: 'Commencez par vérifier la **compatibilité avec votre bassin** (enterré, hors-sol rigide ou souple) et sa **taille**. Ensuite seulement, choisissez entre filaire et batterie.' },
@@ -772,22 +775,25 @@ export const hubs = {
 // FAQ des fiches produits : réponses construites à partir des données de la fiche, sans ajout.
 export function productFaq(p) {
   const t = p.table
-  const tested = { q: `Le ${p.name} a-t-il été testé par Le Robot Idéal ?`, a: 'Non. Cette fiche est documentaire : elle s’appuie sur les caractéristiques publiées par le fabricant ou le marchand, avec leur source et leur date de vérification. Les écarts entre sources sont signalés.' }
+  const the = withArticle(p.name)
+  const The = the[0].toUpperCase() + the.slice(1)
+  const by = p.sourceUrl.startsWith('https://www.amazon.fr/') ? 'la fiche Amazon' : 'le fabricant'
+  const tested = { q: `${The} a-t-il été testé par Le Robot Idéal ?`, a: 'Non. Cette fiche est documentaire : elle s’appuie sur les caractéristiques publiées par le fabricant ou le marchand, avec leur source et leur date de vérification. Les écarts entre sources sont signalés.' }
   if (p.category === 'tondeuse') {
     const wire = t.guidage.startsWith('Fil')
     // guidanceNote : formulation propre au modèle, sourcée, à la place de la règle générique RTK.
     const sky = p.guidanceNote ? ` ${p.guidanceNote}` : /RTK/.test(t.guidage) ? ' Il a besoin d’une bonne vue du ciel' + (/NRTK|NetRTK/.test(t.guidage) ? ' et d’une couverture mobile correcte au jardin.' : '.') : ''
     return [
-      { q: `Quelle surface peut tondre le ${p.name} ?`, a: `Le fabricant annonce jusqu’à ${t.surface}. Prévoyez 20 à 30 % de marge si le terrain a beaucoup de recoins ou si l’herbe pousse vite au printemps.` },
-      { q: `Le ${p.name} a-t-il besoin d’un fil périmétrique ?`, a: wire ? `Oui. Il se guide avec un fil périphérique à poser ou enterrer autour de la pelouse (${t.guidage.toLowerCase()}).` : `Non. Il se repère sans fil, par ${t.guidage}.${sky}` },
-      { q: `Quelle pente le ${p.name} peut-il gravir ?`, a: `${t.pente} selon le fabricant. Mesurez la pente la plus raide de votre terrain, pas la pente moyenne.` },
+      { q: `Quelle surface peut tondre ${the} ?`, a: `Le fabricant annonce jusqu’à ${t.surface}. Prévoyez 20 à 30 % de marge si le terrain a beaucoup de recoins ou si l’herbe pousse vite au printemps.` },
+      { q: `${The} a-t-il besoin d’un fil périmétrique ?`, a: wire ? `Oui. Il se guide avec un fil périphérique à poser ou enterrer autour de la pelouse (${t.guidage.toLowerCase()}).` : `Non. Il se repère sans fil, par ${t.guidage}.${sky}` },
+      { q: `Quelle pente ${the} peut-il gravir ?`, a: `${t.pente} selon le fabricant. Mesurez la pente la plus raide de votre terrain, pas la pente moyenne.` },
       tested
     ]
   }
   return [
-    { q: `Quelles zones le ${p.name} nettoie-t-il ?`, a: `${t.nettoie}.` },
-    { q: `Le ${p.name} est-il filaire ou sur batterie ?`, a: `${t.alim}. Cycle ou autonomie : ${t.duree}.` },
-    { q: `Pour quelle taille de piscine ?`, a: t.bassin ? `Jusqu’à ${t.bassin} selon le fabricant. Vérifiez aussi la compatibilité avec votre type de bassin (enterré, hors-sol rigide ou souple).` : 'La taille de bassin maximale n’est pas confirmée par une source primaire. Interrogez le vendeur avant d’acheter pour un grand bassin.' },
+    { q: `Quelles zones ${the} nettoie-t-il ?`, a: `${t.nettoie}.` },
+    { q: `${The} est-il filaire ou sur batterie ?`, a: `${t.alim}. Cycle ou autonomie : ${t.duree}.` },
+    { q: `Pour quelle taille de piscine ?`, a: t.bassin ? `Jusqu’à ${t.bassin} selon ${by}. Vérifiez aussi la compatibilité avec votre type de bassin (enterré, hors-sol rigide ou souple).` : 'La taille de bassin maximale n’est pas confirmée par une source primaire. Interrogez le vendeur avant d’acheter pour un grand bassin.' },
     tested
   ]
 }

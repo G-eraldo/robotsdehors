@@ -12,16 +12,17 @@ const raw = [
     slug: 'worx-landroid-plus-wr165e', category: 'tondeuse', brand: 'Worx', model: 'Landroid Plus WR165E (M500 Plus)', name: 'Worx Landroid Plus WR165E', asin: 'B0913J9BTB',
     type: 'Fil périmétrique',
     bestFor: 'Pour un petit jardin jusqu’à 500 m², avec appli Wi-Fi et capteur de pluie.',
-    keySpecs: [['Surface max', '500 m²'], ['Pente max', '35 %'], ['Largeur de coupe', '18 cm'], ['Appli', 'Oui (Wi-Fi)']],
-    table: { guidage: 'Fil', surface: '500 m²', pente: '35 %', hauteur: null },
-    specs: [['Guidage', 'Fil périphérique (130 m et 180 cavaliers fournis)'], ['Surface maximale', '500 m² (usage idéal annoncé 500 à 600 m²)'], ['Pente maximale', '35 %'], ['Largeur de coupe', '18 cm'], ['Batterie', 'PowerShare 20 V 2 Ah'], ['Capteur de pluie', 'Oui'], ['Appli', 'Oui, via Wi-Fi']],
+    keySpecs: [['Surface max', '500 m²'], ['Pente max', '35 %'], ['Largeur de coupe', '18 cm'], ['Hauteur de coupe', '30 à 60 mm']],
+    table: { guidage: 'Fil', surface: '500 m²', pente: '35 %', hauteur: '30–60 mm' },
+    specs: [['Guidage', 'Fil périphérique (150 m et 210 piquets selon Worx, 130 m et 180 cavaliers selon la fiche Amazon)'], ['Surface maximale', '500 m²'], ['Pente maximale', '35 %'], ['Largeur de coupe', '18 cm'], ['Hauteur de coupe', '30 à 60 mm'], ['Niveau sonore', '67 dB, sans précision sur la mesure'], ['Poids', '9,5 kg avec batterie'], ['Batterie', 'PowerShare 20 V 2 Ah'], ['Capteur de pluie', 'Oui'], ['Appli', 'Oui, via Wi-Fi']],
     strengths: ['Format adapté aux petits terrains', 'Batterie compatible avec l’outillage PowerShare de la marque', 'Appli et capteur de pluie'],
-    limits: ['Fil à poser soi-même : compter une demi-journée ou plus', 'Hauteur de coupe non confirmée par une source officielle', 'Page fabricant indisponible au moment de la vérification'],
-    checkedAt: '2026-12-03',
+    limits: ['Fil à poser soi-même : compter une demi-journée ou plus', 'Longueur de fil fournie différente chez Worx et sur Amazon : vérifiez le contenu du colis', 'Surface limitée à 500 m²'],
+    checkedAt: '2026-12-21',
+    sourceUrl: 'https://eu.worx.com/fr-fr/robot-tondeuse-landroid-s-robot-tondeuse-pour-pelouses-jusqua-500-m2-wr165e/', sourceLabel: 'site Worx France',
     verdict: [
       { p: 'Notre avis : un bon robot pour une pelouse simple de moins de 500 m², à condition d’accepter un peu de bricolage. Le fil ne dépend ni du GPS ni de la couverture réseau, mais il demande une demi-journée de pose, puis des réparations de temps en temps : un coup de bêche ou une taupe, et le robot s’arrête sur l’erreur « fil coupé ». Worx fournit des raccords, et son support conseille de chercher la coupure avec un détecteur de boucle ou un simple poste radio AM.' },
       { p: 'L’autre plainte qui revient chez les propriétaires de Landroid, c’est le Wi-Fi. L’appli affiche parfois le robot hors ligne alors qu’il capte, et Worx reconnaît qu’une station trop loin de la box rend la liaison instable. Si votre box est à l’autre bout de la maison, prévoyez un répéteur extérieur avant de commander.' },
-      { p: 'Au-delà de 35 % de pente, ou si vous refusez de poser un fil, regardez plutôt le [Segway Navimow i205 AWD](/robots-tondeuses/segway-navimow-i205-awd). Pour un rectangle de gazon derrière la maison, le WR165E suffit. Voir aussi [avec ou sans fil](/guides/robot-tondeuse-avec-ou-sans-fil).' }
+      { p: 'Au-delà de 35 % de pente, ou si vous refusez de poser un fil, regardez plutôt le [Segway Navimow i205 AWD](/robots-tondeuses/segway-navimow-i205-awd). Pour un rectangle de gazon derrière la maison, le WR165E suffit. Voir aussi [avec ou sans fil](/guides/robot-tondeuse-avec-ou-sans-fil). Avant l’hiver, Worx demande de retirer la batterie : les étapes sont dans [notre guide d’hivernage](/guides/hivernage-robot-tondeuse).' }
     ]
   },
   {
@@ -33,19 +34,30 @@ const raw = [
     specs: [['Guidage', 'Fil périphérique et cartographie LogiCut (175 m de fil, 240 cavaliers)'], ['Surface maximale', '700 m²'], ['Pente maximale', '27 %'], ['Largeur de coupe', '19 cm'], ['Hauteur de coupe', '30, 40 ou 50 mm'], ['Autonomie', '75 min'], ['Puissance acoustique garantie', '63 dB'], ['Appli', 'Oui ; compatible Alexa, Google Assistant, IFTTT']],
     strengths: ['Tonte méthodique en lignes plutôt qu’aléatoire', 'Bonne intégration aux assistants vocaux', 'Fabricant établi'],
     limits: ['Pente maximale plus modeste (27 %)', 'Seulement trois hauteurs de coupe', 'Fil à installer'],
-    verdict: [{ p: 'Pour un terrain plutôt plat de taille moyenne, avec une tonte plus régulière qu’un robot aléatoire.' }],
+    verdict: [
+      { p: 'Notre avis, sur documents : un robot à fil pour un terrain presque plat, entre 500 et 700 m². Son intérêt est la cartographie LogiCut : il tond en lignes parallèles au lieu de changer de direction au hasard.' },
+      { p: 'La pente décide. Bosch annonce 27 %, la limite la plus basse de notre sélection. Mesurez l’endroit le plus raide avant d’acheter : au-delà, le [Gardena SILENO life 1000](/robots-tondeuses/gardena-sileno-life-1000), lui aussi à fil, est annoncé à 35 % hors bordure.' },
+      { p: 'Prévoyez la pose : 175 m de fil et 240 cavaliers sont fournis. La hauteur de coupe se limite à trois positions, 30, 40 ou 50 mm.' }
+    ],
     sourceUrl: 'https://www.bosch-presse.de/pressportal/de/en/autonomous-lawn-care-for-medium-and-large-gardens-bosch-robotic-lawnmowers-indego-m-700-and-indego-m-700-207232.html', sourceLabel: 'communiqué Bosch'
   },
   {
     slug: 'gardena-sileno-life-1000', category: 'tondeuse', brand: 'Gardena', model: 'SILENO life 1000 m² (15102-26)', name: 'Gardena SILENO life 1000', asin: 'B07MXQMML9',
     type: 'Fil périmétrique',
-    bestFor: 'Pour un jardin jusqu’à 1 000 m² avec des pentes jusqu’à 35 %, piloté au clavier.',
-    keySpecs: [['Surface max', '1 000 m²'], ['Pente max', '35 %'], ['Largeur de coupe', '22 cm'], ['Hauteur de coupe', '20 à 50 mm']],
-    table: { guidage: 'Fil', surface: '1 000 m²', pente: '35 %', hauteur: '20–50 mm' },
-    specs: [['Guidage', 'Fil périphérique (200 m et 300 cavaliers fournis)'], ['Surface maximale', '1 000 m²'], ['Pente maximale', '35 %'], ['Largeur de coupe', '22 cm'], ['Hauteur de coupe', '20 à 50 mm'], ['Commande', 'Clavier (version non « smart »)']],
-    strengths: ['Grande surface pour un robot filaire', 'Hauteur de coupe basse possible (20 mm)', 'Pente de 35 %'],
-    limits: ['Version sans appli Wi-Fi (la version smart a une autre référence)', 'Modèle ancien, risque de fin de série', 'Fil à installer'],
-    verdict: [{ p: 'Un robot filaire simple pour les grands jardins, sans dépendance à une appli. Vérifiez la disponibilité : c’est une gamme en fin de cycle chez certains revendeurs.' }]
+    bestFor: 'Pour un jardin jusqu’à 1 000 m² avec des pentes jusqu’à 35 % hors bordure, piloté au clavier.',
+    keySpecs: [['Surface max', '1 000 m²'], ['Pente max', '35 % (10 % le long du fil)'], ['Largeur de coupe', '22 cm'], ['Hauteur de coupe', '20 à 50 mm']],
+    table: { guidage: 'Fil', surface: '1 000 m²', pente: '35 % (10 % en bordure)', hauteur: '20–50 mm' },
+    specs: [['Guidage', 'Fil périphérique (200 m et 300 cavaliers selon la fiche Amazon)'], ['Surface maximale', '1 000 m²'], ['Pente maximale', '35 % dans la zone, 10 % le long du fil (notice)'], ['Largeur de coupe', '22 cm'], ['Hauteur de coupe', '20 à 50 mm'], ['Autonomie', '65 min de tonte en moyenne, recharge 60 min (notice)'], ['Bruit (notice)', 'Puissance garantie 58 dB(A), pression 45 dB(A)'], ['Passage minimal', '60 cm entre deux fils (notice)'], ['Poids', '8,3 kg (notice)'], ['Commande', 'Clavier (version non « smart »)']],
+    strengths: ['Grande surface pour un robot filaire', 'Hauteur de coupe basse possible (20 mm)', 'Discret sur le papier : 58 dB(A) garantis'],
+    limits: ['Version sans appli Wi-Fi (la version smart a une autre référence)', 'Classé « Legacy Model » par Gardena : vérifiez la disponibilité', 'Pente limitée à 10 % le long du fil, à poser soi-même'],
+    verdict: [
+      { p: 'Notre avis, sur documents : le choix filaire pour une grande pelouse sans talus. Il est annoncé pour 1 000 m², là où le [Bosch Indego M+ 700](/robots-tondeuses/bosch-indego-m-plus-700) s’arrête à 700 m², et sa coupe descend à 20 mm.' },
+      { p: 'Méfiez-vous des 35 % de pente : ils valent au milieu de la pelouse. Le long du fil, la notice s’arrête à 10 % ; au-delà, elle demande de poser le fil à 20 cm du bord. Dans un passage étroit, prévoyez au moins 60 cm entre les deux fils.' },
+      { p: 'Gardena classe ce robot parmi ses anciens modèles : vérifiez la référence et le stock avant de commander. Son parcours est aléatoire, alors que le Bosch tond en lignes. Pour le ranger en fin de saison, suivez [notre guide d’hivernage](/guides/hivernage-robot-tondeuse).' }
+    ],
+    // Notice officielle EN « SILENO city / smart SILENO city / SILENO life / smart SILENO life » du 20/08/2021, § 3.4.3 et 8.1, lue le 21/12/2026.
+    checkedAt: '2026-12-21',
+    sourceUrl: 'https://content.tdr.dss.husqvarnagroup.net/pub000082233/doc000150014', sourceLabel: 'notice Gardena SILENO life (en anglais)'
   },
   {
     // ASIN remplacé le 07/12/2026 : B0GDZ3W3PZ affichait « Actuellement indisponible ». B0GM8DMHLT = même lot i205 AWD + Garage S,
@@ -58,10 +70,15 @@ const raw = [
     // Chiffres de la notice i2 AWD en français, rév. 260109-A (§ 2.3, 3.3, 3.4, 4.4, 6.3), relue le 07/12/2026 :
     // https://navimow-support.zendesk.com/hc/en-us/article_attachments/55040459175193
     specs: [['Guidage', 'EFLS : RTK réseau (NRTK) + caméra 140°, sans fil'], ['Surface de tonte recommandée', '500 m², 125 m²/h (notice)'], ['Pente maximale', '45 % (24°) dans la zone, sur herbe sèche de 5 cm ; 45 % à la limite de la zone (notice)'], ['Transmission', '3 roues motrices'], ['Largeur de coupe', '18 cm'], ['Hauteur de coupe', '20 à 60 mm, réglage manuel'], ['Autonomie', '60 min'], ['Bruit (notice)', 'Puissance LWA 59 dB(A), pression LpA 51 dB(A), incertitude 3 dB(A)'], ['Antenne RTK', 'Antenne GNSS fournie, à installer seulement si le RTK réseau n’est pas disponible dans votre zone'], ['Antivol', 'Suivi GPS, alarmes sonores et notifications de levage et de sortie de zone (rayon réglable), code PIN ; exige un service 4G actif'], ['Connectivité', 'Connect+ (4G) offert 1 an, puis payant selon Navimow'], ['Étanchéité', 'IP66'], ['Garantie', '3 ans'], ['Inclus', 'Garage S']],
+    seoDescription: 'Segway Navimow i205 AWD : 500 m² recommandés, 45 % de pente, aucun fil à poser. Antenne, 4G payante après un an, antivol : ce qu’il faut savoir.',
     envelope: { surface: 500, slope: 45, edge: 45 }, // m², % dans la zone, % en bordure : schéma surface/pente des guides
     strengths: ['Aucun fil à poser ; l’antenne fournie ne sert que sans RTK réseau', 'Trois roues motrices, 45 % en zone comme en bordure', 'Alarmes antivol sonores et code PIN (avec 4G active)'],
     limits: ['Service 4G payant après la première année, et nécessaire à l’antivol', 'Petite surface pour un robot de ce type', 'Hauteur de coupe à régler à la main'],
-    verdict: [{ p: 'Le plus simple à mettre en route de la sélection : pas de fil, et l’antenne fournie ne sert que si le RTK réseau n’est pas disponible chez vous. Le positionnement réseau suppose une bonne couverture mobile au jardin.' }, { p: 'Vous hésitez avec un Mammotion ? Voir [Mammotion ou Segway Navimow](/guides/mammotion-ou-segway-navimow).' }],
+    verdict: [
+      { p: 'Notre avis, sur documents : le plus simple à mettre en route de la sélection. Il n’y a pas de fil, et l’antenne fournie ne sert que si le RTK réseau n’est pas disponible chez vous. Son point fort est la bordure : 45 % de pente annoncés en zone comme en limite de tonte.' },
+      { p: 'Vérifiez deux choses avant de commander. La couverture mobile au fond du jardin, car le positionnement réseau en dépend. Et le budget après la première année : le service 4G devient payant, et l’antivol ne fonctionne pas sans lui.' },
+      { p: 'Les 500 m² recommandés laissent peu de réserve. Avec la marge de 20 à 30 % que nous conseillons, il convient plutôt à une pelouse de 400 m². Vous hésitez avec un modèle plus grand ? Voir [Mammotion ou Segway Navimow](/guides/mammotion-ou-segway-navimow).' }
+    ],
     checkedAt: '2026-12-07',
     sourceUrl: 'https://fr.navimow.com/products/navimow-i2-awd-robot-lawn-mower', sourceLabel: 'site Navimow France'
   },
@@ -74,7 +91,11 @@ const raw = [
     specs: [['Guidage', 'RTK TrueMapping 2.0 + positionnement visuel'], ['Surface maximale', '600 m²'], ['Pente maximale', '45 %'], ['Hauteur de coupe', '30 à 80 mm'], ['Largeur de coupe', 'Non confirmée (valeur Amazon incohérente)'], ['Bruit', '58 dB'], ['Détection', 'Caméra IA, plus de 200 types d’obstacles'], ['Mise en route', 'Annoncée en 15 minutes']],
     strengths: ['Détection d’obstacles avancée', 'Plage de hauteur de coupe très large', 'Sans fil périmétrique'],
     limits: ['Station RTK listée dans le colis par Ecovacs UK, pas par la page française', 'Largeur de coupe non confirmée', 'Assemblage requis'],
-    verdict: [{ p: 'Intéressant pour un jardin encombré (jeux, mobilier, animaux). D’après la fiche Ecovacs UK, la station de référence RTK est dans le colis, avec son câble de 10 m et ses piquets ; la page française ne détaille pas le contenu, vérifiez la fiche Amazon avant achat. Installez la station à l’écart des arbres et des murs.' }],
+    verdict: [
+      { p: 'Notre avis, sur documents : le robot à regarder pour un jardin encombré de jeux, de mobilier ou d’animaux. Ecovacs annonce plus de 200 types d’obstacles reconnus par la caméra. Sa coupe monte à 80 mm, la plus haute de la sélection.' },
+      { p: 'D’après la fiche Ecovacs UK, la station de référence RTK est dans le colis, avec son câble de 10 m et ses piquets. La page française ne détaille pas le contenu : vérifiez la fiche Amazon avant achat. Installez la station à l’écart des arbres et des murs.' },
+      { p: 'Si votre pelouse est surtout sous les arbres, regardez plutôt le [Dreame A1 Pro](/robots-tondeuses/dreame-a1-pro), qui se repère sans satellite. Si vous ne voulez installer aucune antenne, comparez avec le [Segway Navimow i205 AWD](/robots-tondeuses/segway-navimow-i205-awd).' }
+    ],
     sourceUrl: 'https://www.ecovacs.com/fr/goat-robotic-lawn-mower/goat-o600-rtk', sourceLabel: 'site Ecovacs France'
   },
   {
@@ -89,7 +110,12 @@ const raw = [
     envelope: { surface: 1000, slope: 80, edge: 40 },
     strengths: ['Capacité de pente la plus élevée de la sélection', 'Disque de bordure pour finir les contours', 'Grande autonomie'],
     limits: ['Abonnement 4G requis après les trois ans offerts, tarif non publié sur la fiche du modèle', 'Antivol limité à une alerte de l’appli (robot déplacé à plus de 50 m) et au suivi GPS ; la notice ne mentionne pas d’alarme sonore', 'Robot plus complexe, beaucoup de réglages dans l’appli'],
-    verdict: [{ p: 'Le choix des terrains difficiles.' }, { p: 'Vous hésitez avec un Navimow ? Voir [Mammotion ou Segway Navimow](/guides/mammotion-ou-segway-navimow).' }],
+    verdict: [
+      { p: 'Notre avis, sur documents : c’est le modèle à regarder quand la pente élimine les autres. La notice annonce 80 % dans la zone de tonte, contre 45 % au mieux pour le reste de notre sélection. Attention, elle s’arrête à 40 % en bordure : si votre pelouse se termine sur un talus plus raide, il faudra reculer la limite de tonte.' },
+      { p: 'Il n’y a ni fil ni antenne à poser, car la position est corrigée par le réseau mobile. Vérifiez donc la 4G au fond du jardin avant de commander. Le service est inclus trois ans, puis payant, à un tarif que la fiche Mammotion ne publie pas.' },
+      { p: 'Pour une pelouse plate de moins de 500 m², il est surdimensionné : le [Worx Landroid Plus](/robots-tondeuses/worx-landroid-plus-wr165e) suffit si vous acceptez de poser un fil.' },
+      { p: 'Vous hésitez avec un Navimow ? Voir [Mammotion ou Segway Navimow](/guides/mammotion-ou-segway-navimow).' }
+    ],
     // Notice officielle EN v1.0 (couverture et journal des révisions : 01/2026), § 3.2, 3.4, 5.4 et 9.1 ; page Mammotion du modèle ; relues le 07/12/2026.
     // https://assets.eu.ctfassets.net/n0e6ajgmrw5w/2G8eWw8DimhQHdFGvcTZEE/73310abf9eaddde9e9a44d4dc46efbde/LUBA_mini_2_AWD_1000_User_Manual_v1.0_EN_202601-2.pdf
     checkedAt: '2026-12-07',
@@ -113,7 +139,11 @@ const raw = [
     specs: [['Guidage', 'LiDAR 3D 360° OmniSense, ni fil ni RTK'], ['Surface maximale', '2 000 m² (mode efficacité, 1 000 m² par 24 h en standard)'], ['Pente maximale', '45 %'], ['Largeur de coupe', '22 cm'], ['Hauteur de coupe', '30 à 70 mm'], ['Batterie', '5 Ah, recharge 65 min'], ['Étanchéité', 'IPX6'], ['Antivol', 'Alerte sonore et notification en cas de levage'], ['Option', 'Module cellulaire vendu à part']],
     strengths: ['Ne dépend ni du GPS ni du réseau : à l’aise sous les arbres', 'Grande surface', 'Recharge rapide'],
     limits: ['Le module cellulaire est en option', 'Autonomie non publiée', 'Robot volumineux pour un petit jardin'],
-    verdict: [{ p: 'Le LiDAR contourne la principale faiblesse des robots RTK : les zones couvertes par les arbres ou entourées de murs. Le plus polyvalent de la sélection pour les grands terrains.' }],
+    verdict: [
+      { p: 'Notre avis, sur documents : le plus polyvalent de la sélection pour un grand terrain. Son LiDAR contourne la principale faiblesse des robots RTK : les zones couvertes par les arbres ou entourées de murs.' },
+      { p: 'Lisez bien la surface annoncée. Les 2 000 m² correspondent au mode efficacité ; en mode standard, Dreame donne 1 000 m² par 24 heures. L’autonomie n’est pas publiée, seulement une recharge de 65 minutes.' },
+      { p: 'Le module cellulaire est vendu à part. Au-delà de 45 % de pente, regardez le [Mammotion LUBA mini 2 AWD](/robots-tondeuses/mammotion-luba-mini-2-awd-1000). Pour moins de 500 m², ce robot est surdimensionné : le [Segway Navimow i205 AWD](/robots-tondeuses/segway-navimow-i205-awd) est plus adapté.' }
+    ],
     sourceUrl: 'https://fr.dreametech.com/products/robot-tondeuse-dreame-a1-pro', sourceLabel: 'site Dreame France'
   },
 
@@ -128,7 +158,11 @@ const raw = [
     specs: [['Alimentation', 'Hydraulique : se branche sur la buse de refoulement (38 mm, adaptateur 32 mm inclus)'], ['Débit de filtration requis', '6 à 13 m³/h'], ['Bassin', 'Jusqu’à 6,10 m de diamètre (rond), 7,32 × 3,66 m (rectangulaire)'], ['Nettoie', 'Fond et parois, jusqu’à la ligne d’eau'], ['Collecteur', '1,8 L, particules dès 0,15 mm'], ['Brosses', '2 brosses rotatives et 2 brosses PVC, 4 roues'], ['Type de piscine', 'Tubulaires Intex (sauf autostables)']],
     strengths: ['Conçu par le fabricant des piscines tubulaires Intex', 'Aucun moteur électrique dans le bassin', 'Monte aux parois'],
     limits: ['Ne convient pas aux piscines autostables (autoportantes)', 'Dépend du débit de la filtration : 6 m³/h minimum', 'Tubulaires Intex uniquement selon le fabricant'],
-    verdict: [{ p: 'Le choix logique pour une tubulaire Intex : c’est le fabricant du bassin qui annonce la compatibilité. Vérifiez le débit de votre groupe de filtration, au moins 6 m³/h. Pour une piscine autostable, Intex l’exclut.' }]
+    verdict: [
+      { p: 'Notre avis, sur documents : le choix logique pour une piscine tubulaire Intex, car c’est le fabricant du bassin qui annonce la compatibilité. Pour une piscine autostable, Intex l’exclut.' },
+      { p: 'Tout dépend de votre pompe. Le robot n’a pas de moteur : il avance avec l’eau de la filtration et demande 6 à 13 m³/h. Cherchez le débit dans la notice de votre pompe avant de commander. En dessous de 6 m³/h, ce n’est pas le bon modèle.' },
+      { p: 'Il nettoie le fond et les parois, avec un collecteur de 1,8 L à vider. Si vous préférez ne rien brancher sur la filtration, l’[Intex ZX500R](/robots-piscine/intex-zx500r) fonctionne sur batterie. Les autres cas sont dans [robot de piscine hors-sol](/guides/robot-piscine-hors-sol).' }
+    ]
   },
   {
     slug: 'intex-zx500r', category: 'piscine', brand: 'Intex', model: 'ZX500R (28624)', name: 'Intex ZX500R', asin: 'B0DVH5TQ2S',
@@ -140,7 +174,11 @@ const raw = [
     specs: [['Alimentation', 'Batterie rechargeable, 2 h d’autonomie, recharge 3 h'], ['Surface', 'Jusqu’à 176 m² par cycle, profondeur jusqu’à 2 m'], ['Nettoie', 'Fond, parois et ligne d’eau'], ['Filtration', '180 µm, panier de 3 L'], ['Trajets', '2 modes : piscines rondes et non rondes, boussole électronique'], ['Filtration du bassin', 'Utilisable avec un débit jusqu’à 11 m³/h'], ['Autres', 'IPX8, arrêt hors de l’eau, crochet de récupération inclus'], ['Type de piscine', 'Hors sol et enterrée']],
     strengths: ['Aucun câble ni branchement sur la filtration', 'Mode de trajet pour les bassins ronds', 'Nettoie aussi la ligne d’eau'],
     limits: ['Intex ne cite pas les piscines tubulaires ni autostables nommément', 'Autonomie de 2 h', 'Stock faible sur Amazon au 15/12/2026'],
-    verdict: [{ p: 'L’option sans fil d’Intex, annoncée pour toutes les piscines hors sol. La fiche ne cite pas nommément les tubulaires ni les autostables : pour un bassin souple, faites confirmer la compatibilité par le vendeur.' }]
+    verdict: [
+      { p: 'Notre avis, sur documents : l’option sans fil d’Intex, annoncée pour toutes les piscines hors sol et enterrées. Elle convient si votre pompe est trop faible pour un robot hydraulique, ou si vous voulez aussi nettoyer la ligne d’eau.' },
+      { p: 'Le point à éclaircir est la paroi. La fiche ne cite pas nommément les tubulaires ni les autostables : pour un bassin souple, faites confirmer la compatibilité par le vendeur. La profondeur maximale est de 2 m.' },
+      { p: 'Comptez 2 heures de nettoyage pour 3 heures de recharge. Le panier de 3 L et le crochet de récupération sont inclus. Pour une tubulaire Intex avec une filtration d’au moins 6 m³/h, l’[Intex ZX300](/robots-piscine/intex-zx300) reste le modèle dont la compatibilité est la plus claire.' }
+    ]
   },
   {
     slug: 'zodiac-tornax-gt3220', category: 'piscine', brand: 'Zodiac', model: 'TornaX GT 3220 (WR000189)', name: 'Zodiac TornaX GT 3220', asin: 'B089KNWSZL',
@@ -151,7 +189,11 @@ const raw = [
     specs: [['Alimentation', 'Filaire 230 V, câble 16,5 m'], ['Bassin', 'Jusqu’à 36 m², 9 × 4 m'], ['Nettoie', 'Fond et parois'], ['Cycle', '150 min'], ['Filtration', '100 µm (filtres 60 et 200 µm en option)'], ['Poids', '5,5 kg'], ['Type de piscine', 'Enterrée et hors-sol à parois rigides'], ['Appli', 'Non']],
     strengths: ['Léger, facile à sortir de l’eau', 'Filtres optionnels selon la saison', 'Compatible hors-sol rigide'],
     limits: ['Ne nettoie pas la ligne d’eau', 'Petits bassins uniquement', 'Pas de baignade pendant le cycle'],
-    verdict: [{ p: 'Une entrée en matière fiable pour les petits bassins. Le titre Amazon parle de « robot de fond », mais la fiche et le catalogue Zodiac indiquent fond et parois.' }]
+    verdict: [
+      { p: 'Notre avis, sur documents : un robot simple pour un petit bassin, enterré ou hors-sol à parois rigides. Avec 5,5 kg, c’est le plus léger de ceux dont nous avons le poids, un vrai avantage s’il faut le soulever par-dessus une paroi.' },
+      { p: 'Le titre Amazon parle de « robot de fond », mais la fiche et le catalogue Zodiac indiquent fond et parois. La ligne d’eau reste à brosser à la main. Si elle jaunit vite chez vous, ce n’est pas le bon choix.' },
+      { p: 'Respectez la limite de 9 × 4 m. Pour un bassin jusqu’à 10 × 5 m, ou pour la ligne d’eau, passez au [Zodiac CNX 20](/robots-piscine/zodiac-cnx-20). Le filtre fourni est à 100 µm ; des filtres de 60 et 200 µm existent en option.' }
+    ]
   },
   {
     slug: 'zodiac-cnx-20', category: 'piscine', brand: 'Zodiac', model: 'CNX 20', name: 'Zodiac CNX 20', asin: 'B08QMJZCPX',
@@ -162,7 +204,11 @@ const raw = [
     specs: [['Alimentation', 'Filaire, câble 15 m'], ['Bassin', 'Jusqu’à 10 × 5 m (50 m²)'], ['Nettoie', 'Fond, parois et ligne d’eau'], ['Cycles', '90 min (fond seul) ou 150 min (complet)'], ['Filtration', 'Filtre cyclonique 4 L, 100 µm'], ['Appli', 'Non']],
     strengths: ['Nettoyage complet jusqu’à la ligne d’eau', 'Grand filtre, moins de vidages', 'Deux cycles au choix'],
     limits: ['Poids du robot seul non confirmé', 'Câble à démêler de temps en temps', 'Fiche officielle non consultée'],
-    verdict: [{ p: 'Le robot filaire « tout-en-un » pour le bassin familial classique.' }]
+    verdict: [
+      { p: 'Notre avis, sur documents : le filaire à regarder pour un bassin familial jusqu’à 10 × 5 m. Il nettoie le fond, les parois et la ligne d’eau, et vous choisissez entre 90 minutes pour le fond seul et 150 minutes pour le cycle complet.' },
+      { p: 'Son filtre de 4 L est le plus grand volume publié parmi les robots de fond de la sélection. C’est utile sous des arbres, car vous le videz moins souvent. Sa finesse de 100 µm arrête aussi des particules plus petites que les 180 µm de plusieurs robots sans fil.' },
+      { p: 'Mesurez la distance entre la prise et le coin le plus éloigné : le câble fait 15 m. Il n’y a pas d’appli. Pour un petit bassin, le [Zodiac TornaX GT 3220](/robots-piscine/zodiac-tornax-gt3220) est plus léger ; pour choisir entre câble et batterie, voir [sans fil ou filaire](/guides/robot-piscine-filaire-ou-sans-fil).' }
+    ]
   },
   {
     slug: 'dolphin-nautilus-cc-pro', category: 'piscine', brand: 'Dolphin (Maytronics)', model: 'Nautilus CC Pro (99996207-EU)', name: 'Dolphin Nautilus CC Pro', asin: 'B0BP8G6T4Z',
@@ -173,7 +219,11 @@ const raw = [
     specs: [['Alimentation', 'Filaire, câble 17 m (fiche Maytronics EU)'], ['Bassin', 'Jusqu’à 15 m de long'], ['Nettoie', 'Fond, parois et ligne d’eau'], ['Cycle', '120 min'], ['Filtration', 'Kits fins et ultra-fins (microns non publiés)'], ['Poids', '7,88 kg'], ['Type de piscine', 'Enterrée selon Maytronics Europe (Amazon le présente comme hors-sol)'], ['Appli', 'Oui, Wi-Fi']],
     strengths: ['Grands bassins jusqu’à 15 m', 'Appli pour programmer et piloter', 'Marque spécialisée'],
     limits: ['Désaccord entre Amazon (hors-sol) et le fabricant (enterrée) : vérifiez votre type de bassin', 'Finesse de filtration non chiffrée', 'Filaire'],
-    verdict: [{ p: 'Pour les grandes piscines enterrées. Si votre bassin est hors-sol, interrogez le vendeur avant achat : la fiche européenne du fabricant ne le prévoit pas.' }],
+    verdict: [
+      { p: 'Notre avis, sur documents : le filaire pour une grande piscine enterrée, jusqu’à 15 m de long. Il nettoie le fond, les parois et la ligne d’eau en 120 minutes et se programme depuis l’appli.' },
+      { p: 'Ne l’achetez pas pour un hors-sol sans vérifier. Amazon le présente comme compatible, mais la fiche européenne de Maytronics ne prévoit que les piscines enterrées. En cas de doute, interrogez le vendeur avant de commander.' },
+      { p: 'Le câble fait 17 m : mesurez la distance depuis la prise avant de commander. Pour un bassin jusqu’à 10 × 5 m, le [Zodiac CNX 20](/robots-piscine/zodiac-cnx-20) couvre les mêmes zones. Pour un hors-sol, Maytronics annonce le [Dolphin Liberty 300](/robots-piscine/dolphin-liberty-300).' }
+    ],
     sourceUrl: 'https://www.maytronics.com/global/robotic-pool-cleaners/dolphin-pool-cleaners/best-performance/dolphin-nautilus-cc-pro/99996207-EU.html', sourceLabel: 'site Maytronics'
   },
   {
@@ -185,7 +235,11 @@ const raw = [
     specs: [['Alimentation', 'Batterie 126 Wh, recharge par induction (connecteur magnétique)'], ['Autonomie', '150 min'], ['Bassin', 'Jusqu’à 10 m'], ['Nettoie', 'Fond, parois et ligne d’eau'], ['Mode Éco', '3 cycles de fond par charge'], ['Filtration', 'Kits combiné et ultra-fin fournis (microns non publiés)'], ['Poids', '8,1 kg'], ['Type de piscine', 'Enterrée et hors-sol'], ['Appli', 'Non']],
     strengths: ['Aucun câble dans le bassin', 'Recharge sans contact électrique exposé', 'Compatible hors-sol'],
     limits: ['Il faut le sortir de l’eau pour le recharger', 'Pas d’appli', 'Finesse de filtration non chiffrée'],
-    verdict: [{ p: 'Le sans-fil d’une marque spécialisée, sans fioriture. Pensez au poids du robot plein d’eau au moment de le sortir.' }],
+    verdict: [
+      { p: 'Notre avis, sur documents : un sans-fil sans réglage compliqué, pour un bassin jusqu’à 10 m. Maytronics l’annonce pour les piscines enterrées et hors-sol, sans préciser le type de paroi. Pour une paroi souple, demandez une confirmation.' },
+      { p: 'Pensez à la sortie de l’eau. Il pèse 8,1 kg à vide, davantage plein d’eau, et il faut le sortir pour le recharger. La recharge se fait par induction, sans contact électrique exposé.' },
+      { p: 'L’autonomie est de 150 minutes, ou trois cycles de fond par charge en mode Éco. Il n’y a pas d’appli : si vous voulez programmer les nettoyages, regardez le [Wybot C1](/robots-piscine/wybot-c1). Si soulever le robot vous gêne, le [Beatbot AquaSense 2](/robots-piscine/beatbot-aquasense-2) remonte seul en surface.' }
+    ],
     sourceUrl: 'https://www.maytronics.com/global/dolphin-liberty-300/99998130-EU.html', sourceLabel: 'site Maytronics'
   },
   {
@@ -194,21 +248,31 @@ const raw = [
     bestFor: 'Pour une piscine jusqu’à 150 m² : sans fil, retour automatique au bord en fin de batterie, planification.',
     keySpecs: [['Bassin max', '150 m²'], ['Autonomie', '150 min'], ['Filtration', '180 µm'], ['Poids', '8,5 kg']],
     table: { nettoie: 'Fond, parois, ligne', alim: 'Batterie', duree: '150 min', bassin: '150 m²' },
-    specs: [['Alimentation', 'Batterie, recharge en 3 h'], ['Autonomie', '150 min'], ['Bassin', 'Jusqu’à 150 m²'], ['Nettoie', 'Fond, parois et ligne d’eau'], ['Filtration', '180 µm (manuel Wybot)'], ['Poids', '8,5 kg'], ['Planification', 'Tous les 2, 3 ou 7 jours'], ['Retour', 'Revient vers le bord batterie faible'], ['Appli', 'Oui']],
+    specs: [['Alimentation', 'Batterie, recharge en 3 h'], ['Autonomie', '150 min'], ['Bassin', 'Jusqu’à 150 m²'], ['Nettoie', 'Fond, parois et ligne d’eau'], ['Filtration', '180 µm (manuel Wybot)'], ['Poids', '8,5 kg'], ['Planification', 'Tous les 2, 3 ou 7 jours'], ['Retour', 'Revient vers le bord batterie faible'], ['Type de piscine', 'Non précisé pour cette référence ; Wybot annonce hors-sol et enterrée pour la version 2026'], ['Appli', 'Oui']],
     strengths: ['Retour automatique au bord', 'Planification intégrée', 'Grande surface annoncée'],
-    limits: ['Filtration moins fine (180 µm) que d’autres modèles', 'Type de piscine non précisé', 'Un modèle plus récent existe sous une autre référence'],
-    verdict: [{ p: 'Un sans-fil bien équipé pour les bassins moyens à grands. Vérifiez la référence exacte au moment de l’achat : un C1 plus récent circule sous un autre ASIN.' }]
+    limits: ['Filtration moins fine (180 µm) que d’autres modèles', 'Type de piscine non précisé pour cette référence', 'Un modèle plus récent existe sous une autre référence'],
+    verdict: [
+      { p: 'Notre avis, sur documents : un sans-fil bien équipé pour un bassin moyen à grand, jusqu’à 150 m². Son intérêt est la régularité : il se programme tous les 2, 3 ou 7 jours et revient vers le bord quand la batterie faiblit.' },
+      { p: 'Vérifiez la référence exacte au moment de l’achat. Wybot vend aussi une version 2026 du C1, sous une autre référence, annoncée pour les piscines hors-sol et enterrées. Nous n’avons pas trouvé cette précision pour le modèle de cette fiche.' },
+      { p: 'Sa filtration de 180 µm retient les feuilles et le sable, moins bien la poussière fine. Pour cela, l’[Aiper Scuba S1](/robots-piscine/aiper-scuba-s1) ajoute un filtre de 3 µm. Comptez 8,5 kg à sortir de l’eau et 3 heures de recharge.' }
+    ]
   },
   {
     slug: 'aiper-scuba-s1', category: 'piscine', brand: 'Aiper', model: 'Scuba S1 (2026)', name: 'Aiper Scuba S1', asin: 'B0CPSQBFNG',
     type: 'Sans fil, fond + parois + ligne d’eau',
     bestFor: 'Pour un nettoyage complet sans fil, avec filtration ultra-fine et un mode Éco qui prolonge l’autonomie.',
-    keySpecs: [['Autonomie', '180 min (270 en Éco)'], ['Filtration', '180 µm + 3 µm'], ['Filtre', '3,5 L'], ['Poids', '7,5 kg']],
-    table: { nettoie: 'Fond, parois, ligne', alim: 'Batterie', duree: '180 min (Éco 270)', bassin: null },
-    specs: [['Alimentation', 'Batterie 112 Wh'], ['Autonomie', 'Jusqu’à 180 min (Auto/Fond/Parois), 240 à 270 min en Éco'], ['Nettoie', 'Fond, parois et ligne d’eau'], ['Filtration', '180 µm + filtre ultra-fin 3 µm'], ['Panier', '3,5 L'], ['Poids', '7,5 kg'], ['Appli', 'Oui'], ['Taille de bassin', 'Non confirmée par une source primaire']],
+    keySpecs: [['Autonomie', '180 min (270 en Éco)'], ['Filtration', '180 µm + 3 µm'], ['Bassin max', '150 m², 15 m de long'], ['Poids', '7,5 kg']],
+    table: { nettoie: 'Fond, parois, ligne', alim: 'Batterie', duree: '180 min (Éco 270)', bassin: '150 m², 15 m de long' },
+    specs: [['Alimentation', 'Batterie 112 Wh (fiche Amazon), recharge 3 à 4 h'], ['Autonomie', 'Jusqu’à 180 min (Auto/Fond/Parois), 240 à 270 min en Éco (fiche Amazon)'], ['Nettoie', 'Fond, parois et ligne d’eau'], ['Filtration', '180 µm + filtre ultra-fin 3 µm'], ['Panier', '3,5 L'], ['Poids', '7,5 kg (fiche Amazon)'], ['Appli', 'Oui'], ['Bassin', 'Jusqu’à 150 m² et 15 m de long'], ['Type de piscine', 'Enterrée, type « idéal » selon Aiper'], ['Revêtements', 'Béton, fibre de verre, vinyle, carrelage']],
     strengths: ['Filtration ultra-fine', 'Autonomie étendue en mode Éco', 'Léger pour un sans-fil'],
-    limits: ['Taille de bassin maximale non confirmée', 'Plusieurs millésimes et couleurs sous des ASIN différents', 'Page fabricant indisponible'],
-    verdict: [{ p: 'Un sans-fil complet et léger. Assurez-vous d’acheter le millésime 2026 indiqué sur la page.' }]
+    limits: ['Conçu d’abord pour les piscines enterrées', 'Plusieurs millésimes et couleurs sous des références différentes', 'La page française d’Aiper décrit la version 2025, pas le millésime 2026'],
+    verdict: [
+      { p: 'Notre avis, sur documents : le sans-fil à regarder si votre problème est la poussière fine. Il ajoute un filtre de 3 µm à son panier de 180 µm. C’est aussi le plus léger des sans-fil dont nous avons le poids, avec 7,5 kg.' },
+      { p: 'Aiper annonce des bassins jusqu’à 150 m² et 15 m de long, et cite la piscine enterrée comme usage idéal. Pour un hors-sol, demandez une confirmation au vendeur. Un filtre très fin se bouche plus vite : prévoyez de le rincer souvent.' },
+      { p: 'Contrôlez le millésime : la page française d’Aiper décrit la version 2025, alors que cette fiche porte sur la version 2026. Pour un hors-sol annoncé clairement par le fabricant, voir le [Dolphin Liberty 300](/robots-piscine/dolphin-liberty-300).' }
+    ],
+    checkedAt: '2026-12-21',
+    sourceUrl: 'https://aiper.com/fr/aiper-scuba-series/aiper-scuba-s1', sourceLabel: 'site Aiper'
   },
   {
     slug: 'beatbot-aquasense-2', category: 'piscine', brand: 'Beatbot', model: 'AquaSense 2', name: 'Beatbot AquaSense 2', asin: 'B0DNMCFQ7K',
@@ -219,7 +283,11 @@ const raw = [
     specs: [['Alimentation', 'Batterie 10 000 mAh, recharge sans fil 3,5 à 4 h'], ['Autonomie', '240 min (fond seul) ; 150 min annoncées en mode complet'], ['Bassin', 'Jusqu’à 300 m²'], ['Nettoie', 'Fond, parois et ligne d’eau'], ['Sortie de l’eau', 'Remontée automatique SmartDrain, rappel depuis l’appli'], ['Filtration', '150 µm (fiche Beatbot US)'], ['Panier', '2 L'], ['Poids', '10,47 kg']],
     strengths: ['Remonte seul : plus besoin de crochet pour le sortir', 'Très grande surface', 'Recharge sans fil'],
     limits: ['Le plus lourd de la sélection', 'Panier de 2 L, plus petit que d’autres', 'Type de piscine non précisé'],
-    verdict: [{ p: 'Le confort d’usage avant tout : la remontée automatique règle le principal défaut des robots sans fil, les sortir de l’eau.' }],
+    verdict: [
+      { p: 'Notre avis, sur documents : le confort d’usage avant tout. Il remonte seul en surface à la fin du cycle, ce qui règle le principal défaut des robots sans fil : aller les chercher au fond. Il est annoncé jusqu’à 300 m².' },
+      { p: 'Il faut tout de même le sortir de l’eau pour vider le panier et le recharger, et c’est le plus lourd de la sélection : 10,47 kg. Son panier de 2 L est petit pour un bassin sous les arbres.' },
+      { p: 'Ne retenez pas les 240 minutes d’autonomie : elles valent pour le fond seul, contre 150 minutes en mode complet. Beatbot ne précise pas le type de piscine. Pour un bassin de moins de 10 m, le [Dolphin Liberty 300](/robots-piscine/dolphin-liberty-300) est plus léger et annoncé pour l’enterré et le hors-sol.' }
+    ],
     sourceUrl: 'https://fr.beatbot.com/products/aquasense-2', sourceLabel: 'site Beatbot France'
   },
   {
@@ -228,10 +296,16 @@ const raw = [
     bestFor: 'En complément d’un robot de fond : il ramasse feuilles et insectes à la surface, rechargé par le soleil.',
     keySpecs: [['Nettoie', 'Surface'], ['Recharge', 'Solaire + secteur'], ['Filtration', '150 µm'], ['Chlore', 'Compartiment 3"']],
     table: { nettoie: 'Surface', alim: 'Solaire + batterie', duree: 'Continu au soleil', bassin: null },
-    specs: [['Alimentation', 'Batterie, recharge solaire et secteur'], ['Autonomie', 'En continu au soleil ; jusqu’à 35 h annoncées avec recharge secteur'], ['Nettoie', 'Surface uniquement'], ['Filtration', '150 µm'], ['Diffuseur', 'Compartiment pour pastilles de chlore 3 pouces'], ['Appli', 'Oui']],
+    specs: [['Alimentation', 'Batterie, recharge solaire et secteur'], ['Autonomie', 'En continu au soleil ; jusqu’à 35 h annoncées avec recharge secteur'], ['Nettoie', 'Surface uniquement'], ['Recharge secteur', '4 à 6 h'], ['Filtration', '150 µm'], ['Panier', '4 L'], ['Diffuseur', 'Compartiment pour pastilles de chlore 3 pouces'], ['Appli', 'Oui']],
     strengths: ['Capte les débris avant qu’ils ne coulent', 'Fonctionne en continu au soleil', 'Peu d’entretien'],
     limits: ['Ne nettoie ni le fond ni les parois', 'Compatibilité hors-sol non confirmée sur la fiche française', 'Poids non communiqué'],
-    verdict: [{ p: 'Pas un robot de fond, mais un excellent complément sous les arbres : moins de feuilles au fond, moins de travail pour le robot principal.' }]
+    verdict: [
+      { p: 'Notre avis, sur documents : pas un robot de fond, mais un bon complément sous les arbres. Il ramasse feuilles et insectes avant qu’ils ne coulent, ce qui laisse moins de travail au robot principal. Seul, il ne suffit pas.' },
+      { p: 'Son panier de 4 L se vide par le dessus. Il se recharge au soleil, et Aiper annonce jusqu’à 35 heures après une recharge sur secteur. Si votre bassin est à l’ombre une bonne partie de la journée, prévoyez cette recharge de 4 à 6 heures.' },
+      { p: 'La compatibilité hors-sol n’est pas confirmée sur la fiche française. Pour le fond et les parois, associez-le à un robot de notre [sélection piscine](/robots-piscine), par exemple le [Zodiac CNX 20](/robots-piscine/zodiac-cnx-20) pour un bassin familial.' }
+    ],
+    checkedAt: '2026-12-21',
+    sourceUrl: 'https://aiper.com/fr/aiper-surfer-s2', sourceLabel: 'site Aiper'
   }
 ]
 
@@ -241,3 +315,5 @@ export const productBySlug = slug => products.find(p => p.slug === slug)
 export const productsByCategory = key => products.filter(p => p.category === key)
 // Marques dont un lien partenaire (hors Amazon) est réellement renseigné : pilote les mentions d’affiliation.
 export const partnerNames = [...new Set(products.filter(p => p.partner?.url).map(p => p.partner.name))]
+// Article devant un nom de modèle : « l’Intex ZX300 », « le Zodiac CNX 20 ».
+export const withArticle = name => /^[aeiouy]/i.test(name) ? `l’${name}` : `le ${name}`
