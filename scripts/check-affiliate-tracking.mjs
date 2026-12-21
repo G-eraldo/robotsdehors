@@ -48,7 +48,8 @@ async function newPage(browser, base) {
 
 const events = page => page.evaluate(() => (window.dataLayer || []).map(a => Array.from(a)).filter(a => a[0] === 'event' && a[1] === 'affiliate_click').map(a => a[2]))
 
-const product = process.env.CHECK_PRODUCT || '/robots-tondeuses/worx-landroid-plus-wr165e'
+const product = process.env.CHECK_PRODUCT || '/robots-piscine/zodiac-cnx-20' // fiche dont la source est Amazon : le lien « source » est aussi mesuré
+const rubric = `/${product.split('/')[1]}/`
 // En CI : Chrome déjà installé sur le runner (PLAYWRIGHT_CHANNEL=chrome), sans téléchargement ni apt.
 const browser = await chromium.launch(process.env.PLAYWRIGHT_CHANNEL ? { channel: process.env.PLAYWRIGHT_CHANNEL } : {})
 const servers = []
@@ -206,7 +207,7 @@ try {
   await s.page.goto(on.base + product, { waitUntil: 'networkidle' })
   await s.page.getByRole('button', { name: 'Accepter' }).click()
   // Lien de navigation client (carte, encadré) : les liens insérés dans un paragraphe de texte (ContentBlocks) rechargent la page.
-  const other = await s.page.locator('main a[href^="/robots-tondeuses/"]:not([rel~="sponsored"]):not(p a)').evaluateAll(l => l.map(a => a.getAttribute('href')).find(h => h !== location.pathname))
+  const other = await s.page.locator(`main a[href^="${rubric}"]:not([rel~="sponsored"]):not(p a)`).evaluateAll(l => l.map(a => a.getAttribute('href')).find(h => h !== location.pathname))
   const n8 = await s.page.evaluate(() => (window.dataLayer || []).filter(a => a[1] === 'page_view').length)
   await s.page.locator(`main a[href="${other}"]`).first().click()
   await s.page.waitForFunction(n => (window.dataLayer || []).filter(a => a[1] === 'page_view').length > n, n8)
@@ -388,7 +389,7 @@ try {
     assert.ok(!/jean|dupont|0612/i.test(JSON.stringify(await dl16())), 'rien de personnel transmis (page vue, config, clic)')
     // Navigation Nuxt ensuite : référent = page précédente assainie (chemin éditorial conservé).
     const n16 = pv16.length
-    await s.page.locator('main a[href^="/robots-tondeuses/"]:not([rel~="sponsored"]):not(p a)').first().click()
+    await s.page.locator(`main a[href^="${rubric}"]:not([rel~="sponsored"]):not(p a)`).first().click()
     await s.page.waitForFunction(n => dataLayer.filter(a => a[1] === 'page_view').length > n, n16)
     const after16 = (await dl16()).filter(a => a[1] === 'page_view').map(a => a[2]).at(-1)
     assert.equal(after16.page_referrer, on.base + product, 'navigation Nuxt : référent assaini conservé')
@@ -445,7 +446,7 @@ try {
     await gtagReady()
     await waitPageViews(1)
     // Navigation Nuxt vers une autre fiche, puis vers une 404 au slug personnel.
-    const other = await p.locator('main a[href^="/robots-tondeuses/"]:not([rel~="sponsored"]):not(p a)').evaluateAll(l => l.map(a => a.getAttribute('href')).find(h => h !== location.pathname))
+    const other = await p.locator(`main a[href^="${rubric}"]:not([rel~="sponsored"]):not(p a)`).evaluateAll(l => l.map(a => a.getAttribute('href')).find(h => h !== location.pathname))
     await p.locator(`main a[href="${other}"]`).first().click()
     await waitPageViews(2)
     await p.evaluate(x => document.querySelector('#__nuxt').__vue_app__.config.globalProperties.$router.push(x), leak)

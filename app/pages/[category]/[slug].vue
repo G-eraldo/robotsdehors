@@ -1,6 +1,6 @@
 <script setup>
 import { site, categoryBySlug } from '#shared/data/site.js'
-import { productBySlug, productsByCategory } from '#shared/data/products.js'
+import { productBySlug, productsByCategory, withArticle } from '#shared/data/products.js'
 import { guideBySlug, productFaq } from '#shared/data/guides.js'
 import { amazonUrl } from '~/composables/usePageSeo.js'
 
@@ -25,7 +25,7 @@ const partner = product.partner?.url ? product.partner : null // lien partenaire
 const faq = productFaq(product)
 usePageSeo({
   title: product.seoTitle || `${product.name} : fiche technique`,
-  description: `${product.name} (${product.type}) : ${product.bestFor}`.slice(0, 158),
+  description: product.seoDescription || `${product.name} : ${product.bestFor.charAt(0).toLowerCase()}${product.bestFor.slice(1)}`,
   path,
   breadcrumbs: [[cat.label, `/${cat.slug}`], [product.name, path]],
   jsonLd: [{ '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }]
@@ -37,7 +37,8 @@ usePageSeo({
     <Crumbs :items="[{ label: cat.label, to: `/${cat.slug}` }, { label: product.name }]" />
 
     <section class="mt-6 grid items-center gap-8 md:grid-cols-[1.05fr_1fr] md:gap-12">
-      <figure class="overflow-hidden rounded-[2rem] bg-surface shadow-card">
+      <!-- Sur mobile, la réponse passe avant l’illustration. -->
+      <figure class="order-last overflow-hidden md:order-none rounded-[2rem] bg-surface shadow-card">
         <div class="aspect-[4/3]">
           <img v-if="product.image" :src="product.image.src" :alt="product.image.alt" width="1200" height="805" class="h-full w-full object-cover">
           <ProductArt v-else :kind="product.category" :tint="cat.tint" :color="cat.color" />
@@ -72,7 +73,7 @@ usePageSeo({
 
     <div class="mt-16 grid gap-12 lg:grid-cols-[minmax(0,1fr)_20rem]">
       <article class="min-w-0">
-        <h2 class="text-[1.6rem] font-semibold tracking-[-0.02em]">Que vaut le {{ product.name }} ?</h2>
+        <h2 class="text-[1.6rem] font-semibold tracking-[-0.02em]">Que vaut {{ withArticle(product.name) }} ?</h2>
         <ContentBlocks class="mt-4" :blocks="product.verdict" />
 
         <div class="mt-10 grid gap-4 sm:grid-cols-2">

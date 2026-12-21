@@ -16,9 +16,9 @@ export const site = {
     phoneHref: '+33767265366'
   },
   host: {
-    name: 'IONOS SARL',
-    address: '7 place de la Gare, BP 70109, 57200 Sarreguemines Cedex, France',
-    phone: '0805 54 21 80'
+    name: 'Vercel Inc.',
+    address: '440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis',
+    url: 'https://vercel.com'
   }
 }
 

@@ -49,7 +49,7 @@ usePageSeo({
       <AffiliateDisclosure class="mb-8 max-w-3xl" />
       <section v-if="picks.length" aria-labelledby="en-bref">
         <h2 id="en-bref" class="text-[clamp(1.4rem,2.6vw,1.8rem)] font-semibold tracking-[-0.025em]">En bref : notre choix selon votre cas</h2>
-        <p class="mt-1.5 text-sm text-muted">Choix fondés sur les caractéristiques publiées par les fabricants, pas sur un essai.</p>
+        <p class="mt-1.5 text-sm text-muted">Choix fondés sur les caractéristiques publiées par les fabricants ou, à défaut, sur la fiche Amazon, pas sur un essai.</p>
         <div class="mt-5 grid gap-4 sm:grid-cols-2" :class="picks.length > 3 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'">
           <div v-for="p in picks" :key="p.slug" class="flex flex-col rounded-[var(--radius-card)] bg-surface p-5 shadow-card">
             <p class="text-xs font-semibold uppercase tracking-[0.08em]" :style="{ color: cat.color }">{{ p.label }}</p>
@@ -90,7 +90,7 @@ usePageSeo({
             <tbody>
               <tr v-for="p in products" :key="p.slug" class="[&:last-child>*]:border-0">
                 <th scope="row" class="border-b border-line px-4 py-3 font-medium">
-                  {{ p.name }}
+                  <NuxtLink :to="`/${cat.slug}/${p.slug}`" class="underline underline-offset-2 hover:text-accent-ink">{{ p.name }}</NuxtLink>
                 </th>
                 <td v-for="col in hub.compare" :key="col.label" class="border-b border-line px-4 py-3 text-ink/80">{{ p.table[col.key] ?? '—' }}</td>
                 <td class="border-b border-line px-4 py-2.5 text-right"><span class="inline-flex items-center gap-2 whitespace-nowrap"><AmazonButton :asin="p.asin" size="sm" label="Voir le prix" /><span v-if="affiliateLinks" class="text-xs text-muted">Lien partenaire</span></span></td>
@@ -98,7 +98,7 @@ usePageSeo({
             </tbody>
           </table>
         </div>
-        <p class="mt-3 text-xs text-muted">« — » : donnée non publiée par le fabricant. Les valeurs viennent des fiches officielles citées sur chaque page produit.</p>
+        <p class="mt-3 text-xs text-muted">« — » : donnée non publiée. Chaque page produit cite sa source : le fabricant ou, à défaut, la fiche Amazon.</p>
       </section>
 
       <section id="choisir" class="mt-20 grid scroll-mt-24 gap-12 lg:grid-cols-[minmax(0,1fr)_18rem]">

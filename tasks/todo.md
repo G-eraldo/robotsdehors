@@ -24,3 +24,11 @@
 - [x] Lot 1, remise au propre (19/12) : Nuxt 4.7.1, Vue 3.5.47, audit sans faille (remplace la PR 1), au moins 3 liens reçus par fiche.
 - [x] Lot 2, janvier-février (rédigé le 19/12/2026) : étoffer les guides piscine `quel-robot-piscine-choisir` et `robot-piscine-filaire-ou-sans-fil` (« robot piscine sans fil », Google 14 800).
 - [ ] Lot 3, avant mars : guide par surface (1 000 / 2 000 m²), Husqvarna (Google 22 200) si un modèle est disponible et sourcé.
+
+## Audit SEO (21/12/2026, branche `fix/audit-seo-decembre`)
+- [x] 17 fiches liées depuis l’accueil et les tableaux ; titres, H1 et descriptions revus ; avis étoffés ; accords « l’Intex ».
+- [x] Sources fabricant pour Worx, Gardena (notice : 10 % de pente le long du fil), Scuba S1 et EcoSurfer S2.
+- [x] Hébergeur Vercel dans les mentions légales, chiffres « À propos » calculés, mobile (réponse avant l’illustration, boutons de 44 px, bandeau réduit).
+- [ ] Source fabricant pour les deux Zodiac (site injoignable le 21/12) et le Wybot C1 (la page officielle décrit la version 2026).
+- [ ] Téléphone de Vercel à confirmer pour les mentions légales ; photos officielles à demander aux marques.
+- [ ] Après mise en ligne : demander l’indexation dans Search Console (accueil, Mammotion, Navimow, Dreame, Intex ZX300, Liberty 300).

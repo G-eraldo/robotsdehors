@@ -28,7 +28,7 @@ usePageSeo({
             Le jardin et la piscine,<br><span class="text-white/60">sans y passer le week-end.</span>
           </h1>
           <p class="mt-6 max-w-2xl text-lg leading-relaxed text-white/75 sm:text-xl">
-            Robot tondeuse ou robot de piscine : on part de votre terrain et de votre bassin pour trouver le bon guidage, la bonne autonomie, le bon format. Données fabricants vérifiées, limites comprises.
+            Robot tondeuse ou robot de piscine : on part de votre terrain et de votre bassin pour trouver le bon guidage, la bonne autonomie, le bon format. Données sourcées et datées, limites comprises.
           </p>
           <div class="mt-8 flex flex-wrap gap-3">
             <NuxtLink v-for="c in categories" :key="c.slug" :to="`/${c.slug}`" class="press rounded-full bg-white px-5 py-3 text-sm font-semibold text-ink">{{ c.label }}</NuxtLink>
@@ -76,9 +76,23 @@ usePageSeo({
     </section>
 
     <section class="mx-auto mt-24 max-w-6xl px-5 sm:px-8">
+      <h2 class="text-[clamp(1.7rem,3.4vw,2.5rem)] font-semibold tracking-[-0.03em]">Toutes les fiches, modèle par modèle</h2>
+      <div class="mt-8 grid gap-8 md:grid-cols-2">
+        <div v-for="c in categories" :key="c.slug">
+          <h3 class="font-semibold">{{ c.label }}</h3>
+          <ul class="mt-3">
+            <li v-for="p in productsByCategory(c.key)" :key="p.slug">
+              <NuxtLink :to="`/${c.slug}/${p.slug}`" class="block py-2.5 underline underline-offset-2 hover:text-accent-ink">{{ p.name }}</NuxtLink>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto mt-24 max-w-6xl px-5 sm:px-8">
       <div class="grid gap-6 border-t border-line pt-10 md:grid-cols-3">
         <div>
-          <p class="font-semibold">Données du fabricant</p>
+          <p class="font-semibold">Données sourcées</p>
           <p class="mt-2 text-sm leading-relaxed text-muted">Surface, pente, autonomie, filtration : chaque valeur renvoie à sa source et à sa date de vérification. Les écarts entre sources sont signalés.</p>
         </div>
         <div>
