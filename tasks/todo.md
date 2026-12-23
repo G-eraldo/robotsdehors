@@ -10,7 +10,7 @@
 ## Pour mettre en ligne (à faire par l’éditeur)
 - [x] Domaine `lerobotideal.fr` acheté (28/11/2026).
 - [ ] Identifiant de suivi Amazon dédié (ex. `lerobotideal-21`), site ajouté au compte Partenaires.
-- [ ] Dépôt GitHub + Dokploy (voir README), `NUXT_PUBLIC_SITE_LIVE=true`, Search Console.
+- [x] Dépôt GitHub, mise en ligne, `NUXT_PUBLIC_SITE_LIVE=true`, Search Console (accueil indexé, vérifié le 23/12/2026).
 
 ## Avant le printemps (saison mars–juin)
 - [x] Guides robot tondeuse et pente (07/12), hivernage du robot tondeuse (15/12).
