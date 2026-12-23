@@ -126,7 +126,6 @@ const raw = [
     // ID 3788363, décrit par Impact comme « Lifestyle Image of LUBA 3 AWD » : ce n’est pas la variante 1000, ne pas l’y attribuer :
     // photo d’ambiance, légende et alt nomment le modèle montré.
     // Original JPEG 2528×1696 (749 557 octets) redimensionné en WebP 1200×805.
-    image: { src: '/images/mammotion-robot-tondeuse-illustration.webp', alt: 'Robot tondeuse Mammotion LUBA 3 AWD sur une pelouse devant une maison contemporaine', caption: 'Photo d’illustration : Mammotion LUBA 3 AWD', credit: 'Mammotion' },
     guidanceNote: 'Mammotion annonce que ce positionnement n’est pas affecté par les zones couvertes, comme les arbres ou les auvents ; Le Robot Idéal ne l’a pas testé. La notice demande une station de charge dégagée : ni arbre ni bâtiment à moins de 1,5 m à gauche, à droite et devant elle. L’association à l’application se fait par la carte SIM 4G intégrée ou par Wi-Fi.',
     sourceUrl: 'https://eu.mammotion.com/products/luba-mini-2-awd-1000-robot-lawn-mower', sourceLabel: 'site Mammotion Europe'
   },
@@ -188,10 +187,10 @@ const raw = [
     table: { nettoie: 'Fond, parois', alim: 'Filaire', duree: '150 min (câble 16,5 m)', bassin: '9 × 4 m' },
     specs: [['Alimentation', 'Filaire 230 V, câble 16,5 m'], ['Bassin', 'Jusqu’à 36 m², 9 × 4 m'], ['Nettoie', 'Fond et parois'], ['Cycle', '150 min'], ['Filtration', '100 µm (filtres 60 et 200 µm en option)'], ['Poids', '5,5 kg'], ['Type de piscine', 'Enterrée et hors-sol à parois rigides'], ['Appli', 'Non']],
     strengths: ['Léger, facile à sortir de l’eau', 'Filtres optionnels selon la saison', 'Compatible hors-sol rigide'],
-    limits: ['Ne nettoie pas la ligne d’eau', 'Petits bassins uniquement', 'Pas de baignade pendant le cycle'],
+    limits: ['Ne nettoie pas la ligne d’eau', 'Petits bassins uniquement', 'Pas de baignade pendant le cycle', 'Fiche officielle Zodiac non consultée'],
     verdict: [
       { p: 'Notre avis, sur documents : un robot simple pour un petit bassin, enterré ou hors-sol à parois rigides. Avec 5,5 kg, c’est le plus léger de ceux dont nous avons le poids, un vrai avantage s’il faut le soulever par-dessus une paroi.' },
-      { p: 'Le titre Amazon parle de « robot de fond », mais la fiche et le catalogue Zodiac indiquent fond et parois. La ligne d’eau reste à brosser à la main. Si elle jaunit vite chez vous, ce n’est pas le bon choix.' },
+      { p: 'Le titre Amazon parle de « robot de fond », mais la fiche Amazon indique fond et parois (page Zodiac non consultée). La ligne d’eau reste à brosser à la main. Si elle jaunit vite chez vous, ce n’est pas le bon choix.' },
       { p: 'Respectez la limite de 9 × 4 m. Pour un bassin jusqu’à 10 × 5 m, ou pour la ligne d’eau, passez au [Zodiac CNX 20](/robots-piscine/zodiac-cnx-20). Le filtre fourni est à 100 µm ; des filtres de 60 et 200 µm existent en option.' }
     ]
   },
@@ -245,31 +244,33 @@ const raw = [
   {
     slug: 'wybot-c1', category: 'piscine', brand: 'Wybot', model: 'C1 (OS7010C)', name: 'Wybot C1', asin: 'B0CR44HK52',
     type: 'Sans fil, fond + parois + ligne d’eau',
-    bestFor: 'Pour une piscine jusqu’à 150 m² : sans fil, retour automatique au bord en fin de batterie, planification.',
-    keySpecs: [['Bassin max', '150 m²'], ['Autonomie', '150 min'], ['Filtration', '180 µm'], ['Poids', '8,5 kg']],
-    table: { nettoie: 'Fond, parois, ligne', alim: 'Batterie', duree: '150 min', bassin: '150 m²' },
-    specs: [['Alimentation', 'Batterie, recharge en 3 h'], ['Autonomie', '150 min'], ['Bassin', 'Jusqu’à 150 m²'], ['Nettoie', 'Fond, parois et ligne d’eau'], ['Filtration', '180 µm (manuel Wybot)'], ['Poids', '8,5 kg'], ['Planification', 'Tous les 2, 3 ou 7 jours'], ['Retour', 'Revient vers le bord batterie faible'], ['Type de piscine', 'Non précisé pour cette référence ; Wybot annonce hors-sol et enterrée pour la version 2026'], ['Appli', 'Oui']],
+    bestFor: 'Pour une piscine de 120 à 150 m² : sans fil, retour automatique au bord en fin de batterie, planification.',
+    keySpecs: [['Bassin max', '120 à 150 m²'], ['Autonomie', '120 à 150 min'], ['Filtration', '180 µm'], ['Poids', '8 kg']],
+    table: { nettoie: 'Fond, parois, ligne', alim: 'Batterie', duree: '120 à 150 min', bassin: '120 à 150 m²' },
+    specs: [['Alimentation', 'Batterie, recharge en 3 h'], ['Autonomie', '120 à 150 min'], ['Bassin', '120 à 150 m²'], ['Nettoie', 'Fond, parois et ligne d’eau'], ['Filtration', '180 µm (manuel Wybot)'], ['Poids', '8 kg'], ['Planification', 'Cycles de 30 à 120 minutes'], ['Retour', 'Revient vers le bord batterie faible'], ['Type de piscine', 'Wybot ne précise pas le type de bassin pour la référence OS7010C. Sa fiche FR de septembre 2025 parle de piscines hors sol ou semi-enterrées, sans citer la référence'], ['Appli', 'Oui']],
     strengths: ['Retour automatique au bord', 'Planification intégrée', 'Grande surface annoncée'],
     limits: ['Filtration moins fine (180 µm) que d’autres modèles', 'Type de piscine non précisé pour cette référence', 'Un modèle plus récent existe sous une autre référence'],
     verdict: [
-      { p: 'Notre avis, sur documents : un sans-fil bien équipé pour un bassin moyen à grand, jusqu’à 150 m². Son intérêt est la régularité : il se programme tous les 2, 3 ou 7 jours et revient vers le bord quand la batterie faiblit.' },
-      { p: 'Vérifiez la référence exacte au moment de l’achat. Wybot vend aussi une version 2026 du C1, sous une autre référence, annoncée pour les piscines hors-sol et enterrées. Nous n’avons pas trouvé cette précision pour le modèle de cette fiche.' },
-      { p: 'Sa filtration de 180 µm retient les feuilles et le sable, moins bien la poussière fine. Pour cela, l’[Aiper Scuba S1](/robots-piscine/aiper-scuba-s1) ajoute un filtre de 3 µm. Comptez 8,5 kg à sortir de l’eau et 3 heures de recharge.' }
-    ]
+      { p: 'Notre avis, sur documents : un sans-fil bien équipé pour un bassin de 120 à 150 m². Il propose des cycles de 30 à 120 minutes et revient vers le bord quand la batterie faiblit.' },
+      { p: 'Vérifiez la référence exacte au moment de l’achat. Wybot ne précise pas le type de bassin pour la référence OS7010C. Sa fiche FR de septembre 2025 parle de piscines hors sol ou semi-enterrées, sans citer la référence.' },
+      { p: 'Sa filtration de 180 µm retient les feuilles et le sable, moins bien la poussière fine. Pour cela, l’[Aiper Scuba S1](/robots-piscine/aiper-scuba-s1) ajoute un filtre de 3 µm. Comptez 8 kg à sortir de l’eau et 3 heures de recharge.' }
+    ],
+    checkedAt: '2026-12-23',
+    sourceUrl: 'https://piscine-center.net/pdf/telechargement/73333/notice-wybot-c1-compressed.pdf', sourceLabel: 'notice Wybot C1 (OS7010C), tableau « DEVICE SPECIFICATION », p. 14'
   },
   {
-    slug: 'aiper-scuba-s1', category: 'piscine', brand: 'Aiper', model: 'Scuba S1 (2026)', name: 'Aiper Scuba S1', asin: 'B0CPSQBFNG',
+    slug: 'aiper-scuba-s1', category: 'piscine', brand: 'Aiper', model: 'Scuba S1', name: 'Aiper Scuba S1', asin: 'B0CPSQBFNG',
     type: 'Sans fil, fond + parois + ligne d’eau',
     bestFor: 'Pour un nettoyage complet sans fil, avec filtration ultra-fine et un mode Éco qui prolonge l’autonomie.',
-    keySpecs: [['Autonomie', '180 min (270 en Éco)'], ['Filtration', '180 µm + 3 µm'], ['Bassin max', '150 m², 15 m de long'], ['Poids', '7,5 kg']],
-    table: { nettoie: 'Fond, parois, ligne', alim: 'Batterie', duree: '180 min (Éco 270)', bassin: '150 m², 15 m de long' },
+    keySpecs: [['Autonomie', '180 min'], ['Filtration', '180 µm + 3 µm'], ['Bassin max', '150 m², 15 m de long'], ['Poids', '7,5 kg (fiche Amazon)']],
+    table: { nettoie: 'Fond, parois, ligne', alim: 'Batterie', duree: '180 min', bassin: '150 m², 15 m de long' },
     specs: [['Alimentation', 'Batterie 112 Wh (fiche Amazon), recharge 3 à 4 h'], ['Autonomie', 'Jusqu’à 180 min (Auto/Fond/Parois), 240 à 270 min en Éco (fiche Amazon)'], ['Nettoie', 'Fond, parois et ligne d’eau'], ['Filtration', '180 µm + filtre ultra-fin 3 µm'], ['Panier', '3,5 L'], ['Poids', '7,5 kg (fiche Amazon)'], ['Appli', 'Oui'], ['Bassin', 'Jusqu’à 150 m² et 15 m de long'], ['Type de piscine', 'Enterrée, type « idéal » selon Aiper'], ['Revêtements', 'Béton, fibre de verre, vinyle, carrelage']],
     strengths: ['Filtration ultra-fine', 'Autonomie étendue en mode Éco', 'Léger pour un sans-fil'],
-    limits: ['Conçu d’abord pour les piscines enterrées', 'Plusieurs millésimes et couleurs sous des références différentes', 'La page française d’Aiper décrit la version 2025, pas le millésime 2026'],
+    limits: ['Conçu d’abord pour les piscines enterrées', 'Plusieurs millésimes et couleurs sous des références différentes', 'La page française d’Aiper décrit le Scuba S1 (2025). Nous n’avons trouvé aucune page Aiper pour un millésime 2026. Le poids, la batterie et l’autonomie en mode Éco viennent de la fiche Amazon'],
     verdict: [
       { p: 'Notre avis, sur documents : le sans-fil à regarder si votre problème est la poussière fine. Il ajoute un filtre de 3 µm à son panier de 180 µm. C’est aussi le plus léger des sans-fil dont nous avons le poids, avec 7,5 kg.' },
       { p: 'Aiper annonce des bassins jusqu’à 150 m² et 15 m de long, et cite la piscine enterrée comme usage idéal. Pour un hors-sol, demandez une confirmation au vendeur. Un filtre très fin se bouche plus vite : prévoyez de le rincer souvent.' },
-      { p: 'Contrôlez le millésime : la page française d’Aiper décrit la version 2025, alors que cette fiche porte sur la version 2026. Pour un hors-sol annoncé clairement par le fabricant, voir le [Dolphin Liberty 300](/robots-piscine/dolphin-liberty-300).' }
+      { p: 'La page française d’Aiper décrit le Scuba S1 (2025). Nous n’avons trouvé aucune page Aiper pour un millésime 2026. Le poids, la batterie et l’autonomie en mode Éco viennent de la fiche Amazon. Pour un hors-sol annoncé clairement par le fabricant, voir le [Dolphin Liberty 300](/robots-piscine/dolphin-liberty-300).' }
     ],
     checkedAt: '2026-12-21',
     sourceUrl: 'https://aiper.com/fr/aiper-scuba-series/aiper-scuba-s1', sourceLabel: 'site Aiper'

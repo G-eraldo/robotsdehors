@@ -629,6 +629,7 @@ export const guides = [
       { label: 'Aiper — fiche du Scuba S1 (consultée le 21 décembre 2026)', url: 'https://aiper.com/fr/aiper-scuba-series/aiper-scuba-s1' },
       { label: 'Intex — fiche du robot ZX500R', url: 'https://www.intex.fr/robot-piscine/4994-28624-robot-de-piscine-electrique-zx500r-6941057429106.html' },
       { label: 'Fiche d’hivernage Dolphin Liberty, diffusée par Piscine Center', url: 'https://piscine-center.net/pdf/telechargement/67005/liberty-hivernage.pdf' },
+      { label: 'Wybot — notice Wybot C1 (OS7010C), tableau « DEVICE SPECIFICATION », p. 14 (consultée le 23 décembre 2026)', url: 'https://piscine-center.net/pdf/telechargement/73333/notice-wybot-c1-compressed.pdf' },
       { label: 'Fiche d’hivernage Wybot, diffusée par Piscine Center', url: 'https://www.piscine-center.net/pdf/telechargement/75027/hivernage-robot-wybot-75027.pdf' }
     ],
     body: [
@@ -647,15 +648,15 @@ export const guides = [
       { table: { head: ['Modèle', 'Autonomie', 'Recharge', 'Bassin annoncé', 'Filtration', 'Poids'], rows: [
         ['[Dolphin Liberty 300](/robots-piscine/dolphin-liberty-300)', '150 min', 'Induction, durée non relevée', '10 m, enterré ou hors-sol', 'Non publiée', '8,1 kg'],
         ['[Beatbot AquaSense 2](/robots-piscine/beatbot-aquasense-2)', '240 min (fond), 150 min (complet)', '3,5 à 4 h, sans fil', '300 m²', '150 µm', '10,5 kg'],
-        ['[Wybot C1](/robots-piscine/wybot-c1)', '150 min', '3 h', '150 m²', '180 µm', '8,5 kg'],
-        ['[Aiper Scuba S1](/robots-piscine/aiper-scuba-s1)', '180 min (270 en Éco)', '3 à 4 h', '150 m², 15 m de long', '180 µm + 3 µm', '7,5 kg'],
+        ['[Wybot C1](/robots-piscine/wybot-c1)', '120 à 150 min', '3 h', '120 à 150 m²', '180 µm', '8 kg'],
+        ['[Aiper Scuba S1](/robots-piscine/aiper-scuba-s1)', '180 min', '3 à 4 h', '150 m², 15 m de long', '180 µm + 3 µm', '7,5 kg (fiche Amazon)'],
         ['[Intex ZX500R](/robots-piscine/intex-zx500r)', '120 min', '3 h', '176 m², hors-sol et enterré', '180 µm', 'Non relevé']
       ] } },
       { p: 'Tous nettoient le fond, les parois et la ligne d’eau. La différence se fait sur l’usage :' },
       { ul: [
-        '**Bassin jusqu’à 10 m, sans appli** : le Liberty 300. Maytronics annonce clairement la compatibilité enterré et hors-sol, ce que Beatbot ne précise pas. Wybot l’annonce pour la version 2026 du C1, pas pour la référence de notre sélection.',
+        '**Bassin jusqu’à 10 m, sans appli** : le Liberty 300. Maytronics annonce clairement la compatibilité enterré et hors-sol, ce que Beatbot ne précise pas. Wybot ne précise pas le type de bassin pour la référence OS7010C. Sa fiche FR de septembre 2025 parle de piscines hors sol ou semi-enterrées, sans citer la référence.',
         '**Grand bassin, ou difficulté à soulever le robot** : l’AquaSense 2, qui [se gare en surface](https://fr.beatbot.com/products/aquasense-2) en fin de cycle. C’est aussi le plus lourd une fois hors de l’eau.',
-        '**Programmation régulière** : le Wybot C1, tous les 2, 3 ou 7 jours.',
+        '**Programmation régulière** : le Wybot C1 (cycles de 30 à 120 minutes, selon sa notice).',
         '**Poussière fine** : le Scuba S1, pour son filtre de 3 µm. Aiper l’annonce jusqu’à 150 m², d’abord pour les piscines enterrées.',
         '**Hors-sol Intex** : le ZX500R, annoncé par Intex pour les piscines hors sol.'
       ] },
