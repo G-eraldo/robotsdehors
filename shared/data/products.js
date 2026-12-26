@@ -94,7 +94,7 @@ const raw = [
     verdict: [
       { p: 'Notre avis, sur documents : le robot à regarder pour un jardin encombré de jeux, de mobilier ou d’animaux. Ecovacs annonce plus de 200 types d’obstacles reconnus par la caméra. Sa coupe monte à 80 mm, la plus haute de la sélection.' },
       { p: 'D’après la fiche Ecovacs UK, la station de référence RTK est dans le colis, avec son câble de 10 m et ses piquets. La page française ne détaille pas le contenu : vérifiez la fiche Amazon avant achat. Installez la station à l’écart des arbres et des murs.' },
-      { p: 'Si votre pelouse est surtout sous les arbres, regardez plutôt le [Dreame A1 Pro](/robots-tondeuses/dreame-a1-pro), qui se repère sans satellite. Si vous ne voulez installer aucune antenne, comparez avec le [Segway Navimow i205 AWD](/robots-tondeuses/segway-navimow-i205-awd).' }
+      { p: 'Si votre pelouse est surtout sous les arbres, regardez plutôt le [Dreame A2 1200](/robots-tondeuses/dreame-a2-1200), qui se repère sans satellite. Si vous ne voulez installer aucune antenne, comparez avec le [Segway Navimow i205 AWD](/robots-tondeuses/segway-navimow-i205-awd).' }
     ],
     sourceUrl: 'https://www.ecovacs.com/fr/goat-robotic-lawn-mower/goat-o600-rtk', sourceLabel: 'site Ecovacs France'
   },
@@ -130,20 +130,22 @@ const raw = [
     sourceUrl: 'https://eu.mammotion.com/products/luba-mini-2-awd-1000-robot-lawn-mower', sourceLabel: 'site Mammotion Europe'
   },
   {
-    slug: 'dreame-a1-pro', category: 'tondeuse', brand: 'Dreame', model: 'A1 Pro (MLLA7210)', name: 'Dreame A1 Pro', asin: 'B0DR35G7P3',
-    type: 'Sans fil : LiDAR 3D',
-    bestFor: 'Pour un grand terrain jusqu’à 2 000 m² sous les arbres : guidage LiDAR, sans fil, sans RTK ni signal satellite.',
-    keySpecs: [['Surface max', '2 000 m²'], ['Pente max', '45 %'], ['Hauteur de coupe', '30 à 70 mm'], ['Guidage', 'LiDAR 3D']],
-    table: { guidage: 'LiDAR 3D', surface: '2 000 m²', pente: '45 %', hauteur: '30–70 mm' },
-    specs: [['Guidage', 'LiDAR 3D 360° OmniSense, ni fil ni RTK'], ['Surface maximale', '2 000 m² (mode efficacité, 1 000 m² par 24 h en standard)'], ['Pente maximale', '45 %'], ['Largeur de coupe', '22 cm'], ['Hauteur de coupe', '30 à 70 mm'], ['Batterie', '5 Ah, recharge 65 min'], ['Étanchéité', 'IPX6'], ['Antivol', 'Alerte sonore et notification en cas de levage'], ['Option', 'Module cellulaire vendu à part']],
-    strengths: ['Ne dépend ni du GPS ni du réseau : à l’aise sous les arbres', 'Grande surface', 'Recharge rapide'],
-    limits: ['Le module cellulaire est en option', 'Autonomie non publiée', 'Robot volumineux pour un petit jardin'],
+    // Remplace l’A1 Pro (B0DR35G7P3, indisponible sur Amazon.fr) le 26/12/2026.
+    slug: 'dreame-a2-1200', category: 'tondeuse', brand: 'Dreame', model: 'A2 1200 (MXXA8203)', name: 'Dreame A2 1200', asin: 'B0GH7HVQV4',
+    type: 'Sans fil : LiDAR 3D + caméra',
+    bestFor: 'Pour un terrain jusqu’à 1 200 m² sous les arbres : guidage LiDAR et caméra, sans fil ni station RTK.',
+    keySpecs: [['Surface max', '1 200 m²'], ['Pente max', '50 %'], ['Hauteur de coupe', '30 à 70 mm'], ['Guidage', 'LiDAR 3D + caméra']],
+    table: { guidage: 'LiDAR 3D + caméra', surface: '1 200 m²', pente: '50 %', hauteur: '30–70 mm' },
+    specs: [['Guidage', 'OmniSense 2.0 : LiDAR 3D 360° + caméra IA, ni fil ni station RTK'], ['Surface de tonte', '1 200 m² (800 m² par 24 h en standard, 1 600 m² en mode efficacité)'], ['Pente maximale', '50 % (26,5°)'], ['Transmission', '2 roues motrices, moteurs de moyeu'], ['Largeur de coupe', '22 cm'], ['Hauteur de coupe', '30 à 70 mm, réglable dans l’appli'], ['Bordures', 'Disque à moins de 5 cm du bord selon Dreame'], ['Bruit', 'Moins de 55 dB en mode standard, mesure interne Dreame'], ['Batterie', '4 Ah'], ['Poids', '16,3 kg'], ['Étanchéité', 'IPX6'], ['Antivol', 'Signal sonore et alerte dans l’appli en cas de levage'], ['Connectivité', 'Module 4G, 1 an d’utilisation offert']],
+    strengths: ['Se repère sans satellite : adapté aux jardins arborés', '50 % de pente annoncés', 'Module 4G intégré, 1 an offert'],
+    limits: ['Deux roues motrices seulement', 'Autonomie et pente en bordure non publiées', 'Conditions de la 4G après la première année non précisées sur la fiche', 'Deux terrains séparés : il faut acheter une seconde station de recharge'],
+    checkedAt: '2026-12-26',
     verdict: [
-      { p: 'Notre avis, sur documents : le plus polyvalent de la sélection pour un grand terrain. Son LiDAR contourne la principale faiblesse des robots RTK : les zones couvertes par les arbres ou entourées de murs.' },
-      { p: 'Lisez bien la surface annoncée. Les 2 000 m² correspondent au mode efficacité ; en mode standard, Dreame donne 1 000 m² par 24 heures. L’autonomie n’est pas publiée, seulement une recharge de 65 minutes.' },
-      { p: 'Le module cellulaire est vendu à part. Au-delà de 45 % de pente, regardez le [Mammotion LUBA mini 2 AWD](/robots-tondeuses/mammotion-luba-mini-2-awd-1000). Pour moins de 500 m², ce robot est surdimensionné : le [Segway Navimow i205 AWD](/robots-tondeuses/segway-navimow-i205-awd) est plus adapté.' }
+      { p: 'Notre avis, sur documents : le choix à regarder en premier pour un jardin arboré jusqu’à 1 200 m². Son LiDAR contourne la principale faiblesse des robots RTK : les zones couvertes par les arbres ou entourées de murs.' },
+      { p: 'Lisez bien la surface annoncée. En mode standard, Dreame donne 800 m² par 24 heures ; il faut le mode efficacité pour monter à 1 600 m². L’autonomie par charge n’est pas publiée.' },
+      { p: 'Il annonce 50 % de pente avec deux roues motrices. Au-delà, regardez le [Mammotion LUBA mini 2 AWD](/robots-tondeuses/mammotion-luba-mini-2-awd-1000). Pour moins de 500 m², ce robot est surdimensionné : le [Segway Navimow i205 AWD](/robots-tondeuses/segway-navimow-i205-awd) est plus adapté.' }
     ],
-    sourceUrl: 'https://fr.dreametech.com/products/robot-tondeuse-dreame-a1-pro', sourceLabel: 'site Dreame France'
+    sourceUrl: 'https://fr.dreametech.com/products/dreame-robot-tondeuse-a2-1200', sourceLabel: 'site Dreame France'
   },
 
   // ——— Robots de piscine ———
