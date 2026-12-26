@@ -38,5 +38,5 @@
 - [x] Stock Amazon LUBA et Navimow, `lerobotideal-21` et mobile (375 px) contrôlés ; IndexNow envoyé le 26/12 (accueil, rubrique tondeuses, guide pente).
 - [ ] Demander l’indexation dans Search Console : guide pente, rubrique tondeuses, accueil.
 - [ ] Mesurer le guide pente à J+28 (23/01/2027), avant tout changement de titre.
-- [ ] Dreame A1 Pro (B0DR35G7P3) absent d’Amazon.fr, l’A2 y est vendu (signalé par l’éditeur le 26/12) : relever l’ASIN et la fiche fabricant de l’A2, puis remplacer l’A1 Pro (fiche, rubrique, guides), sans reprendre ses chiffres.
+- [x] Dreame A1 Pro (B0DR35G7P3) absent d’Amazon.fr, remplacé par l’A2 1200 (B0GH7HVQV4) : fiche, rubrique, guides et redirection 301 en ligne le 26/12/2026 (PR 26). Plus aucun robot de la sélection ne couvre 2 000 m² : à traiter dans R1.
 - [ ] `check:tracking` échoue parfois : gtag.js appelle `googletagmanager.com/a`, hors liste blanche. Décider si cette requête est acceptable.
