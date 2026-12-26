@@ -28,7 +28,8 @@ export default defineNuxtConfig({
     // Politique explicite (revue Victor, PR #16) : vers un autre site, seule l'origine part dans le Referer,
     // même pour un navigateur dont le réglage par défaut serait plus large.
     '/**': { headers: { 'referrer-policy': 'strict-origin-when-cross-origin' } },
-    '/guides/quel-robot-tondeuse-choisir': { redirect: { to: '/robots-tondeuses', statusCode: 301 } }
+    '/guides/quel-robot-tondeuse-choisir': { redirect: { to: '/robots-tondeuses', statusCode: 301 } },
+    '/robots-tondeuses/dreame-a1-pro': { redirect: { to: '/robots-tondeuses/dreame-a2-1200', statusCode: 301 } }
   },
   nitro: { compressPublicAssets: true }
 })
