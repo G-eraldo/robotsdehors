@@ -32,3 +32,11 @@
 - [ ] Source fabricant pour les deux Zodiac (site injoignable le 21/12) et le Wybot C1 (la page officielle décrit la version 2026).
 - [ ] Téléphone de Vercel à confirmer pour les mentions légales ; photos officielles à demander aux marques.
 - [ ] Après mise en ligne : demander l’indexation dans Search Console (accueil, Mammotion, Navimow, Dreame, Intex ZX300, Liberty 300).
+
+## Guide pente et liens internes (26/12/2026, PR 25)
+- [x] Guide pente enrichi, carte « Terrain en pente ? » sur l’accueil, section « plus de 35 % » dans la rubrique tondeuses ; en ligne le 26/12/2026, titre conservé.
+- [x] Stock Amazon LUBA et Navimow, `lerobotideal-21` et mobile (375 px) contrôlés ; IndexNow envoyé le 26/12 (accueil, rubrique tondeuses, guide pente).
+- [ ] Demander l’indexation dans Search Console : guide pente, rubrique tondeuses, accueil.
+- [ ] Mesurer le guide pente à J+28 (23/01/2027), avant tout changement de titre.
+- [x] Dreame A1 Pro (B0DR35G7P3) absent d’Amazon.fr, remplacé par l’A2 1200 (B0GH7HVQV4) : fiche, rubrique, guides et redirection 301 en ligne le 26/12/2026 (PR 26). Plus aucun robot de la sélection ne couvre 2 000 m² : à traiter dans R1.
+- [ ] `check:tracking` échoue parfois : gtag.js appelle `googletagmanager.com/a`, hors liste blanche. Décider si cette requête est acceptable.
