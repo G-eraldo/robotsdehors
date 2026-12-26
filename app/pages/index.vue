@@ -73,6 +73,14 @@ usePageSeo({
           </NuxtLink>
         </li>
       </ol>
+      <div class="mt-4 rounded-[var(--radius-card)] bg-surface p-6 shadow-card">
+        <h3 class="text-lg font-semibold leading-snug tracking-[-0.02em]">Terrain en pente&nbsp;?</h3>
+        <p class="mt-2 max-w-2xl text-[0.95rem] leading-relaxed text-muted">La pente en zone et la pente en bordure ne sont pas le même chiffre. Le guide les sépare. Le comparatif départage Mammotion et Segway.</p>
+        <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
+          <li><NuxtLink to="/guides/tondeuse-robot-pente" class="underline underline-offset-2 hover:text-accent-ink">Tondeuse robot en pente</NuxtLink></li>
+          <li><NuxtLink to="/guides/mammotion-ou-segway-navimow" class="underline underline-offset-2 hover:text-accent-ink">Mammotion ou Segway Navimow</NuxtLink></li>
+        </ul>
+      </div>
     </section>
 
     <section class="mx-auto mt-24 max-w-6xl px-5 sm:px-8">

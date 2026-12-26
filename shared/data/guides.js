@@ -8,12 +8,12 @@ export const guides = [
     "category": "tondeuse",
     "kicker": "Guide",
     "short": "Robot tondeuse en pente",
-    "title": "Robot tondeuse en pente : quel modèle pour 27, 45 ou 80 % ?",
-    "metaTitle": "Robot tondeuse pente : quel modèle pour 27, 45 ou 80 % ?",
+    "title": "Robot tondeuse 4x4 : pente et terrain accidenté, lequel ?",
+    "metaTitle": "Robot tondeuse 4x4 : pente et terrain accidenté, lequel ?",
     "description": "45 % de pente, c’est 24°, pas 45°. Mesurez votre terrain en cinq minutes, puis comparez les limites annoncées de sept robots tondeuses, bordures comprises.",
-    "answer": "Une pente se mesure en pourcentage, pas en degrés : 45 % correspond à 24°, et 80 % à 39°. Aucun robot de notre sélection n'atteint 45° (100 %). Le chiffre constructeur est un maximum sur terrain sec et adhérent ; la motricité, les pneus et l'herbe mouillée comptent autant que la valeur annoncée.",
+    "answer": "Une pente se mesure en pourcentage, pas en degrés : 45 % correspond à 24°, et 80 % à 39°. Aucun robot de notre sélection n'atteint 45° (100 %). Le chiffre constructeur est un maximum sur terrain sec et adhérent ; la motricité, les pneus et l'herbe mouillée comptent autant que la valeur annoncée. Pour la transmission : la LUBA mini 2 AWD 1000 est annoncée à quatre roues motrices, le Navimow i205 AWD à trois roues motrices, et le Dreame A1 Pro ne la précise pas. « Comparatif documenté : produit non testé par la rédaction ».",
     "publishedAt": "2026-11-28",
-    "updatedAt": "2026-12-21",
+    "updatedAt": "2026-12-26",
     "products": [
       "worx-landroid-plus-wr165e",
       "bosch-indego-m-plus-700",
@@ -25,7 +25,87 @@ export const guides = [
     ],
     "body": [
       {
-        "p": "En tant que Partenaire Amazon, Le Robot Idéal réalise un bénéfice sur les achats remplissant les conditions requises. Cela ne change pas le prix payé."
+        "p": "Trois fiches pour une pente raide. Zone, bordure et transmission méritent d’être lues séparément avant de comparer."
+      },
+      {
+        "table": {
+          "head": [
+            "Modèle",
+            "Pente en zone",
+            "Pente en bordure",
+            "Surface",
+            "Navigation",
+            "Transmission",
+            "Fiche"
+          ],
+          "rows": [
+            [
+              "Mammotion LUBA mini 2 AWD 1000",
+              "80 % (38,6°)",
+              "40 % (21,8°)",
+              "1 000 m² recommandés",
+              "RTK réseau + vision",
+              "Roues motrices intégrales",
+              "[Fiche](/robots-tondeuses/mammotion-luba-mini-2-awd-1000)"
+            ],
+            [
+              "Segway Navimow i205 AWD",
+              "45 % (24°), herbe sèche de 5 cm",
+              "45 %",
+              "500 m² recommandés",
+              "RTK réseau + caméra",
+              "3 roues motrices",
+              "[Fiche](/robots-tondeuses/segway-navimow-i205-awd)"
+            ],
+            [
+              "Dreame A1 Pro",
+              "45 %",
+              "Non publiée",
+              "2 000 m² en mode efficacité",
+              "LiDAR 3D",
+              "Non précisée",
+              "[Fiche](/robots-tondeuses/dreame-a1-pro)"
+            ]
+          ]
+        }
+      },
+      {
+        "p": "LUBA et Navimow : notices relues le 26 décembre 2026. Dreame : fiche relue le 26 décembre 2026."
+      },
+      {
+        "chart": "surface-pente",
+        "products": [
+          "segway-navimow-i205-awd",
+          "mammotion-luba-mini-2-awd-1000"
+        ],
+        "caption": "Surface annoncée et pente max en zone. LUBA et Navimow : fiches relues le 26 décembre 2026. La transmission n’est pas sur ce schéma."
+      },
+      {
+        "offer": "mammotion-luba-mini-2-awd-1000"
+      },
+      {
+        "offer": "segway-navimow-i205-awd"
+      },
+      {
+        "p": "Vous hésitez entre les deux ? Voir [Mammotion ou Segway Navimow](/guides/mammotion-ou-segway-navimow)."
+      },
+      {
+        "h2": "4x4 et terrain accidenté"
+      },
+      {
+        "p": "Le terme « 4x4 » désigne en pratique une transmission intégrale, mais les fabricants n’emploient pas tous les mêmes mots. Voici ce que dit chaque fiche."
+      },
+      {
+        "p": "La LUBA mini 2 AWD 1000 est annoncée « AWD (Four-Wheel-Drive) » sur la page Mammotion Europe, et « All-wheel-Drive (AWD) » dans sa notice (version 1.0, 01/2026, § 9.1). Le Navimow i205 AWD est annoncé « Trois roues motrices » sur la page Navimow France ; sa notice parle de « transmission intégrale ». Le Dreame A1 Pro ne précise pas sa transmission : sa fiche mentionne seulement des roues tout-terrain."
+      },
+      {
+        "p": "La pente en zone n’est pas la pente en bordure. LUBA mini 2 : 80 % (38,6°) en zone, 40 % (21,8°) en bordure. Navimow i205 : 45 % (24°) en zone sur herbe sèche de 5 cm (page Navimow France, relue le 26 décembre 2026), et 45 % à la limite (notice rév. 260109-A). Dreame A1 Pro : 45 % en zone, bordure non publiée."
+      },
+      {
+        "p": "Herbe humide : la page Navimow France (relue le 26 décembre 2026) réserve les 45 % à une herbe sèche de 5 cm. Les trois fiches ne donnent aucun chiffre pour l’herbe mouillée. Le § 7 rappelle déjà que les constructeurs mesurent sur un terrain sec."
+      },
+      {
+        "p": "Guidage : LUBA mini 2, RTK réseau + vision. Navimow i205, RTK réseau + caméra, antenne fournie et facultative (à poser seulement sans RTK réseau). Dreame A1 Pro, LiDAR 3D. Aucune de ces fiches ne donne un chiffre de précision sous les arbres."
       },
       {
         "h2": "1. Pourcentage ou degrés : la confusion qui coûte cher"
@@ -343,7 +423,9 @@ export const guides = [
           "Mammotion, [page LUBA 3 AWD](https://mammotion.com/pages/luba-3-awd-robot-lawn-mower) : 80 % (38,6°), aucune valeur de bordure ; consultée le 07/12/2026.",
           "Pages fabricant des sept robots de la sélection (liens dans la colonne « Pente en bordure ») : aucune ne publie de pente en bordure ; les notices Mammotion, Navimow i2 AWD et Gardena la publient ; consultées les 07/12/2026 et 21/12/2026.",
           "Mammotion LUBA mini 2 AWD 1000 : [notice officielle en anglais](https://assets.eu.ctfassets.net/n0e6ajgmrw5w/2G8eWw8DimhQHdFGvcTZEE/73310abf9eaddde9e9a44d4dc46efbde/LUBA_mini_2_AWD_1000_User_Manual_v1.0_EN_202601-2.pdf) (version 1.0 de 01/2026, § 9.1), « Max Slope inside Task Area 80 % (38.6°) » et « Max Slope at Edge 40 % (21.8°) », § 3.2 pour la station de charge, consultée le 07/12/2026.",
-          "Conditions d'abonnement Navimow (Connect+ offert un an, puis payant ; antivol soumis à un service 4G actif) : [page Navimow i2 AWD](https://fr.navimow.com/products/navimow-i2-awd-robot-lawn-mower) et notice i2 AWD, § 4.4, relues le 07/12/2026. Aucun tarif n’est repris ici."
+          "Conditions d'abonnement Navimow (Connect+ offert un an, puis payant ; antivol soumis à un service 4G actif) : [page Navimow i2 AWD](https://fr.navimow.com/products/navimow-i2-awd-robot-lawn-mower) et notice i2 AWD, § 4.4, relues le 07/12/2026. Aucun tarif n’est repris ici.",
+          "Dreame, [fiche A1 Pro](https://fr.dreametech.com/products/robot-tondeuse-dreame-a1-pro) : pente 45 % (24°), surface 2 000 m² en mode efficacité, 1 000 m² par 24 h en standard, transmission non précisée ; consultée le 26 décembre 2026.",
+          "Mammotion, [page LUBA mini 2 AWD 1000](https://eu.mammotion.com/products/luba-mini-2-awd-1000-robot-lawn-mower) : « AWD (Four-Wheel-Drive) » ; consultée le 26 décembre 2026."
         ]
       },
       {
@@ -700,7 +782,7 @@ export const hubs = {
     metaTitle: 'Robot tondeuse : comparatif de 7 modèles selon le terrain',
     description: 'Avec ou sans fil, de 500 à 2 000 m², de 27 à 80 % de pente : sept robots tondeuses comparés sur documents, avec un choix par terrain.',
     lead: 'Fil ou pas fil, petit ou grand terrain, pentes et arbres : sept robots comparés sur les données de leurs fabricants.',
-    updatedAt: '2026-12-21',
+    updatedAt: '2026-12-26',
     picks: [
       { label: 'Petit jardin simple', slug: 'worx-landroid-plus-wr165e', why: 'Jusqu’à 500 m² avec fil : fiable, indépendant du ciel et du réseau, appli et capteur de pluie.' },
       { label: 'Rien à installer', slug: 'segway-navimow-i205-awd', why: 'Sans fil (RTK réseau + caméra, antenne fournie seulement en secours), 3 roues motrices, 500 m² recommandés et 45 % de pente.' },
@@ -718,6 +800,16 @@ export const hubs = {
       { p: 'La surface maximale annoncée suppose un terrain simple et un robot qui tond presque tous les jours. Avec des massifs, des recoins ou une pelouse qui pousse vite au printemps, prenez un modèle dont la capacité dépasse votre surface de 20 à 30 %.' },
       { h3: 'Quelle pente le robot doit-il gravir ?' },
       { p: 'Repérez la pente la plus raide du terrain, pas la moyenne. Une pente de 35 % correspond à 35 cm de dénivelé sur 1 m à l’horizontale. Au-delà de 35 à 40 %, regardez les robots à roues motrices intégrales (AWD).' },
+      { h3: 'Pour les pentes de plus de 35 %' },
+      { p: 'Lisez la zone et la bordure avant de choisir. Le guide pente détaille les pourcentages déjà publiés. Le comparatif départage Mammotion et Segway Navimow.' },
+      { p: 'LUBA mini 2 AWD 1000 : 80 % en zone, 40 % en bordure, quatre roues motrices annoncées. Navimow i205 AWD : 45 % en zone et en bordure, 3 roues motrices, herbe sèche de 5 cm. Dreame A1 Pro : 45 % en zone, bordure non publiée, transmission non précisée.' },
+      { ul: [
+        '[Tondeuse robot en pente](/guides/tondeuse-robot-pente)',
+        '[Mammotion ou Segway Navimow](/guides/mammotion-ou-segway-navimow)',
+        '[Mammotion LUBA mini 2 AWD 1000](/robots-tondeuses/mammotion-luba-mini-2-awd-1000)',
+        '[Segway Navimow i205 AWD](/robots-tondeuses/segway-navimow-i205-awd)',
+        '[Dreame A1 Pro](/robots-tondeuses/dreame-a1-pro)'
+      ] },
       { h3: 'Fil, satellite ou capteurs : quel guidage ?' },
       { table: { head: ['Guidage', 'Installation', 'Atouts', 'Points de vigilance'], rows: [
         ['Fil périmétrique', 'Fil à poser ou enterrer autour de la pelouse', 'Fiable, indépendant du ciel et du réseau', 'Pose longue, fil à réparer s’il est coupé'],
