@@ -11,7 +11,7 @@ export const guides = [
     "title": "Robot tondeuse en pente : quel modèle pour 27, 45 ou 80 % ?",
     "metaTitle": "Robot tondeuse pente : quel modèle pour 27, 45 ou 80 % ?",
     "description": "45 % de pente, c’est 24°, pas 45°. Mesurez votre terrain en cinq minutes, puis comparez les limites annoncées de sept robots tondeuses, bordures comprises.",
-    "answer": "Une pente se mesure en pourcentage, pas en degrés : 45 % correspond à 24°, et 80 % à 39°. Aucun robot de notre sélection n'atteint 45° (100 %). Le chiffre constructeur est un maximum sur terrain sec et adhérent ; la motricité, les pneus et l'herbe mouillée comptent autant que la valeur annoncée. Pour la transmission : la LUBA mini 2 AWD 1000 est annoncée à quatre roues motrices, le Navimow i205 AWD à trois roues motrices, et le Dreame A1 Pro ne la précise pas. « Comparatif documenté : produit non testé par la rédaction ».",
+    "answer": "Une pente se mesure en pourcentage, pas en degrés : 45 % correspond à 24°, et 80 % à 39°. Aucun robot de notre sélection n'atteint 45° (100 %). Le chiffre constructeur est un maximum sur terrain sec et adhérent ; la motricité, les pneus et l'herbe mouillée comptent autant que la valeur annoncée. Pour la transmission : la LUBA mini 2 AWD 1000 est annoncée à quatre roues motrices, le Navimow i205 AWD à trois roues motrices, et le Dreame A2 1200 à deux roues motrices. « Comparatif documenté : produit non testé par la rédaction ».",
     "publishedAt": "2026-11-28",
     "updatedAt": "2026-12-26",
     "products": [
@@ -20,7 +20,7 @@ export const guides = [
       "gardena-sileno-life-1000",
       "segway-navimow-i205-awd",
       "ecovacs-goat-o600-rtk",
-      "dreame-a1-pro",
+      "dreame-a2-1200",
       "mammotion-luba-mini-2-awd-1000"
     ],
     "body": [
@@ -58,13 +58,13 @@ export const guides = [
               "[Fiche](/robots-tondeuses/segway-navimow-i205-awd)"
             ],
             [
-              "Dreame A1 Pro",
-              "45 %",
+              "Dreame A2 1200",
+              "50 % (26,5°)",
               "Non publiée",
-              "2 000 m² en mode efficacité",
-              "LiDAR 3D",
-              "Non précisée",
-              "[Fiche](/robots-tondeuses/dreame-a1-pro)"
+              "1 200 m²",
+              "LiDAR 3D + caméra",
+              "2 roues motrices",
+              "[Fiche](/robots-tondeuses/dreame-a2-1200)"
             ]
           ]
         }
@@ -96,16 +96,16 @@ export const guides = [
         "p": "Le terme « 4x4 » désigne en pratique une transmission intégrale, mais les fabricants n’emploient pas tous les mêmes mots. Voici ce que dit chaque fiche."
       },
       {
-        "p": "La LUBA mini 2 AWD 1000 est annoncée « AWD (Four-Wheel-Drive) » sur la page Mammotion Europe, et « All-wheel-Drive (AWD) » dans sa notice (version 1.0, 01/2026, § 9.1). Le Navimow i205 AWD est annoncé « Trois roues motrices » sur la page Navimow France ; sa notice parle de « transmission intégrale ». Le Dreame A1 Pro ne précise pas sa transmission : sa fiche mentionne seulement des roues tout-terrain."
+        "p": "La LUBA mini 2 AWD 1000 est annoncée « AWD (Four-Wheel-Drive) » sur la page Mammotion Europe, et « All-wheel-Drive (AWD) » dans sa notice (version 1.0, 01/2026, § 9.1). Le Navimow i205 AWD est annoncé « Trois roues motrices » sur la page Navimow France ; sa notice parle de « transmission intégrale ». Le Dreame A2 1200 n’est pas un 4x4 : sa fiche annonce deux roues motrices, avec moteurs de moyeu."
       },
       {
-        "p": "La pente en zone n’est pas la pente en bordure. LUBA mini 2 : 80 % (38,6°) en zone, 40 % (21,8°) en bordure. Navimow i205 : 45 % (24°) en zone sur herbe sèche de 5 cm (page Navimow France, relue le 26 décembre 2026), et 45 % à la limite (notice rév. 260109-A). Dreame A1 Pro : 45 % en zone, bordure non publiée."
+        "p": "La pente en zone n’est pas la pente en bordure. LUBA mini 2 : 80 % (38,6°) en zone, 40 % (21,8°) en bordure. Navimow i205 : 45 % (24°) en zone sur herbe sèche de 5 cm (page Navimow France, relue le 26 décembre 2026), et 45 % à la limite (notice rév. 260109-A). Dreame A2 1200 : 50 % (26,5°), bordure non publiée."
       },
       {
         "p": "Herbe humide : la page Navimow France (relue le 26 décembre 2026) réserve les 45 % à une herbe sèche de 5 cm. Les trois fiches ne donnent aucun chiffre pour l’herbe mouillée. Le § 7 rappelle déjà que les constructeurs mesurent sur un terrain sec."
       },
       {
-        "p": "Guidage : LUBA mini 2, RTK réseau + vision. Navimow i205, RTK réseau + caméra, antenne fournie et facultative (à poser seulement sans RTK réseau). Dreame A1 Pro, LiDAR 3D. Aucune de ces fiches ne donne un chiffre de précision sous les arbres."
+        "p": "Guidage : LUBA mini 2, RTK réseau + vision. Navimow i205, RTK réseau + caméra, antenne fournie et facultative (à poser seulement sans RTK réseau). Dreame A2 1200, LiDAR 3D + caméra. Aucune de ces fiches ne donne un chiffre de précision sous les arbres."
       },
       {
         "h2": "1. Pourcentage ou degrés : la confusion qui coûte cher"
@@ -238,30 +238,20 @@ export const guides = [
               "Non publiée ([page Ecovacs](https://www.ecovacs.com/fr/goat-robotic-lawn-mower/goat-o600-rtk), 07/12/2026)"
             ],
             [
-              "[Dreame A1 Pro](/robots-tondeuses/dreame-a1-pro)",
-              "LiDAR 3D, ni fil ni RTK",
-              "2 000 m²",
-              "45 %",
-              "Non précisée",
-              "22 cm",
-              "Non communiqué",
-              "Non publiée ([page Dreame](https://fr.dreametech.com/products/robot-tondeuse-dreame-a1-pro), 07/12/2026)"
-            ],
-            [
-              "[Mammotion LUBA mini 2 AWD](/robots-tondeuses/mammotion-luba-mini-2-awd-1000)",
-              "RTK réseau + 3 caméras",
-              "1 000 m²",
-              "80 % annoncés",
-              "Roues motrices intégrales",
-              "20 cm + bordure 12 cm",
-              "64 dB (puissance LWA, notice) ; la page Mammotion affiche 58 dB sans préciser la mesure",
-              "40 % (21,8°) ([notice, § 9.1](https://assets.eu.ctfassets.net/n0e6ajgmrw5w/2G8eWw8DimhQHdFGvcTZEE/73310abf9eaddde9e9a44d4dc46efbde/LUBA_mini_2_AWD_1000_User_Manual_v1.0_EN_202601-2.pdf), 07/12/2026)"
+              "[Dreame A2 1200](/robots-tondeuses/dreame-a2-1200)",
+              "LiDAR 3D + caméra, ni fil ni RTK",
+              "1 200 m²",
+              "50 %",
+              "2 roues motrices",
+              "22 cm",
+              "Moins de 55 dB (mesure interne Dreame)",
+              "Non publiée ([page Dreame](https://fr.dreametech.com/products/dreame-robot-tondeuse-a2-1200), 26/12/2026)"
             ]
           ]
         }
       },
       {
-        "p": "Trois précautions de lecture. **« Non publiée » ne veut pas dire zéro** : la valeur est absente de la source consultée, ce n'est ni une autorisation ni une interdiction. Ensuite, **« transmission non précisée » n'est pas un oubli** : sans mention de roues motrices, la motricité ne se déduit pas de la fiche. Enfin, les **deux modèles à motricité intégrale documentée** affichent 45 % et plus ; pour les deux autres à 45 %, la transmission n'est pas documentée par le fabricant, et rien ne permet de la supposer."
+        "p": "Trois précautions de lecture. **« Non publiée » ne veut pas dire zéro** : la valeur est absente de la source consultée, ce n'est ni une autorisation ni une interdiction. Ensuite, **« transmission non précisée » n'est pas un oubli** : sans mention de roues motrices, la motricité ne se déduit pas de la fiche. Enfin, les **deux modèles à motricité intégrale documentée** affichent 45 % et plus ; le Dreame A2 1200 annonce 50 % avec deux roues motrices ; pour l'Ecovacs, à 45 %, la transmission n'est pas documentée par le fabricant, et rien ne permet de la supposer."
       },
       {
         "h2": "5. Quelle paire zone / bordure selon votre pente"
@@ -337,9 +327,9 @@ export const guides = [
               "Détection d'obstacles par caméra ; vérifier si la station RTK est fournie"
             ],
             [
-              "45 %, grand terrain sous les arbres",
-              "Dreame A1 Pro",
-              "LiDAR : ne dépend ni du GPS ni du réseau ; module cellulaire en option"
+              "Jusqu'à 50 %, terrain arboré jusqu'à 1 200 m²",
+              "Dreame A2 1200",
+              "LiDAR et caméra : ne dépend pas du satellite pour se repérer ; deux roues motrices"
             ],
             [
               "Au-delà de 45 %, talus",
@@ -359,10 +349,10 @@ export const guides = [
         "p": "**Le sens de tonte.** Un robot qui attaque la pente en diagonale la monte mieux qu'en montée frontale, mais laisse des traces. Les modèles AWD gèrent ces trajectoires ; les autres peuvent nécessiter un réglage manuel des zones."
       },
       {
-        "p": "**Le guidage et son environnement.** Le RTK a besoin de voir le ciel : sous des arbres ou entre des murs hauts, la précision se dégrade. Le LiDAR du Dreame A1 Pro contourne cette limite, au prix d'un robot plus volumineux. Le fil reste le plus prévisible, mais il faut le poser — comptez une demi-journée sur un terrain simple."
+        "p": "**Le guidage et son environnement.** Le RTK a besoin de voir le ciel : sous des arbres ou entre des murs hauts, la précision se dégrade. Le LiDAR du Dreame A2 1200 contourne cette limite, au prix d'un robot plus volumineux. Le fil reste le plus prévisible, mais il faut le poser — comptez une demi-journée sur un terrain simple."
       },
       {
-        "p": "**Le coût caché du sans-fil.** Le positionnement par réseau cellulaire suppose un abonnement après la période offerte : chez Navimow, Connect+ est offert un an puis payant (tarif sur le site du fabricant), et l’antivol exige ce service actif ; 4G incluse trois ans chez Mammotion sans conditions précisées ensuite, module cellulaire en option chez Dreame. Le filaire n'a pas cette ligne de dépense, mais il a le fil."
+        "p": "**Le coût caché du sans-fil.** Le positionnement par réseau cellulaire suppose un abonnement après la période offerte : chez Navimow, Connect+ est offert un an puis payant (tarif sur le site du fabricant), et l’antivol exige ce service actif ; 4G incluse trois ans chez Mammotion sans conditions précisées ensuite, module 4G offert un an chez Dreame (A2 1200), sans conditions précisées ensuite. Le filaire n'a pas cette ligne de dépense, mais il a le fil."
       },
       {
         "p": "**La sécurité.** Sur une pente forte, un robot qui glisse sort de sa zone. Vérifiez la présence d'un capteur de limite, d'une alarme de levage et d'un code PIN ; ce sont les points qui protègent aussi contre le vol."
@@ -424,7 +414,7 @@ export const guides = [
           "Pages fabricant des sept robots de la sélection (liens dans la colonne « Pente en bordure ») : aucune ne publie de pente en bordure ; les notices Mammotion, Navimow i2 AWD et Gardena la publient ; consultées les 07/12/2026 et 21/12/2026.",
           "Mammotion LUBA mini 2 AWD 1000 : [notice officielle en anglais](https://assets.eu.ctfassets.net/n0e6ajgmrw5w/2G8eWw8DimhQHdFGvcTZEE/73310abf9eaddde9e9a44d4dc46efbde/LUBA_mini_2_AWD_1000_User_Manual_v1.0_EN_202601-2.pdf) (version 1.0 de 01/2026, § 9.1), « Max Slope inside Task Area 80 % (38.6°) » et « Max Slope at Edge 40 % (21.8°) », § 3.2 pour la station de charge, consultée le 07/12/2026.",
           "Conditions d'abonnement Navimow (Connect+ offert un an, puis payant ; antivol soumis à un service 4G actif) : [page Navimow i2 AWD](https://fr.navimow.com/products/navimow-i2-awd-robot-lawn-mower) et notice i2 AWD, § 4.4, relues le 07/12/2026. Aucun tarif n’est repris ici.",
-          "Dreame, [fiche A1 Pro](https://fr.dreametech.com/products/robot-tondeuse-dreame-a1-pro) : pente 45 % (24°), surface 2 000 m² en mode efficacité, 1 000 m² par 24 h en standard, transmission non précisée ; consultée le 26 décembre 2026.",
+          "Dreame, [fiche A2 1200](https://fr.dreametech.com/products/dreame-robot-tondeuse-a2-1200) : pente 50 % (26,5°), surface 1 200 m², 800 m² par 24 h en standard, deux roues motrices ; consultée le 26 décembre 2026.",
           "Mammotion, [page LUBA mini 2 AWD 1000](https://eu.mammotion.com/products/luba-mini-2-awd-1000-robot-lawn-mower) : « AWD (Four-Wheel-Drive) » ; consultée le 26 décembre 2026."
         ]
       },
@@ -499,7 +489,7 @@ export const guides = [
       { p: 'Le Mammotion ajoute un disque de bordure de 12 cm. Selon Mammotion, il coupe à 5,5 cm des murs : moins de passages à la débroussailleuse le long des allées.' },
       { h2: 'À vérifier avant d’acheter' },
       { ul: [
-        '**La couverture mobile.** Les deux corrigent leur position par le RTK réseau. Sans couverture, le Navimow peut utiliser l’antenne fournie ; la notice du Mammotion ne prévoit pas d’antenne. Autre option : un robot guidé par LiDAR comme le [Dreame A1 Pro](/robots-tondeuses/dreame-a1-pro).',
+        '**La couverture mobile.** Les deux corrigent leur position par le RTK réseau. Sans couverture, le Navimow peut utiliser l’antenne fournie ; la notice du Mammotion ne prévoit pas d’antenne. Autre option : un robot guidé par LiDAR comme le [Dreame A2 1200](/robots-tondeuses/dreame-a2-1200).',
         '**Les arbres.** Les deux combinent RTK et caméras. Mammotion annonce un positionnement fiable sous les arbres et les avant-toits : c’est une promesse du fabricant.',
         '**Les autres modèles.** Navimow vend la même série en i206, i208 et i210 AWD, pour de plus grandes surfaces. Ils ne sont pas encore documentés ici. Pour choisir le guidage avant la marque : [robot tondeuse avec ou sans fil](/guides/robot-tondeuse-avec-ou-sans-fil).'
       ] },
@@ -527,7 +517,7 @@ export const guides = [
     description: 'Fil, RTK avec antenne, RTK réseau, vision ou LiDAR : comment chaque robot sait où il est, et lequel convient à votre terrain.',
     publishedAt: '2026-11-27', updatedAt: '2026-12-07',
     answer: 'Le fil reste le plus fiable sur un terrain simple et dégagé, mais demande une installation. Le sans-fil (RTK) évite la pose et tond en lignes, à condition d’avoir assez de ciel dégagé. Sous beaucoup d’arbres ou entre des murs, préférez un robot guidé par caméra ou LiDAR.',
-    products: ['bosch-indego-m-plus-700', 'mammotion-luba-mini-2-awd-1000', 'ecovacs-goat-o600-rtk', 'dreame-a1-pro'],
+    products: ['bosch-indego-m-plus-700', 'mammotion-luba-mini-2-awd-1000', 'ecovacs-goat-o600-rtk', 'dreame-a2-1200'],
     body: [
       { h2: 'Comment fonctionne le fil périmétrique ?' },
       { p: 'Un fil basse tension, posé au sol avec des cavaliers ou enterré, délimite la zone à tondre. Le robot le détecte et ne le franchit pas. C’est éprouvé et indépendant du ciel ou du réseau. En contrepartie : une pose qui prend du temps, et un fil qu’il faut réparer s’il est coupé par une bêche ou un scarificateur.' },
@@ -780,14 +770,14 @@ export const hubs = {
   tondeuse: {
     h1: 'Robot tondeuse : 7 modèles comparés selon votre terrain',
     metaTitle: 'Robot tondeuse : comparatif de 7 modèles selon le terrain',
-    description: 'Avec ou sans fil, de 500 à 2 000 m², de 27 à 80 % de pente : sept robots tondeuses comparés sur documents, avec un choix par terrain.',
+    description: 'Avec ou sans fil, de 500 à 1 200 m², de 27 à 80 % de pente : sept robots tondeuses comparés sur documents, avec un choix par terrain.',
     lead: 'Fil ou pas fil, petit ou grand terrain, pentes et arbres : sept robots comparés sur les données de leurs fabricants.',
     updatedAt: '2026-12-26',
     picks: [
       { label: 'Petit jardin simple', slug: 'worx-landroid-plus-wr165e', why: 'Jusqu’à 500 m² avec fil : fiable, indépendant du ciel et du réseau, appli et capteur de pluie.' },
       { label: 'Rien à installer', slug: 'segway-navimow-i205-awd', why: 'Sans fil (RTK réseau + caméra, antenne fournie seulement en secours), 3 roues motrices, 500 m² recommandés et 45 % de pente.' },
       { label: 'Terrain très pentu', slug: 'mammotion-luba-mini-2-awd-1000', why: 'La plus forte pente annoncée de la sélection (80 %), jusqu’à 1 000 m², disque de bordure.' },
-      { label: 'Grand terrain arboré', slug: 'dreame-a1-pro', why: 'Guidage LiDAR sans satellite, à l’aise sous les arbres, jusqu’à 2 000 m².' }
+      { label: 'Terrain arboré', slug: 'dreame-a2-1200', why: 'Guidage LiDAR et caméra, sans satellite, jusqu’à 1 200 m² et 50 % de pente annoncés.' }
     ],
     selectionNote: 'Caractéristiques relevées sur les pages et notices des fabricants entre le 27 novembre et le 21 décembre 2026. Robots non testés par l’éditeur.',
     compare: [{ key: 'guidage', label: 'Guidage' }, { key: 'surface', label: 'Surface max' }, { key: 'pente', label: 'Pente max' }, { key: 'hauteur', label: 'Hauteur de coupe' }],
@@ -802,13 +792,13 @@ export const hubs = {
       { p: 'Repérez la pente la plus raide du terrain, pas la moyenne. Une pente de 35 % correspond à 35 cm de dénivelé sur 1 m à l’horizontale. Au-delà de 35 à 40 %, regardez les robots à roues motrices intégrales (AWD).' },
       { h3: 'Pour les pentes de plus de 35 %' },
       { p: 'Lisez la zone et la bordure avant de choisir. Le guide pente détaille les pourcentages déjà publiés. Le comparatif départage Mammotion et Segway Navimow.' },
-      { p: 'LUBA mini 2 AWD 1000 : 80 % en zone, 40 % en bordure, quatre roues motrices annoncées. Navimow i205 AWD : 45 % en zone et en bordure, 3 roues motrices, herbe sèche de 5 cm. Dreame A1 Pro : 45 % en zone, bordure non publiée, transmission non précisée.' },
+      { p: 'LUBA mini 2 AWD 1000 : 80 % en zone, 40 % en bordure, quatre roues motrices annoncées. Navimow i205 AWD : 45 % en zone et en bordure, 3 roues motrices, herbe sèche de 5 cm. Dreame A2 1200 : 50 %, bordure non publiée, deux roues motrices.' },
       { ul: [
         '[Tondeuse robot en pente](/guides/tondeuse-robot-pente)',
         '[Mammotion ou Segway Navimow](/guides/mammotion-ou-segway-navimow)',
         '[Mammotion LUBA mini 2 AWD 1000](/robots-tondeuses/mammotion-luba-mini-2-awd-1000)',
         '[Segway Navimow i205 AWD](/robots-tondeuses/segway-navimow-i205-awd)',
-        '[Dreame A1 Pro](/robots-tondeuses/dreame-a1-pro)'
+        '[Dreame A2 1200](/robots-tondeuses/dreame-a2-1200)'
       ] },
       { h3: 'Fil, satellite ou capteurs : quel guidage ?' },
       { table: { head: ['Guidage', 'Installation', 'Atouts', 'Points de vigilance'], rows: [
